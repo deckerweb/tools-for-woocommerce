@@ -1305,3 +1305,18 @@ msgstr ""
 
 msgid "Choose your own QuickNav links to areas such as orders or analytics."
 msgstr ""
+
+msgid "Shop pages"
+msgstr ""
+
+msgid "All orders"
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "QuickNav (Toolbar)"
+msgstr ""

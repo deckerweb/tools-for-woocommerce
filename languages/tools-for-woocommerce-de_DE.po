@@ -1303,3 +1303,18 @@ msgstr "Produktansicht und Vorschau in neuem Tab öffnen"
 
 msgid "Choose your own QuickNav links to areas such as orders or analytics."
 msgstr "Eigene QuickNav-Links zu Bereichen wie Bestellungen oder Analysen auswählen."
+
+msgid "Shop pages"
+msgstr "Shop-Seiten"
+
+msgid "All orders"
+msgstr "Alle Bestellungen"
+
+msgid "View"
+msgstr "Ansehen"
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "QuickNav (Toolbar)"
+msgstr "QuickNav (Toolbar)"

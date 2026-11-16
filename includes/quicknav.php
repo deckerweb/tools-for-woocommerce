@@ -24,7 +24,16 @@ final class DDW_TWC_QuickNav {
     private static function items(): array {
         $items = array();
         if ( current_user_can( 'edit_shop_orders' ) ) {
-            $items['orders'] = array( __( 'Orders', 'woocommerce' ), wc_get_container()->get( Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled() ? 'admin.php?page=wc-orders' : 'edit.php?post_type=shop_order' );
+            $hpos = wc_get_container()->get( Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled();
+            $orders_url = admin_url( $hpos ? 'admin.php?page=wc-orders' : 'edit.php?post_type=shop_order' );
+            $items['orders'] = array( __( 'Orders', 'woocommerce' ), $orders_url );
+            $items['order-list'] = array( __( 'All orders', 'tools-for-woocommerce' ), $orders_url, 'orders' );
+            foreach ( wc_get_order_statuses() as $status => $label ) {
+                $items[ 'order-status-' . sanitize_key( $status ) ] = array( $label, add_query_arg( $hpos ? 'status' : 'post_status', $status, $orders_url ), 'orders' );
+            }
+        }
+        if ( current_user_can( 'edit_shop_orders' ) || current_user_can( 'edit_products' ) || current_user_can( 'manage_woocommerce' ) ) {
+            self::shop_pages( $items );
         }
         if ( current_user_can( 'edit_products' ) ) {
             $items['products'] = array( __( 'Products', 'woocommerce' ), 'edit.php?post_type=product' );
@@ -120,6 +129,46 @@ final class DDW_TWC_QuickNav {
             }
             return $options[ 'quicknav_' . self::group( $key ) ];
         }, ARRAY_FILTER_USE_KEY );
+    }
+
+    private static function shop_pages( array &$items ): void {
+        $pages = array(
+            'shop' => __( 'Shop', 'woocommerce' ),
+            'myaccount' => __( 'My account', 'woocommerce' ),
+            'cart' => __( 'Cart', 'woocommerce' ),
+            'checkout' => __( 'Checkout', 'woocommerce' ),
+        );
+        foreach ( $pages as $page => $label ) {
+            $page_id = wc_get_page_id( $page );
+            if ( $page_id <= 0 ) { continue; }
+            $post = get_post( $page_id );
+            if ( ! $post || ! is_post_publicly_viewable( $post ) || 'page' !== $post->post_type ) { continue; }
+            $url = wc_get_page_permalink( $page );
+            if ( ! $url ) { continue; }
+
+            $key = 'shop-page-' . $page;
+            $items['shop-pages'] = array( __( 'Shop pages', 'tools-for-woocommerce' ), '' );
+            $items[$key] = array( $label, $url, 'shop-pages' );
+            $items[ $key . '-view' ] = array( __( 'View', 'tools-for-woocommerce' ), $url, $key );
+            $edit = get_edit_post_link( $post, 'raw' );
+            if ( $edit ) {
+                $items[ $key . '-edit' ] = array( __( 'Edit', 'tools-for-woocommerce' ), $edit, $key );
+            }
+            if ( 'myaccount' !== $page ) { continue; }
+
+            $endpoints = array(
+                'orders' => __( 'Orders', 'woocommerce' ),
+                'downloads' => __( 'Downloads', 'woocommerce' ),
+                'edit-address' => __( 'Addresses', 'woocommerce' ),
+                'payment-methods' => __( 'Payment methods', 'woocommerce' ),
+                'edit-account' => __( 'Account details', 'woocommerce' ),
+            );
+            $registered = WC()->query->get_query_vars();
+            foreach ( $endpoints as $endpoint => $title ) {
+                if ( empty( $registered[$endpoint] ) ) { continue; }
+                $items[ $key . '-' . $endpoint ] = array( $title, wc_get_endpoint_url( $endpoint, '', $url ), $key );
+            }
+        }
     }
 
     private static function section_links( array &$items, string $parent, array $sections, string $base, string $argument = 'section', int $limit = 8 ): void {
@@ -223,7 +272,7 @@ final class DDW_TWC_QuickNav {
     }
 
     private static function group( string $key ): string {
-        if ( in_array( $key, array( 'orders', 'products', 'customers', 'analytics', 'attributes', 'taxonomies', 'important-products' ), true ) || str_starts_with( $key, 'taxonomy-' ) ) {
+        if ( in_array( $key, array( 'orders', 'products', 'customers', 'analytics', 'attributes', 'taxonomies', 'important-products', 'shop-pages' ), true ) || str_starts_with( $key, 'taxonomy-' ) ) {
             return 'operations';
         }
         return in_array( $key, array( 'overview', 'designer', 'tfwc-settings', 'shipping', 'payments' ), true ) ? 'settings' : 'extensions';
@@ -259,14 +308,16 @@ final class DDW_TWC_QuickNav {
             return;
         }
         $options = DDW_TWC_Settings::options();
-        $bar->add_node( array( 'id' => self::ROOT, 'title' => self::icon( $options['quicknav_icon'] ) . esc_html( $options['quicknav_label'] ?: ( $options['rename_menu'] ? DDW_TWC_Commerce::label() : 'WooCommerce' ) ) ) );
+        $destination = $items['orders'][1] ?? $items['product-list'][1] ?? $items['overview'][1] ?? '';
+        $root_url = $destination ? esc_url( str_starts_with( $destination, 'http' ) ? $destination : admin_url( $destination ) ) : false;
+        $bar->add_node( array( 'id' => self::ROOT, 'href' => $root_url, 'title' => self::icon( $options['quicknav_icon'] ) . esc_html( $options['quicknav_label'] ?: ( $options['rename_menu'] ? DDW_TWC_Commerce::label() : 'WooCommerce' ) ) ) );
         $favorites = self::favorites();
         foreach ( array( 'favorites', 'operations', 'settings', 'extensions' ) as $group ) {
             $bar->add_group( array( 'id' => self::ROOT . '-' . $group, 'parent' => self::ROOT ) );
         }
         $secondary = self::ROOT . '-secondary';
         $bar->add_group( array( 'id' => $secondary, 'parent' => self::ROOT, 'meta' => array( 'class' => 'ab-sub-secondary' ) ) );
-        $icons = array( 'orders' => 'clipboard-list', 'products' => 'package', 'taxonomies' => 'tags', 'analytics' => 'chart-no-axes-combined', 'shipping' => 'truck', 'payments' => 'credit-card', 'designer' => 'mail', 'overview' => 'layers', 'customers' => 'users', 'germanized' => 'store', 'documents' => 'file-text', 'recovery' => 'mail-check', 'cartflows' => 'workflow' );
+        $icons = array( 'orders' => 'clipboard-list', 'shop-pages' => 'store', 'products' => 'package', 'taxonomies' => 'tags', 'analytics' => 'chart-no-axes-combined', 'shipping' => 'truck', 'payments' => 'credit-card', 'designer' => 'mail', 'overview' => 'layers', 'customers' => 'users', 'germanized' => 'store', 'documents' => 'file-text', 'recovery' => 'mail-check', 'cartflows' => 'workflow' );
         foreach ( $items as $key => $item ) {
             if ( 'tfwc-settings' === $key ) { continue; }
             [ $label, $path ] = $item;
@@ -350,7 +401,7 @@ final class DDW_TWC_QuickNav {
 
     public static function profile(): void {
         if ( ! self::can_access_favorites() ) { return; }
-        echo '<h2>' . esc_html__( 'QuickNav', 'tools-for-woocommerce' ) . '</h2><p><a href="' . esc_url( self::favorites_url() ) . '">' . esc_html__( 'My menu favorites', 'tools-for-woocommerce' ) . '</a></p>';
+        echo '<section aria-labelledby="tfwc-profile-title" style="margin-bottom: 28px"><h2 id="tfwc-profile-title">Tools for WooCommerce <span aria-hidden="true">→</span> ' . esc_html__( 'QuickNav (Toolbar)', 'tools-for-woocommerce' ) . '</h2><p><a href="' . esc_url( self::favorites_url() ) . '">' . esc_html__( 'My menu favorites', 'tools-for-woocommerce' ) . '</a></p></section>';
     }
 
     public static function favorites_page(): void {

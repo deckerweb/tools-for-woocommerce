@@ -61,6 +61,7 @@ Einstellungen bleiben standardmäßig erhalten. Nur bei aktivierter Löschoption
 
 = 1.1.0 — 2026-11-16 =
 
+* Neu: QuickNav bietet Bestellstatus-Filter und Schnellzugriffe auf Shop-Seiten mit Ansicht und Bearbeitung.
 * Neu: QuickNav mit Lucide-Icons, anpassbarem Haupteintrag, wichtigen Produkten und gruppierten Shop- und Erweiterungslinks.
 * Neu: WooCommerce QuickNav und persönliche Favoriten pro Shop.
 * Neu: Branding und Beispielvorschau für Recovery-Mails.

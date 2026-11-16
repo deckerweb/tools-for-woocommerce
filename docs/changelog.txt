@@ -2,6 +2,7 @@
 
 = 1.1.0 — 2026-11-16 =
 
+* New: QuickNav provides order status filters and shortcuts for viewing and editing shop pages.
 * New: QuickNav with Lucide icons, a customizable toolbar entry, important products, and grouped shop and extension links.
 * New: WooCommerce QuickNav and per-site favorites.
 * New: Recovery email branding and sample preview.

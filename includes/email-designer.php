@@ -642,9 +642,11 @@ final class DDW_TWC_Email_Designer {
 
     public static function get(): array {
         $emails = array();
+        $attachments = DDW_TWC_PDF_Integration::attachments();
         $state = self::state();
         foreach ( self::emails() as $id => $email ) {
             $emails[] = array( 'id' => $id, 'title' => wp_strip_all_tags( $email->get_title() ), 'type' => $email->get_email_type(), 'order' => self::uses_order( $id ), 'source' => self::email_source( $email ),
+                'pdfAttachments' => self::uses_order( $id ) ? ( $attachments[$email->id] ?? array() ) : array(),
                 'enabled' => $email->is_enabled(),
                 'admin' => ! $email->is_customer_email(),
                 'recipient' => $email->is_customer_email() ? '' : sanitize_text_field( (string) $email->get_option( 'recipient', get_option( 'admin_email' ) ) ),

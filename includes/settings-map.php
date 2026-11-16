@@ -181,6 +181,10 @@ final class DDW_TWC_Settings_Map {
             if ( 'shipping' === $tab && class_exists( 'DDW_TWC_Shop_Checks', false ) ) { DDW_TWC_Shop_Checks::shipping(); }
             echo '</section>';
         }
+        $pdf_url = DDW_TWC_PDF_Integration::settings_url();
+        if ( $pdf_url ) {
+            echo '<section><h2>' . esc_html__( 'PDF Invoices & Packing Slips', 'tools-for-woocommerce' ) . '</h2><p><a href="' . esc_url( $pdf_url ) . '">' . esc_html__( 'Open PDF document settings', 'tools-for-woocommerce' ) . '</a></p></section>';
+        }
         self::analytics();
         echo '</div>';
         DDW_TWC_Settings::footer();

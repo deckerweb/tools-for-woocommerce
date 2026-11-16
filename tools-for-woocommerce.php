@@ -51,6 +51,7 @@ function ddw_twc_declare_compatibility(): void {
     }
 }
 
+require_once __DIR__ . '/includes/pdf-integration.php';
 require_once __DIR__ . '/includes/email-designer.php';
 
 /** Start supported shop modules while retaining safe settings without WooCommerce. @return void */

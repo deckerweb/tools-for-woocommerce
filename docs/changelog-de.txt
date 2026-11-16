@@ -2,6 +2,7 @@
 
 = 1.1.0 — 2026-11-16 =
 
+* Neu: Der E-Mail-Designer zeigt konfigurierte PDF-Anhänge von WP Overnight. Die Shop-Übersicht verlinkt auf die PDF-Dokumenteinstellungen.
 * Neu: QuickNav bietet Bestellstatus-Filter und Schnellzugriffe auf Shop-Seiten mit Ansicht und Bearbeitung.
 * Neu: QuickNav mit Lucide-Icons, anpassbarem Haupteintrag, wichtigen Produkten und gruppierten Shop- und Erweiterungslinks.
 * Neu: WooCommerce QuickNav und persönliche Favoriten pro Shop.

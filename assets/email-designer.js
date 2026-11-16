@@ -257,6 +257,18 @@
             (email.recipient || t('none', 'kein Empfänger')), list);
         if (deliveryConflicts.length) node('li', t('Other active email designers: ', 'Weitere aktive E-Mail-Designer: ') + deliveryConflicts.join(', '), list);
         node('li', t('Test email goes to: ', 'Testmail geht an: ') + address, list);
+        if (email.pdfAttachments?.length) {
+            const item = node('li', t('Configured PDF attachments (WP Overnight)', 'Konfigurierte PDF-Anhänge (WP Overnight)'), list);
+            const documents = node('ul', '', item);
+            email.pdfAttachments.forEach(({ title, url }) => {
+                const link = node('a', title, node('li', '', documents));
+                link.href = url;
+            });
+            node('p', t(
+                'The document is attached during regular sending if the order meets the document requirements. Designer test emails are sent without attachments.',
+                'Beim regulären Versand wird das Dokument angehängt, wenn die Bestellung die Voraussetzungen erfüllt. Designer-Testmails werden ohne Anhänge gesendet.'
+            ), item);
+        }
         const actions = node('p', '', deliveryBody);
         if (email.settingsUrl) {
             const link = node('a', t('Open WooCommerce email settings', 'WooCommerce-Mail-Einstellungen öffnen'), actions);

@@ -1318,3 +1318,6 @@ msgstr "Bearbeiten"
 
 msgid "QuickNav (Toolbar)"
 msgstr "QuickNav (Toolbar)"
+
+msgid "Open PDF document settings"
+msgstr "PDF-Dokumenteinstellungen öffnen"

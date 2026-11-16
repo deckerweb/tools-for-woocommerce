@@ -1320,3 +1320,6 @@ msgstr ""
 
 msgid "QuickNav (Toolbar)"
 msgstr ""
+
+msgid "Open PDF document settings"
+msgstr ""

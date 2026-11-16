@@ -108,8 +108,10 @@ final class DDW_TWC_QuickNav {
                 $items['recovery-integrations'] = array( __( 'Integrations', 'tools-for-woocommerce' ), $base . '&path=integrations', 'recovery' );
             }
         }
-        if ( function_exists( 'WPO_WCPDF' ) && is_callable( array( WPO_WCPDF()->settings, 'user_can_manage_settings' ) ) && WPO_WCPDF()->settings->user_can_manage_settings() ) {
-            self::document_sections( $items );
+        $pdf = function_exists( 'WPO_WCPDF' ) ? WPO_WCPDF() : null;
+        $pdf_settings = $pdf->settings ?? null;
+        if ( is_object( $pdf_settings ) && is_callable( array( $pdf_settings, 'user_can_manage_settings' ) ) && $pdf_settings->user_can_manage_settings() ) {
+            self::document_sections( $items, $pdf_settings, $pdf->documents ?? null );
         }
         if ( defined( 'CARTFLOWS_FILE' ) && current_user_can( 'cartflows_manage_flows_steps' ) ) {
             $base = 'admin.php?page=cartflows';
@@ -232,24 +234,24 @@ final class DDW_TWC_QuickNav {
         }
     }
 
-    private static function document_sections( array &$items ): void {
+    private static function document_sections( array &$items, object $settings, ?object $registry ): void {
         $base = admin_url( 'admin.php?page=wpo_wcpdf_options_page' );
         $items['documents'] = array( __( 'PDF Invoices & Packing Slips', 'tools-for-woocommerce' ), $base );
         $tabs = array(
             'general' => array( 'title' => __( 'General', 'woocommerce-pdf-invoices-packing-slips' ), 'preview_states' => 3 ),
             'documents' => array( 'title' => __( 'Documents', 'woocommerce-pdf-invoices-packing-slips' ), 'preview_states' => 3 ),
         );
-        $has_edi = isset( WPO_WCPDF()->settings->edi );
+        $has_edi = isset( $settings->edi ) || ( is_callable( array( $settings, 'get_instance' ) ) && class_exists( 'WPO\IPS\Settings\SettingsEDI' ) );
         if ( $has_edi ) { $tabs['edi'] = array( 'title' => __( 'E-Documents', 'woocommerce-pdf-invoices-packing-slips' ), 'preview_states' => 1 ); }
         $tabs = apply_filters( 'wpo_wcpdf_settings_tabs', $tabs );
         $tabs['debug'] = array( 'title' => __( 'Advanced', 'woocommerce-pdf-invoices-packing-slips' ) );
         $tabs['upgrade'] = array( 'title' => __( 'Upgrade', 'woocommerce-pdf-invoices-packing-slips' ) );
         self::section_links( $items, 'documents', array_map( static fn( $tab ) => $tab['title'] ?? '', $tabs ), $base, 'tab', 20 );
-        $documents = array();
-        foreach ( WPO_WCPDF()->documents->get_documents( 'all' ) as $document ) {
-            $documents[ $document->get_type() ] = $document->get_title();
-        }
-        if ( isset( $items['documents-documents'] ) ) {
+        if ( isset( $items['documents-documents'] ) && $registry && is_callable( array( $registry, 'get_documents' ) ) ) {
+            $documents = array();
+            foreach ( $registry->get_documents( 'all' ) as $document ) {
+                $documents[ $document->get_type() ] = $document->get_title();
+            }
             self::section_links( $items, 'documents-documents', $documents, add_query_arg( 'tab', 'documents', $base ) );
         }
         if ( $has_edi && isset( $items['documents-edi'] ) ) {

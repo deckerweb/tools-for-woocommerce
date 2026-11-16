@@ -1,0 +1,404 @@
+<?php
+/** Capability-aware WooCommerce toolbar navigation. */
+defined( 'ABSPATH' ) || exit;
+
+final class DDW_TWC_QuickNav {
+    private const ROOT = 'tfwc-quicknav';
+    private const FAVORITES_PAGE = 'tfwc-menu-favorites';
+
+    public static function register(): void {
+        add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
+        add_action( 'wp_enqueue_scripts', array( self::class, 'assets' ) );
+        add_action( 'admin_bar_menu', array( self::class, 'menu' ), 85 );
+        add_action( 'show_user_profile', array( self::class, 'profile' ) );
+        add_action( 'admin_menu', array( self::class, 'register_favorites_page' ) );
+        add_action( 'admin_post_tfwc_save_favorites', array( self::class, 'handle_save' ) );
+    }
+
+    public static function assets(): void {
+        if ( is_admin_bar_showing() && DDW_TWC_Commerce::enabled( 'quicknav_enabled' ) && ( current_user_can( 'edit_products' ) || current_user_can( 'manage_woocommerce' ) || current_user_can( 'edit_shop_orders' ) ) ) {
+            wp_enqueue_style( 'tfwc-quicknav', plugins_url( 'assets/quicknav.css', DDW_TWC_FILE ), array(), DDW_TWC_VERSION . '.' . filemtime( dirname( DDW_TWC_FILE ) . '/assets/quicknav.css' ) );
+        }
+    }
+
+    private static function items(): array {
+        $items = array();
+        if ( current_user_can( 'edit_shop_orders' ) ) {
+            $items['orders'] = array( __( 'Orders', 'woocommerce' ), wc_get_container()->get( Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled() ? 'admin.php?page=wc-orders' : 'edit.php?post_type=shop_order' );
+        }
+        if ( current_user_can( 'edit_products' ) ) {
+            $items['products'] = array( __( 'Products', 'woocommerce' ), 'edit.php?post_type=product' );
+            $items['product-list'] = array( __( 'All products', 'woocommerce' ), 'edit.php?post_type=product', 'products' );
+            if ( current_user_can( get_post_type_object( 'product' )->cap->create_posts ) ) {
+                $items['product-new'] = array( __( 'Add new product', 'woocommerce' ), 'post-new.php?post_type=product', 'products' );
+            }
+            $ids = array_filter( array_map( 'absint', explode( ',', DDW_TWC_Settings::options()['quicknav_products'] ) ) );
+            if ( $ids ) {
+                _prime_post_caches( $ids, false, false );
+                foreach ( $ids as $id ) {
+                    if ( 'product' === get_post_type( $id ) && 'trash' !== get_post_status( $id ) && current_user_can( 'edit_post', $id ) ) {
+                        $items[ 'product-' . $id ] = array( get_the_title( $id ), 'post.php?post=' . $id . '&action=edit', 'important-products', $id );
+                    }
+                }
+                if ( count( array_filter( $items, static fn( $item ) => 'important-products' === ( $item[2] ?? '' ) ) ) ) {
+                    $items['important-products'] = array( __( 'Shortcuts', 'tools-for-woocommerce' ), '', 'products' );
+                }
+            }
+        }
+        foreach ( get_object_taxonomies( 'product', 'objects' ) as $taxonomy ) {
+            if ( $taxonomy->show_ui && ! str_starts_with( $taxonomy->name, 'pa_' ) && current_user_can( $taxonomy->cap->manage_terms ) ) {
+                $items[ 'taxonomy-' . $taxonomy->name ] = array( $taxonomy->labels->menu_name, 'edit-tags.php?post_type=product&taxonomy=' . rawurlencode( $taxonomy->name ), 'taxonomies' );
+            }
+        }
+        if ( current_user_can( 'manage_product_terms' ) ) {
+            $items['attributes'] = array( __( 'Attributes', 'woocommerce' ), 'edit.php?post_type=product&page=product_attributes', 'taxonomies' );
+        }
+        if ( isset( $items['attributes'] ) || array_filter( array_keys( $items ), static fn( $key ) => str_starts_with( $key, 'taxonomy-' ) ) ) {
+            $items['taxonomies'] = array( __( 'Product organization', 'tools-for-woocommerce' ), '' );
+        }
+        foreach ( array( 'products', 'taxonomies' ) as $parent ) {
+            if ( isset( $items[ $parent ] ) ) {
+                self::addon_items( $items, $parent );
+            }
+        }
+        if ( current_user_can( 'view_woocommerce_reports' ) && Automattic\WooCommerce\Utilities\FeaturesUtil::feature_is_enabled( 'analytics' ) ) {
+            $items['analytics'] = array( __( 'Analytics', 'woocommerce' ), 'admin.php?page=wc-admin&path=/analytics/overview' );
+            foreach ( Automattic\WooCommerce\Internal\Admin\Analytics::get_report_pages() as $report ) {
+                $route = $report['path'] ?? '';
+                if ( 'woocommerce-analytics' !== ( $report['parent'] ?? '' ) || ! is_string( $route ) || ! preg_match( '~^/analytics/[a-z0-9_-]+$~', $route ) ) { continue; }
+                if ( ! current_user_can( $report['capability'] ?? ( '/analytics/settings' === $route ? 'manage_woocommerce' : 'view_woocommerce_reports' ) ) ) { continue; }
+                $items[ 'analytics-' . basename( $route ) ] = array( wp_strip_all_tags( $report['title'] ), 'admin.php?page=wc-admin&path=' . $route, 'analytics' );
+            }
+        }
+        if ( current_user_can( 'manage_woocommerce' ) ) {
+            $items['overview'] = array( __( 'Shop settings overview', 'tools-for-woocommerce' ), 'admin.php?page=tfwc-settings-map' );
+            if ( current_user_can( 'manage_options' ) ) {
+                $items['tfwc-settings'] = array( __( 'TfWC settings', 'tools-for-woocommerce' ), DDW_TWC_Settings::url() );
+                $items['designer'] = array( __( 'Email Designer', 'tools-for-woocommerce' ), 'admin.php?page=tfwc-email-designer' );
+            }
+            $items['customers'] = array( __( 'Customers', 'woocommerce' ), 'admin.php?page=wc-admin&path=/customers' );
+            $items['shipping'] = array( __( 'Shipping', 'woocommerce' ), 'admin.php?page=wc-settings&tab=shipping' );
+            if ( ! DDW_TWC_Commerce::enabled( 'hide_payments_menu' ) ) {
+                $items['payments'] = array( __( 'Payments', 'woocommerce' ), 'admin.php?page=wc-settings&tab=checkout' );
+            }
+            if ( defined( 'WC_GERMANIZED_ABSPATH' ) ) {
+                $items['germanized'] = array( 'Germanized', 'admin.php?page=wc-settings&tab=germanized' );
+            }
+            if ( defined( 'WC_GERMANIZED_PRO_ABSPATH' ) ) {
+                $items['germanized-pro'] = array( 'Germanized Pro', 'admin.php?page=wc-settings&tab=germanized-storeabill', 'germanized' );
+            }
+            self::commerce_sections( $items );
+            if ( is_admin() ) {
+                self::woocommerce_sections( $items );
+            }
+            if ( class_exists( 'Cartflows_Ca_Email_Templates', false ) ) {
+                $base = 'admin.php?page=woo-cart-abandonment-recovery';
+                $items['recovery'] = array( __( 'Recovery emails', 'tools-for-woocommerce' ), $base );
+                $items['recovery-follow-up'] = array( __( 'Follow-up emails', 'tools-for-woocommerce' ), $base . '&path=follow-up', 'recovery' );
+                $items['recovery-settings'] = array( __( 'Settings', 'tools-for-woocommerce' ), $base . '&path=settings', 'recovery' );
+                $items['recovery-integrations'] = array( __( 'Integrations', 'tools-for-woocommerce' ), $base . '&path=integrations', 'recovery' );
+            }
+        }
+        if ( function_exists( 'WPO_WCPDF' ) && is_callable( array( WPO_WCPDF()->settings, 'user_can_manage_settings' ) ) && WPO_WCPDF()->settings->user_can_manage_settings() ) {
+            self::document_sections( $items );
+        }
+        if ( defined( 'CARTFLOWS_FILE' ) && current_user_can( 'cartflows_manage_flows_steps' ) ) {
+            $base = 'admin.php?page=cartflows';
+            $items['cartflows'] = array( 'CartFlows', $base );
+            $items['cartflows-flows'] = array( __( 'Funnels', 'cartflows' ), $base . '&path=flows', 'cartflows' );
+            $items['cartflows-checkout'] = array( __( 'Store Checkout', 'cartflows' ), $base . '&path=store-checkout', 'cartflows' );
+            $items['cartflows-analytics'] = array( __( 'Analytics', 'cartflows' ), $base . '&path=analytics', 'cartflows' );
+            if ( current_user_can( 'manage_options' ) ) {
+                $items['cartflows-settings'] = array( __( 'Settings', 'cartflows' ), $base . '&path=settings', 'cartflows' );
+            }
+        }
+
+        $options = DDW_TWC_Settings::options();
+        return array_filter( $items, static function ( string $key ) use ( $items, $options ): bool {
+            while ( isset( $items[$key][2] ) ) {
+                $key = $items[$key][2];
+            }
+            return $options[ 'quicknav_' . self::group( $key ) ];
+        }, ARRAY_FILTER_USE_KEY );
+    }
+
+    private static function section_links( array &$items, string $parent, array $sections, string $base, string $argument = 'section', int $limit = 8 ): void {
+        $sections = array_filter( $sections, static fn( $title, $key ) => is_string( $title ) && ( '' === $key || preg_match( '/^[a-z0-9_-]+$/D', (string) $key ) ), ARRAY_FILTER_USE_BOTH );
+        if ( count( $sections ) > $limit ) { return; }
+        foreach ( $sections as $key => $title ) {
+            $items[ $parent . '-' . ( '' === $key ? 'overview' : $key ) ] = array( wp_strip_all_tags( $title ), '' === $key ? $base : add_query_arg( $argument, $key, $base ), $parent );
+        }
+    }
+
+    private static function commerce_sections( array &$items ): void {
+        $shipping = array(
+            '' => __( 'Shipping zones', 'woocommerce' ),
+            'options' => __( 'Shipping settings', 'woocommerce' ),
+            'classes' => __( 'Classes', 'woocommerce' ),
+        );
+        $methods = WC()->shipping()->get_shipping_methods();
+        if ( isset( $methods['pickup_location'] ) && $methods['pickup_location']->has_settings() ) {
+            $shipping['pickup_location'] = __( 'Local pickup', 'woocommerce' );
+        }
+        self::section_links( $items, 'shipping', $shipping, admin_url( $items['shipping'][1] ) );
+
+        if ( ! isset( $items['payments'] ) ) { return; }
+        $gateways = array( '' => __( 'Overview', 'woocommerce' ) );
+        foreach ( WC()->payment_gateways()->payment_gateways() as $gateway ) {
+            if ( 'yes' === $gateway->enabled && $gateway->get_form_fields() ) {
+                $gateways[ $gateway->id ] = $gateway->get_method_title();
+            }
+        }
+        if ( count( $gateways ) > 6 ) { $gateways = array_slice( $gateways, 0, 1, true ); }
+        self::section_links( $items, 'payments', $gateways, admin_url( $items['payments'][1] ) );
+    }
+
+    private static function woocommerce_sections( array &$items ): void {
+        require_once WC_ABSPATH . 'includes/admin/class-wc-admin-settings.php';
+        $overview = array();
+        foreach ( WC_Admin_Settings::get_settings_pages() as $page ) {
+            if ( ! is_callable( array( $page, 'get_id' ) ) || ! is_callable( array( $page, 'get_sections' ) ) ) { continue; }
+            $tab = $page->get_id();
+            $base = admin_url( 'admin.php?page=wc-settings&tab=' . rawurlencode( $tab ) );
+            if ( is_a( $page, 'WC_GZD_Settings_Germanized' ) && isset( $items['germanized'] ) ) {
+                foreach ( $page->get_tabs() as $module ) {
+                    $name = $module->get_name();
+                    if ( $module->hide_from_main_panel() || $module->needs_install() ) { continue; }
+                    $key = 'germanized-' . sanitize_key( $name );
+                    $items[$key] = array( 'storeabill' === $name ? 'Germanized Pro' : wp_strip_all_tags( $module->get_label() ), $module->get_link(), 'germanized' );
+                    if ( is_callable( array( $module, 'get_sections' ) ) ) {
+                        self::section_links( $items, $key, $module->get_sections(), $module->get_link() );
+                    }
+                }
+            } elseif ( in_array( $tab, array( 'general', 'products', 'tax', 'account', 'email', 'integration', 'advanced' ), true ) ) {
+                $overview[$tab] = array( $base, $page );
+            }
+        }
+        $tabs = apply_filters( 'woocommerce_settings_tabs_array', array() );
+        foreach ( array_intersect_key( $overview, $tabs ) as $tab => [ $base, $page ] ) {
+            $key = 'overview-' . $tab;
+            $items[$key] = array( wp_strip_all_tags( $tabs[$tab] ), $base, 'overview' );
+            $sections = $page->get_sections();
+            if ( count( $sections ) > 1 ) { self::section_links( $items, $key, $sections, $base ); }
+        }
+    }
+
+    private static function document_sections( array &$items ): void {
+        $base = admin_url( 'admin.php?page=wpo_wcpdf_options_page' );
+        $items['documents'] = array( __( 'PDF Invoices & Packing Slips', 'tools-for-woocommerce' ), $base );
+        $tabs = array(
+            'general' => array( 'title' => __( 'General', 'woocommerce-pdf-invoices-packing-slips' ), 'preview_states' => 3 ),
+            'documents' => array( 'title' => __( 'Documents', 'woocommerce-pdf-invoices-packing-slips' ), 'preview_states' => 3 ),
+        );
+        $has_edi = isset( WPO_WCPDF()->settings->edi );
+        if ( $has_edi ) { $tabs['edi'] = array( 'title' => __( 'E-Documents', 'woocommerce-pdf-invoices-packing-slips' ), 'preview_states' => 1 ); }
+        $tabs = apply_filters( 'wpo_wcpdf_settings_tabs', $tabs );
+        $tabs['debug'] = array( 'title' => __( 'Advanced', 'woocommerce-pdf-invoices-packing-slips' ) );
+        $tabs['upgrade'] = array( 'title' => __( 'Upgrade', 'woocommerce-pdf-invoices-packing-slips' ) );
+        self::section_links( $items, 'documents', array_map( static fn( $tab ) => $tab['title'] ?? '', $tabs ), $base, 'tab', 20 );
+        $documents = array();
+        foreach ( WPO_WCPDF()->documents->get_documents( 'all' ) as $document ) {
+            $documents[ $document->get_type() ] = $document->get_title();
+        }
+        if ( isset( $items['documents-documents'] ) ) {
+            self::section_links( $items, 'documents-documents', $documents, add_query_arg( 'tab', 'documents', $base ) );
+        }
+        if ( $has_edi && isset( $items['documents-edi'] ) ) {
+            $sections = apply_filters( 'wpo_ips_edi_settings_sections', array(
+                'settings' => __( 'Settings', 'woocommerce-pdf-invoices-packing-slips' ),
+                'identifiers' => __( 'Identifiers', 'woocommerce-pdf-invoices-packing-slips' ),
+                'taxes' => __( 'Taxes', 'woocommerce-pdf-invoices-packing-slips' ),
+                'network' => __( 'Network', 'woocommerce-pdf-invoices-packing-slips' ),
+            ) );
+            self::section_links( $items, 'documents-edi', $sections, add_query_arg( 'tab', 'edi', $base ) );
+        }
+        $sections = apply_filters( 'wpo_wcpdf_settings_debug_sections', array(
+            'settings' => __( 'Settings', 'woocommerce-pdf-invoices-packing-slips' ),
+            'status' => __( 'Status', 'woocommerce-pdf-invoices-packing-slips' ),
+            'tools' => __( 'Tools', 'woocommerce-pdf-invoices-packing-slips' ),
+            'numbers' => __( 'Numbers', 'woocommerce-pdf-invoices-packing-slips' ),
+        ) );
+        if ( ! isset( $items['documents-debug'] ) ) { return; }
+        self::section_links( $items, 'documents-debug', $sections, add_query_arg( 'tab', 'debug', $base ) );
+    }
+
+    private static function group( string $key ): string {
+        if ( in_array( $key, array( 'orders', 'products', 'customers', 'analytics', 'attributes', 'taxonomies', 'important-products' ), true ) || str_starts_with( $key, 'taxonomy-' ) ) {
+            return 'operations';
+        }
+        return in_array( $key, array( 'overview', 'designer', 'tfwc-settings', 'shipping', 'payments' ), true ) ? 'settings' : 'extensions';
+    }
+
+    /** Register filtered extension links only after validating their target and capability. */
+    private static function addon_items( array &$items, string $parent ): void {
+        $links = apply_filters( 'tfwc_quicknav_' . $parent . '_links', array() );
+        foreach ( (array) $links as $key => $link ) {
+            if ( ! is_array( $link ) || ! is_string( $link['capability'] ?? null ) || ! current_user_can( $link['capability'] ) || ! is_string( $link['label'] ?? null ) || ! is_string( $link['url'] ?? null ) ) { continue; }
+            $url = esc_url_raw( $link['url'], array( 'https', 'http' ) );
+            if ( '' === $url || wp_parse_url( $url, PHP_URL_HOST ) !== wp_parse_url( admin_url(), PHP_URL_HOST ) ) { continue; }
+            $items[ $parent . '-addon-' . sanitize_key( (string) $key ) ] = array( $link['label'], $url, $parent );
+        }
+    }
+
+    private static function icon( string $name ): string {
+        $path = dirname( __DIR__ ) . '/assets/quicknav/' . sanitize_key( $name ) . '.svg';
+        if ( in_array( $name, array( 'users', 'star', 'eye' ), true ) ) {
+            $path = dirname( $path ) . '/menu/' . $name . '.svg';
+        }
+        if ( ! is_file( $path ) ) { return ''; }
+        $svg = str_replace( 'currentColor', '#a7aaad', file_get_contents( $path ) );
+        return '<img class="tfwc-quicknav-icon" src="data:image/svg+xml;base64,' . base64_encode( $svg ) . '" width="17" height="17" alt=""> ';
+    }
+
+    private static function favorites(): array {
+        return array_filter( (array) get_user_option( 'tfwc_quicknav_favorites' ), 'is_string' );
+    }
+
+    public static function menu( WP_Admin_Bar $bar ): void {
+        if ( ! DDW_TWC_Commerce::enabled( 'quicknav_enabled' ) || ! $items = self::items() ) {
+            return;
+        }
+        $options = DDW_TWC_Settings::options();
+        $bar->add_node( array( 'id' => self::ROOT, 'title' => self::icon( $options['quicknav_icon'] ) . esc_html( $options['quicknav_label'] ?: ( $options['rename_menu'] ? DDW_TWC_Commerce::label() : 'WooCommerce' ) ) ) );
+        $favorites = self::favorites();
+        foreach ( array( 'favorites', 'operations', 'settings', 'extensions' ) as $group ) {
+            $bar->add_group( array( 'id' => self::ROOT . '-' . $group, 'parent' => self::ROOT ) );
+        }
+        $secondary = self::ROOT . '-secondary';
+        $bar->add_group( array( 'id' => $secondary, 'parent' => self::ROOT, 'meta' => array( 'class' => 'ab-sub-secondary' ) ) );
+        $icons = array( 'orders' => 'clipboard-list', 'products' => 'package', 'taxonomies' => 'tags', 'analytics' => 'chart-no-axes-combined', 'shipping' => 'truck', 'payments' => 'credit-card', 'designer' => 'mail', 'overview' => 'layers', 'customers' => 'users', 'germanized' => 'store', 'documents' => 'file-text', 'recovery' => 'mail-check', 'cartflows' => 'workflow' );
+        foreach ( $items as $key => $item ) {
+            if ( 'tfwc-settings' === $key ) { continue; }
+            [ $label, $path ] = $item;
+            $parent = $item[2] ?? '';
+            $bar->add_node( array(
+                'meta'   => isset( $item[3] ) ? self::product_action( $item[3], $label, $options['quicknav_product_new_tab'] ) : array(),
+                'id'     => self::ROOT . '-' . $key,
+                'parent' => self::ROOT . '-' . ( $parent ?: self::group( $key ) ),
+                'title'  => ( isset( $icons[$key] ) ? self::icon( $icons[$key] ) : '' ) . esc_html( $label ),
+                'href'   => $path ? esc_url( str_starts_with( $path, 'http' ) ? $path : admin_url( $path ) ) : false,
+            ) );
+        }
+        foreach ( $favorites as $key ) {
+            if ( ! isset( $items[$key] ) || ! $items[$key][1] ) { continue; }
+            $node = $bar->get_node( self::ROOT . '-' . $key );
+            $bar->add_node( array( 'id' => self::ROOT . '-favorite-' . $key, 'parent' => self::ROOT . '-favorites', 'title' => self::icon( 'star' ) . esc_html( self::item_label( $items, $key ) ), 'href' => $node?->href ?? esc_url( $items[$key][1] ) ) );
+        }
+        if ( self::can_access_favorites() ) {
+            $bar->add_node( array( 'id' => self::ROOT . '-edit', 'parent' => $secondary, 'title' => self::icon( 'star' ) . esc_html__( 'My menu favorites', 'tools-for-woocommerce' ), 'href' => esc_url( self::favorites_url() ) ) );
+        }
+        if ( isset( $items['tfwc-settings'] ) ) {
+            $bar->add_node( array( 'id' => self::ROOT . '-tfwc-settings', 'parent' => $secondary, 'title' => self::icon( 'settings' ) . esc_html__( 'TfWC settings', 'tools-for-woocommerce' ), 'href' => esc_url( DDW_TWC_Settings::url() ) ) );
+        }
+    }
+
+    private static function product_action( int $id, string $title, bool $new_tab ): array {
+        $post = get_post( $id );
+        if ( ! $post || ! current_user_can( 'edit_post', $id ) ) { return array(); }
+        $meta = array( 'class' => 'tfwc-quicknav-product', 'title' => $title );
+
+        if ( is_post_publicly_viewable( $post ) ) {
+            $url = get_permalink( $post );
+            $label = sprintf( __( 'View product: %s', 'tools-for-woocommerce' ), $title );
+        } elseif ( in_array( $post->post_status, array( 'draft', 'pending', 'future' ), true ) ) {
+            $url = get_preview_post_link( $post );
+            $label = sprintf( __( 'Open product preview: %s', 'tools-for-woocommerce' ), $title );
+        } else {
+            return $meta;
+        }
+
+        if ( ! $url || ! esc_url( $url ) ) { return $meta; }
+        if ( $new_tab ) {
+            $label = sprintf( __( '%s (opens in a new tab)', 'tools-for-woocommerce' ), $label );
+        }
+        $meta['html'] = sprintf( '<a class="ab-item tfwc-quicknav-product-view" role="menuitem" href="%s" aria-label="%s" title="%s"%s>%s</a>', esc_url( $url ), esc_attr( $label ), esc_attr( $label ), $new_tab ? ' target="_blank" rel="noopener noreferrer"' : '', self::icon( 'eye' ) );
+        return $meta;
+    }
+
+    private static function item_label( array $items, string $key ): string {
+        $labels = array( $items[$key][0] );
+        while ( isset( $items[$key][2], $items[ $items[$key][2] ] ) ) {
+            $key = $items[$key][2];
+            array_unshift( $labels, $items[$key][0] );
+        }
+        return implode( ' → ', $labels );
+    }
+
+    public static function favorites_url(): string {
+        return admin_url( 'index.php?page=' . self::FAVORITES_PAGE );
+    }
+
+    private static function can_access_favorites(): bool {
+        return current_user_can( 'read' ) && DDW_TWC_Commerce::enabled( 'quicknav_enabled' )
+            && ( current_user_can( 'edit_products' ) || current_user_can( 'edit_shop_orders' )
+                || current_user_can( 'manage_woocommerce' ) || current_user_can( 'view_woocommerce_reports' ) );
+    }
+
+    public static function register_favorites_page(): void {
+        if ( ! self::can_access_favorites() ) { return; }
+
+        $title = __( 'My menu favorites', 'tools-for-woocommerce' );
+        $hook = add_dashboard_page( $title, $title, 'read', self::FAVORITES_PAGE, array( self::class, 'favorites_page' ) );
+        if ( $hook ) {
+            add_action( 'load-' . $hook, static function (): void {
+                add_action( 'admin_enqueue_scripts', static function (): void {
+                    wp_enqueue_script( 'tfwc-quicknav-profile', plugins_url( 'assets/quicknav-profile.js', DDW_TWC_FILE ), array(), DDW_TWC_VERSION . '.' . filemtime( dirname( DDW_TWC_FILE ) . '/assets/quicknav-profile.js' ), true );
+                } );
+            } );
+        }
+    }
+
+    public static function profile(): void {
+        if ( ! self::can_access_favorites() ) { return; }
+        echo '<h2>' . esc_html__( 'QuickNav', 'tools-for-woocommerce' ) . '</h2><p><a href="' . esc_url( self::favorites_url() ) . '">' . esc_html__( 'My menu favorites', 'tools-for-woocommerce' ) . '</a></p>';
+    }
+
+    public static function favorites_page(): void {
+        if ( ! self::can_access_favorites() ) { wp_die( esc_html__( 'You are not allowed to access this page.' ), '', array( 'response' => 403 ) ); }
+
+        echo '<div class="wrap"><h1>' . esc_html__( 'My menu favorites', 'tools-for-woocommerce' ) . '</h1>';
+        if ( isset( $_GET['updated'] ) && '1' === $_GET['updated'] ) {
+            wp_admin_notice( __( 'Settings saved.' ), array( 'type' => 'success' ) );
+        }
+        echo '<form action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" method="post"><input type="hidden" name="action" value="tfwc_save_favorites">';
+        self::favorites_fields( self::items() );
+        submit_button();
+        echo '</form></div>';
+    }
+
+    private static function favorites_fields( array $items ): void {
+        $items = array_filter( $items, static fn( $item ) => '' !== $item[1] );
+        $favorites = array_intersect( self::favorites(), array_keys( $items ) );
+        echo '<section id="tfwc-favorites"><h2>' . esc_html__( 'WooCommerce QuickNav favorites', 'tools-for-woocommerce' ) . '</h2><ul data-tfwc-selected>';
+        foreach ( $favorites as $key ) {
+            echo '<li>' . esc_html( self::item_label( $items, $key ) ) . '</li>';
+        }
+        echo '</ul><details><summary>' . ( $favorites ? esc_html__( 'Edit favorites', 'tools-for-woocommerce' ) : esc_html__( 'Add favorites', 'tools-for-woocommerce' ) ) . '</summary>';
+        echo '<p><label for="tfwc-favorites-search">' . esc_html__( 'Search shortcuts', 'tools-for-woocommerce' ) . '</label> <input type="search" id="tfwc-favorites-search"></p>';
+        wp_nonce_field( 'tfwc_quicknav_favorites', 'tfwc_quicknav_nonce', false );
+        echo '<div style="max-height:18rem;overflow:auto;max-width:42rem">';
+        foreach ( $items as $key => $item ) {
+            printf( '<p data-tfwc-choice><label><input type="checkbox" name="tfwc_favorites[]" value="%s" %s> %s</label></p>', esc_attr( $key ), checked( in_array( $key, $favorites, true ), true, false ), esc_html( self::item_label( $items, $key ) ) );
+        }
+        echo '</div></details></section>';
+    }
+
+    public static function handle_save(): void {
+        if ( ! self::save() ) { wp_die( esc_html__( 'You are not allowed to access this page.' ), '', array( 'response' => 403 ) ); }
+        wp_safe_redirect( add_query_arg( 'updated', '1', self::favorites_url() ) );
+        exit;
+    }
+
+    public static function save(): bool {
+        $nonce = $_POST['tfwc_quicknav_nonce'] ?? '';
+        if ( ! is_string( $nonce ) || ! wp_verify_nonce( wp_unslash( $nonce ), 'tfwc_quicknav_favorites' ) || ! self::can_access_favorites() ) {
+            return false;
+        }
+        $items = array_filter( self::items(), static fn( $item ) => '' !== $item[1] );
+        $submitted = isset( $_POST['tfwc_favorites'] ) && is_array( $_POST['tfwc_favorites'] ) ? wp_unslash( $_POST['tfwc_favorites'] ) : array();
+        $selected = array_intersect( array_keys( $items ), array_filter( $submitted, 'is_string' ) );
+        $hidden = array_diff( self::favorites(), array_keys( $items ) );
+        $favorites = array_values( array_merge( $hidden, $selected ) );
+        return $favorites === self::favorites() || update_user_option( get_current_user_id(), 'tfwc_quicknav_favorites', $favorites );
+    }
+}

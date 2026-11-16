@@ -4,7 +4,7 @@ Tags: woocommerce, catalog, cart, checkout, cleanup
 Requires at least: 7.0
 Tested up to: 7.1.4
 Requires PHP: 8.3
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,17 @@ Einstellungen bleiben standardmäßig erhalten. Nur bei aktivierter Löschoption
 
 == Changelog ==
 
+= 1.1.0 — 2026-11-16 =
+
+* Neu: QuickNav mit Lucide-Icons, anpassbarem Haupteintrag, wichtigen Produkten und gruppierten Shop- und Erweiterungslinks.
+* Neu: WooCommerce QuickNav und persönliche Favoriten pro Shop.
+* Neu: Branding und Beispielvorschau für Recovery-Mails.
+* Neu: Vorschau nach Zahlungsstatus, Anzeigeoptionen für Bestellpositionen und Bestellnummernsuche.
+* Neu: Decorator-Übernahmehilfe für veröffentlichte Mail-Einstellungen und Import in einen Entwurf.
+* Verbessert: QuickNav bietet eine eigene Seite für persönliche Menüfavoriten und kann Produktansicht und Vorschau in einem neuen Tab öffnen.
+* Verbessert: Kompakte, durchsuchbare QuickNav-Favoriten und verschachtelte Einstellungslinks für WooCommerce, Germanized und PDF-Rechnungen.
+* Verbessert: Module und Verwaltung trennen Konfiguration und Einstellungsübertragung.
+
 = 1.0.0 — 2026-11-13 =
 
 * Neu: Shop-Einstellungsübersicht mit Direkteinstiegen sowie Prüfungen für Shop-Seiten und Versandzonen.
@@ -69,6 +80,12 @@ Einstellungen bleiben standardmäßig erhalten. Nur bei aktivierter Löschoption
 * Behoben: Fehlende deutsche Beschriftungen in der Einstellungsübersicht ergänzt.
 
 = 0.3.0 — 2026-11-10 =
+* Neu: Download-Prüfung an Bestellungen, Angebotsprüfung und Versandcheck im E-Mail-Designer.
+* Neu: Optionale Unterstützungshinweise in Abschlussmails kostenloser Bestellungen, Produktdaten in Kataloganfragen und druckbare Packlisten.
+* Neu: Download-Prüfung an Bestellungen, Angebotsprüfung und Versandcheck im E-Mail-Designer.
+* Neu: Optionale Unterstützungshinweise in Abschlussmails kostenloser Bestellungen, Produktdaten in Kataloganfragen und druckbare Packlisten.
+* Neu: Alle Einstellungen, allgemeine Einstellungen oder den E-Mail-Designer separat übertragen und Importe vor dem Einspielen prüfen.
+* Neu: Unterstützte cxThemes-Texte und Branding in einen Entwurf übernehmen und E-Mail-Vorschauen vor der Veröffentlichung prüfen.
 * Neu: Katalogbetrieb mit optional ausgeblendeten Preisen, Erklärung und Kontaktlink.
 * Neu: Warenkorb-Regeln für genau einen Artikel, Mindest-/Höchstmengen, Produktwerte und Mengenschritte.
 * Neu: Optionale freiwillige Unterstützungshinweise für kostenlose physische Produkte und Downloads.

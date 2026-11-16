@@ -3,7 +3,7 @@
  * Plugin Name: Tools for WooCommerce
  * Plugin URI: https://deckerwebplugins.com/en/plugins/tools-for-woocommerce/
  * Description: A tidier shop admin, email designer, free offers, catalog mode and flexible cart rules for WooCommerce.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 7.0
  * Requires PHP: 8.3
  * Author: David Decker – DECKERWEB
@@ -21,7 +21,7 @@
 defined( 'ABSPATH' ) || exit;
 if ( defined( 'DDW_TWC_FILE' ) ) { return; }
 define( 'DDW_TWC_FILE', __FILE__ );
-define( 'DDW_TWC_VERSION', '1.0.0' );
+define( 'DDW_TWC_VERSION', '1.1.0' );
 require_once __DIR__ . '/includes/write-lock.php';
 require_once __DIR__ . '/includes/settings.php';
 require_once __DIR__ . '/includes/commerce.php';
@@ -63,6 +63,8 @@ function ddw_twc_boot(): void {
     require_once __DIR__ . '/includes/practice-tools.php';
     add_action( 'admin_init', array( 'DDW_TWC_Practice_Tools', 'register' ) );
     DDW_TWC_Commerce::register();
+    require_once __DIR__ . '/includes/quicknav.php';
+    DDW_TWC_QuickNav::register();
     if ( is_admin() ) {
         require_once __DIR__ . '/includes/settings-map.php';
         DDW_TWC_Settings_Map::register();

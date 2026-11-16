@@ -1,12 +1,16 @@
-![Tools for WooCommerce](docs/artwork/github-banner-en-1280x640.png)
-
 # Tools for WooCommerce
 
 [Deutsch](README-de.md)
 
 Tools for WooCommerce adds a calmer workspace and clearly configurable store features to WooCommerce. Regular sales, free offers, a presentation catalog and order limits can be configured for each store.
 
-Version 1.0.0 · WordPress 7.0+ · PHP 8.3+ · WooCommerce 11.1.2+
+Version 1.0.0-rc.4 · WordPress 7.0+ · PHP 8.3+ · WooCommerce 11.1.2+
+
+![Email Designer](docs/screenshots/designer.png)
+
+![Nine base styles](docs/screenshots/styles.png)
+
+![Shop settings overview](docs/screenshots/matrix.png)
 
 [At a glance](#section-0) · [Installation and first steps](#section-1) · [Features and usage](#section-2) · [Requirements and limits](#section-3) · [FAQ](#section-4) · [Changelog](#section-5) · [About the project](#section-6) · [Help and security](#section-7)
 
@@ -29,12 +33,6 @@ Version 1.0.0 · WordPress 7.0+ · PHP 8.3+ · WooCommerce 11.1.2+
 - **A checkout for free offers.** Ship materials or provide downloads at zero cost. An optional support message can link to an external page.
 - **Exactly one copy per order.** One rule limits the entire cart to one unit. Use quantity and value limits for other offers.
 - **Shorter paths in shop admin.** Reduce recommendations and optionally split the WooCommerce menu into everyday tasks and management.
-
-![Email Designer](docs/screenshots/designer.png)
-
-![Nine base styles](docs/screenshots/styles.png)
-
-![Shop settings overview](docs/screenshots/matrix.png)
 
 <a id="section-1"></a>
 
@@ -121,7 +119,7 @@ Settings remain by default. Only the opt-in deletion setting removes this plugin
 
 ## Changelog
 
-### 1.0.0 — 2026-11-13
+### 1.0.0-rc.4 — 2026-11-13
 
 - **New:** Shop settings overview with direct links and checks for shop pages and shipping zones.
 - **New:** Email Designer with nine base styles, dynamic tags and support for Germanized templates.
@@ -164,3 +162,7 @@ Developed and published by David Decker – DECKERWEB. Tools for WooCommerce com
 © 2026 David Decker – DECKERWEB. Plugin: GPL v2 or later / GPL-2.0-or-later.
 
 [Plugin website](https://deckerwebplugins.com/en/plugins/tools-for-woocommerce/) · [LICENSE](LICENSE)
+
+### Extending WooCommerce QuickNav
+
+Use `tfwc_quicknav_products_links` or `tfwc_quicknav_taxonomies_links` to add links below Products or Categories, brands & attributes. Return entries keyed by a unique identifier, each with a plain-text `label`, a same-site absolute `url`, and the WordPress `capability` required at the destination. The target must still enforce its own permissions.

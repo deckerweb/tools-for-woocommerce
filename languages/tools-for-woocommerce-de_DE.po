@@ -1072,3 +1072,234 @@ msgstr "Sonstiges"
 #: tools-for-woocommerce.php
 msgid "A tidier shop admin, email designer, free offers, catalog mode and flexible cart rules for WooCommerce."
 msgstr "Übersichtlicher Shop-Admin, E-Mail-Designer, kostenlose Angebote, Katalogmodus und flexible Warenkorb-Regeln für WooCommerce."
+
+msgid "Show QuickNav in the WordPress toolbar"
+msgstr "QuickNav in der WordPress-Werkzeugleiste anzeigen"
+
+msgid "Show orders, products, customers and analytics"
+msgstr "Bestellungen, Produkte, Kunden und Analysen anzeigen"
+
+msgid "Show shop settings and the Email Designer"
+msgstr "Shop-Einstellungen und E-Mail-Designer anzeigen"
+
+msgid "Show links to supported extensions"
+msgstr "Links zu unterstützten Erweiterungen anzeigen"
+
+msgid "Recovery emails"
+msgstr "Warenkorb-Erinnerungen"
+
+msgid "Use the published Email Designer style for recovery emails"
+msgstr "Veröffentlichtes E-Mail-Design für Warenkorb-Erinnerungen verwenden"
+
+msgid "Manage recovery email templates"
+msgstr "Vorlagen für Warenkorb-Erinnerungen verwalten"
+
+msgid "Recovery email (sample cart)"
+msgstr "Warenkorb-Erinnerung (Beispielwarenkorb)"
+
+msgid "Your cart is waiting"
+msgstr "Dein Warenkorb wartet"
+
+msgid "You left an item in your shopping cart."
+msgstr "In deinem Warenkorb liegt noch ein Artikel."
+
+msgid "Sample product"
+msgstr "Beispielprodukt"
+
+msgid "Return to your cart"
+msgstr "Zurück zum Warenkorb"
+
+msgid "Unsubscribe"
+msgstr "Abmelden"
+
+msgid "Edit favorites"
+msgstr "Favoriten bearbeiten"
+
+msgid "WooCommerce QuickNav favorites"
+msgstr "WooCommerce QuickNav-Favoriten"
+
+msgid "No accessible order with that number was found."
+msgstr "Unter dieser Nummer wurde keine zugängliche Bestellung gefunden."
+
+msgid "PDF Invoices & Packing Slips"
+msgstr "PDF-Rechnungen und Lieferscheine"
+
+msgid "Back to modules"
+msgstr "Zurück zu den Modulen"
+
+msgid "Categories, brands & attributes"
+msgstr "Kategorien, Marken und Attribute"
+
+msgid "Choose up to 15 products for everyone who can edit them."
+msgstr "Bis zu 15 Produkte für alle auswählen, die sie bearbeiten dürfen."
+
+msgid "Configure"
+msgstr "Konfigurieren"
+
+msgid "Configure %s"
+msgstr "%s konfigurieren"
+
+msgid "Edit personal favorites"
+msgstr "Persönliche Favoriten bearbeiten"
+
+msgid "Follow-up emails"
+msgstr "Erinnerungs-E-Mails"
+
+msgid "Free shipping, downloads and voluntary support."
+msgstr "Kostenloser Versand, Downloads und freiwillige Unterstützung."
+
+msgid "Important products"
+msgstr "Wichtige Produkte"
+
+msgid "Individual settings"
+msgstr "Einzelne Einstellungen"
+
+msgid "Integrations"
+msgstr "Integrationen"
+
+msgid "Modules"
+msgstr "Module"
+
+msgid "Present products and receive enquiries."
+msgstr "Produkte präsentieren und Anfragen erhalten."
+
+msgid "Preview preferences and recovery email branding."
+msgstr "Vorschauoptionen und Branding für Recovery-Mails."
+
+msgid "Quantity and order value limits."
+msgstr "Grenzen für Mengen und Bestellwerte."
+
+msgid "Shop admin navigation, promotions and order screens."
+msgstr "Shop-Navigation, Werbehinweise und Bestellansichten."
+
+msgid "Shop shortcuts and important products in the WordPress toolbar."
+msgstr "Shop-Direktlinks und wichtige Produkte in der WordPress-Toolbar."
+
+msgid "TfWC settings"
+msgstr "TfWC-Einstellungen"
+
+msgid "Toolbar & QuickNav"
+msgstr "Toolbar & QuickNav"
+
+msgid "Toolbar icon"
+msgstr "Toolbar-Icon"
+
+msgid "Toolbar menu name"
+msgstr "Name im Toolbar-Menü"
+
+msgid "Product organization"
+msgstr "Sortiment"
+
+msgid "Add favorites"
+msgstr "Favoriten hinzufügen"
+
+msgid "Search shortcuts"
+msgstr "Direktlinks suchen"
+
+msgid "Barcode"
+msgstr "Barcode"
+
+msgid "Boxes"
+msgstr "Kisten"
+
+msgid "Chart"
+msgstr "Diagramm"
+
+msgid "Checklist"
+msgstr "Checkliste"
+
+msgid "Credit card"
+msgstr "Kreditkarte"
+
+msgid "Document"
+msgstr "Dokument"
+
+msgid "Headphones"
+msgstr "Kopfhörer"
+
+msgid "Layers"
+msgstr "Ebenen"
+
+msgid "Confirmed mail"
+msgstr "Bestätigte Mail"
+
+msgid "Envelope"
+msgstr "Umschlag"
+
+msgid "Package"
+msgstr "Paket"
+
+msgid "Gear"
+msgstr "Zahnrad"
+
+msgid "Shopping bag"
+msgstr "Einkaufstasche"
+
+msgid "Shopping cart"
+msgstr "Warenkorb"
+
+msgid "Storefront"
+msgstr "Laden"
+
+msgid "Tag"
+msgstr "Etikett"
+
+msgid "Tags"
+msgstr "Etiketten"
+
+msgid "Truck"
+msgstr "Lieferwagen"
+
+msgid "Workflow"
+msgstr "Ablauf"
+
+msgid "Product shortcuts"
+msgstr "Produkt-Schnellzugriffe"
+
+msgid "QuickNav → Products → Shortcuts"
+msgstr "QuickNav → Produkte → Schnellzugriffe"
+
+msgid "Shortcuts"
+msgstr "Schnellzugriffe"
+
+msgid "Choose up to 15 products. Everyone who can edit a selected product can reach it here from the WordPress toolbar."
+msgstr "Bis zu 15 Produkte auswählen. Wer ein ausgewähltes Produkt bearbeiten darf, kann es über diesen Pfad in der WordPress-Werkzeugleiste direkt öffnen."
+
+msgid "Personal menu favorites"
+msgstr "Persönliche Menüfavoriten"
+
+msgid "In your profile, choose your own QuickNav links to areas such as orders or analytics."
+msgstr "Im Profil kannst du eigene QuickNav-Links zu Bereichen wie Bestellungen oder Analysen auswählen."
+
+msgid "Edit my menu favorites"
+msgstr "Meine Menüfavoriten bearbeiten"
+
+msgid "View product: %s"
+msgstr "Produkt ansehen: %s"
+
+msgid "Open product preview: %s"
+msgstr "Entwurf als Vorschau öffnen: %s"
+
+msgid "Features can be switched separately"
+msgstr "Funktionen einzeln schaltbar"
+
+msgid "You can select up to 15 products."
+msgstr "Es können bis zu 15 Produkte ausgewählt werden."
+
+msgid "Selected products"
+msgstr "Ausgewählte Produkte"
+
+msgid "Remove %s"
+msgstr "%s entfernen"
+
+msgid "My menu favorites"
+msgstr "Meine Menüfavoriten"
+
+msgid "%s (opens in a new tab)"
+msgstr "%s (öffnet in einem neuen Tab)"
+
+msgid "Open product pages and previews in a new tab"
+msgstr "Produktansicht und Vorschau in neuem Tab öffnen"
+
+msgid "Choose your own QuickNav links to areas such as orders or analytics."
+msgstr "Eigene QuickNav-Links zu Bereichen wie Bestellungen oder Analysen auswählen."

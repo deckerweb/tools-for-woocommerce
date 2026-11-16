@@ -1,12 +1,16 @@
-![Tools for WooCommerce](docs/artwork/github-banner-de-1280x640.png)
-
 # Tools for WooCommerce
 
 [English](README.md)
 
 Tools for WooCommerce ergänzt WooCommerce um eine ruhigere Arbeitsoberfläche und klar einstellbare Shop-Funktionen. Regulärer Verkauf, kostenlose Angebote, Präsentationskatalog und Bestellgrenzen lassen sich passend zum jeweiligen Shop konfigurieren.
 
-Version 1.0.0 · WordPress ab 7.0 · PHP ab 8.3 · WooCommerce ab 11.1.2
+Version 1.0.0-rc.4 · WordPress ab 7.0 · PHP ab 8.3 · WooCommerce ab 11.1.2
+
+![E-Mail-Designer](docs/screenshots/designer.png)
+
+![Neun Grundstile](docs/screenshots/styles.png)
+
+![Shop-Einstellungen im Überblick](docs/screenshots/matrix.png)
 
 [Auf einen Blick](#section-0) · [Installation und erste Schritte](#section-1) · [Funktionen und Bedienung](#section-2) · [Voraussetzungen und Grenzen](#section-3) · [FAQ](#section-4) · [Änderungsverlauf](#section-5) · [Über das Projekt](#section-6) · [Hilfe und Sicherheit](#section-7)
 
@@ -29,12 +33,6 @@ Version 1.0.0 · WordPress ab 7.0 · PHP ab 8.3 · WooCommerce ab 11.1.2
 - **Gratisangebote mit passendem Bestellablauf.** Material versenden oder Dateien bereitstellen, jeweils für 0 €. Ein freiwilliger Unterstützungshinweis kann auf ein externes Angebot verweisen.
 - **Genau ein Exemplar pro Bestellung.** Eine Regel begrenzt den gesamten Warenkorb auf ein Stück. Für andere Angebote lassen sich Mengen- und Wertgrenzen einstellen.
 - **Kürzere Wege im Shop-Admin.** Empfehlungen reduzieren und das WooCommerce-Menü auf Wunsch in Tagesgeschäft und Verwaltung aufteilen.
-
-![E-Mail-Designer](docs/screenshots/designer.png)
-
-![Neun Grundstile](docs/screenshots/styles.png)
-
-![Shop-Einstellungen im Überblick](docs/screenshots/matrix.png)
 
 <a id="section-1"></a>
 
@@ -121,7 +119,7 @@ Einstellungen bleiben standardmäßig erhalten. Nur bei aktivierter Löschoption
 
 ## Änderungsverlauf
 
-### 1.0.0 — 2026-11-13
+### 1.0.0-rc.4 — 2026-11-13
 
 - **Neu:** Shop-Einstellungsübersicht mit Direkteinstiegen sowie Prüfungen für Shop-Seiten und Versandzonen.
 - **Neu:** E-Mail-Designer mit neun Grundstilen, Dynamic Tags und Unterstützung für Germanized-Vorlagen.
@@ -164,3 +162,7 @@ Entwickelt und herausgegeben von David Decker – DECKERWEB. Tools for WooCommer
 © 2026 David Decker – DECKERWEB. Plugin: GPL v2 or later / GPL-2.0-or-later.
 
 [Plugin-Website](https://deckerwebplugins.com/de/plugins/tools-for-woocommerce/) · [LICENSE](LICENSE)
+
+### WooCommerce QuickNav erweitern
+
+Über `tfwc_quicknav_products_links` und `tfwc_quicknav_taxonomies_links` können Erweiterungen Links unter Produkte beziehungsweise Kategorien, Marken und Attribute einhängen. Jeder Eintrag braucht einen eindeutigen Schlüssel, einen Text in `label`, eine absolute gleichseitige `url` und die am Ziel erforderliche WordPress-Berechtigung in `capability`. Die Zielseite prüft ihre Berechtigungen weiterhin selbst.

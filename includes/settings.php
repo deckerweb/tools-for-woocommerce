@@ -11,6 +11,9 @@ final class DDW_TWC_Settings {
      */
     public static function defaults() {
         return array(
+            'quicknav_enabled' => false, 'quicknav_operations' => true, 'quicknav_settings' => true, 'quicknav_extensions' => true,
+            'recovery_branding' => false,
+            'quicknav_label' => '', 'quicknav_icon' => 'shopping-cart', 'quicknav_products' => '', 'quicknav_product_new_tab' => false,
             'hide_marketplace_ads' => true, 'hide_payment_ads' => true,
             'hide_shipping_ads' => true, 'hide_promo_notes' => true,
             'hide_setup_tasks' => true, 'hide_setup_redirect' => false,
@@ -115,7 +118,12 @@ final class DDW_TWC_Settings {
                 $out[$key] = is_string( $value ) && in_array( $value, array( 'standard', 'free_physical', 'free_downloads' ), true ) ? $value : 'standard';
             } elseif ( 'admin_icon' === $key ) {
                 $out[$key] = is_string( $value ) && in_array( $value, self::icons(), true ) ? $value : '';
-            } elseif ( in_array( $key, array( 'admin_label', 'settings_map_menu_label' ), true ) ) {
+            } elseif ( 'quicknav_icon' === $key ) {
+                $out[$key] = is_string( $value ) && preg_match( '/^[a-z-]+$/D', $value ) && is_file( dirname( __DIR__ ) . '/assets/quicknav/' . $value . '.svg' ) ? $value : $default;
+            } elseif ( 'quicknav_products' === $key ) {
+                $ids = is_string( $value ) ? preg_split( '/[\s,]+/', substr( $value, 0, 600 ), -1, PREG_SPLIT_NO_EMPTY ) : ( is_array( $value ) ? array_filter( array_slice( $value, 0, 30 ), 'is_scalar' ) : array() );
+                $out[$key] = implode( ', ', array_slice( array_unique( array_filter( array_map( 'intval', $ids ), static fn( $id ) => $id > 0 ) ), 0, 15 ) );
+            } elseif ( in_array( $key, array( 'admin_label', 'settings_map_menu_label', 'quicknav_label' ), true ) ) {
                 $label = is_string( $value ) ? sanitize_text_field( $value ) : '';
                 $out[$key] = '' !== $label ? wp_html_excerpt( $label, 60, '' ) : $default;
             } else { $out[$key] = in_array( $value, array( true, 1, '1' ), true ); }
@@ -239,9 +247,12 @@ final class DDW_TWC_Settings {
     public static function assets( $hook ) {
         if ( ! in_array( $hook, array( 'settings_page_tools-for-woocommerce', 'woocommerce_page_tools-for-woocommerce' ), true ) ) { return; }
         self::chrome_assets();
-        if ( 'offers' === self::requested_tab() && class_exists( 'DDW_TWC_Practice_Tools', false ) ) {
+        if ( class_exists( 'WooCommerce' ) && in_array( self::requested_tab(), array( 'offers', 'quicknav' ), true ) ) {
             wp_enqueue_script( 'wc-enhanced-select' );
             wp_enqueue_style( 'woocommerce_admin_styles' );
+            if ( 'quicknav' === self::requested_tab() ) {
+                wp_enqueue_script( 'ddw-twc-product-shortcuts', plugins_url( 'assets/product-shortcuts.js', DDW_TWC_FILE ), array( 'jquery', 'wc-enhanced-select' ), DDW_TWC_VERSION, true );
+            }
         }
     }
 
@@ -301,18 +312,39 @@ final class DDW_TWC_Settings {
         }
         echo '</div>';
         $tab = self::requested_tab();
-        $tabs = array(
-            'tidy' => __( 'Tidy shop', 'tools-for-woocommerce' ),
-            'offers' => __( 'Free offers', 'tools-for-woocommerce' ),
-            'catalog' => __( 'Catalog', 'tools-for-woocommerce' ),
-            'rules' => __( 'Cart Rules', 'tools-for-woocommerce' ),
-            'management' => __( 'Management', 'tools-for-woocommerce' ),
+        $modules = array(
+            'tidy' => array( __( 'Tidy shop', 'tools-for-woocommerce' ), __( 'Shop admin navigation, promotions and order screens.', 'tools-for-woocommerce' ), null ),
+            'quicknav' => array( __( 'Toolbar & QuickNav', 'tools-for-woocommerce' ), __( 'Shop shortcuts and important products in the WordPress toolbar.', 'tools-for-woocommerce' ), $options['quicknav_enabled'] ),
+            'offers' => array( __( 'Free offers', 'tools-for-woocommerce' ), __( 'Free shipping, downloads and voluntary support.', 'tools-for-woocommerce' ), 'standard' !== $options['operation_mode'] ),
+            'catalog' => array( __( 'Catalog', 'tools-for-woocommerce' ), __( 'Present products and receive enquiries.', 'tools-for-woocommerce' ), $options['catalog_enabled'] ),
+            'rules' => array( __( 'Cart Rules', 'tools-for-woocommerce' ), __( 'Quantity and order value limits.', 'tools-for-woocommerce' ), $options['rules_enabled'] ),
+            'email' => array( __( 'Email Designer', 'tools-for-woocommerce' ), __( 'Preview preferences and recovery email branding.', 'tools-for-woocommerce' ), null ),
         );
-        echo '<nav class="nav-tab-wrapper ddw-twc-tabs" aria-label="' . esc_attr__( 'Settings sections', 'tools-for-woocommerce' ) . '">';
+        $tabs = array( 'modules' => __( 'Modules', 'tools-for-woocommerce' ), 'management' => __( 'Management', 'tools-for-woocommerce' ) );
+        $current = 'management' === $tab ? 'management' : 'modules';
+        echo '<div class="ddw-twc-admin-panel"><nav class="ddw-twc-tabs" aria-label="' . esc_attr__( 'Settings sections', 'tools-for-woocommerce' ) . '">';
         foreach ( $tabs as $id => $label ) {
-            echo '<a href="' . esc_url( self::tab_url( $id ) ) . '" class="nav-tab' . ( $id === $tab ? ' nav-tab-active" aria-current="page"' : '"' ) . '>' . esc_html( $label ) . '</a>';
+            $icon = 'modules' === $id ? 'layers' : 'settings';
+            echo '<a href="' . esc_url( self::tab_url( $id ) ) . '"' . ( $id === $current ? ' aria-current="' . ( $tab === $id ? 'page' : 'location' ) . '"' : '' ) . '><img src="' . esc_url( plugins_url( 'assets/quicknav/' . $icon . '.svg', DDW_TWC_FILE ) ) . '" width="18" height="18" alt="">' . esc_html( $label ) . '</a>';
         }
-        echo '</nav><h2 class="ddw-twc-tab-title">' . esc_html( $tabs[$tab] ) . '</h2>';
+        echo '</nav><div class="ddw-twc-admin-content">';
+        if ( 'modules' === $tab ) {
+            echo '<h2 class="screen-reader-text">' . esc_html( $tabs['modules'] ) . '</h2><div class="ddw-twc-module-list">';
+            foreach ( $modules as $id => [ $label, $description, $enabled ] ) {
+                $status = null === $enabled ? __( 'Features can be switched separately', 'tools-for-woocommerce' ) : ( $enabled ? __( 'Active', 'tools-for-woocommerce' ) : __( 'Inactive', 'tools-for-woocommerce' ) );
+                $status_class = null === $enabled ? 'ddw-twc-module-note' : 'ddw-twc-module-badge ' . ( $enabled ? 'is-active' : 'is-inactive' );
+                echo '<section><div><h3>' . esc_html( $label ) . '</h3><p>' . esc_html( $description ) . '</p></div><span class="' . esc_attr( $status_class ) . '">' . esc_html( $status ) . '</span><a class="button" aria-label="' . esc_attr( sprintf( __( 'Configure %s', 'tools-for-woocommerce' ), $label ) ) . '" href="' . esc_url( self::tab_url( $id ) ) . '">' . esc_html__( 'Configure', 'tools-for-woocommerce' ) . '</a></section>';
+            }
+            echo '</div>';
+            echo '</div></div>';
+            self::footer();
+            echo '</div>';
+            return;
+        }
+        if ( 'modules' === $current ) {
+            $back = esc_attr__( 'Back to modules', 'tools-for-woocommerce' );
+            echo '<header class="ddw-twc-module-heading"><a class="ddw-twc-module-back" href="' . esc_url( self::tab_url( 'modules' ) ) . '" aria-label="' . $back . '" title="' . $back . '"><span aria-hidden="true">←</span></a><h2>' . esc_html( $modules[$tab][0] ) . '</h2></header>';
+        }
         if ( 'management' === $tab ) {
             self::transfer_form();
         }
@@ -321,6 +353,8 @@ final class DDW_TWC_Settings {
         wp_nonce_field( 'ddw_twc_save_' . $tab );
         match ( $tab ) {
             'tidy' => self::tidy_fields( $options ),
+            'quicknav' => self::quicknav_fields( $options ),
+            'email' => self::email_fields( $options ),
             'offers' => self::offer_fields( $options ),
             'catalog' => self::catalog_fields( $options ),
             'rules' => self::rule_fields( $options ),
@@ -332,6 +366,7 @@ final class DDW_TWC_Settings {
         if ( 'management' === $tab ) {
             echo '<p class="description">' . esc_html__( 'Tested with WooCommerce 11.1.2 through 11.3.x.', 'tools-for-woocommerce' ) . '</p>';
         }
+        echo '</div></div>';
         self::footer();
         echo '</div>';
     }
@@ -339,7 +374,7 @@ final class DDW_TWC_Settings {
     /** Resolve a settings page from its allowlisted URL parameter. */
     private static function requested_tab(): string {
         $tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
-        return in_array( $tab, array( 'offers', 'catalog', 'rules', 'management' ), true ) ? $tab : 'tidy';
+        return in_array( $tab, array( 'tidy', 'quicknav', 'email', 'offers', 'catalog', 'rules', 'management' ), true ) ? $tab : 'modules';
     }
 
     /** Return the direct URL of a settings section. */
@@ -354,7 +389,9 @@ final class DDW_TWC_Settings {
                 str_starts_with( $key, 'donation_' ), in_array( $key, array( 'operation_mode', 'checkout_texts', 'trim_checkout', 'shipping_notice' ), true ) => 'offers',
                 str_starts_with( $key, 'catalog_' ) => 'catalog',
                 str_starts_with( $key, 'rules_' ) => 'rules',
-                in_array( $key, array( 'delete_data', 'preview_real_orders', 'preview_external_images' ), true ) => 'management',
+                'delete_data' === $key => 'management',
+                in_array( $key, array( 'recovery_branding', 'preview_real_orders', 'preview_external_images' ), true ) => 'email',
+                str_starts_with( $key, 'quicknav_' ) => 'quicknav',
                 default => 'tidy',
             };
             return $tab === $owner;
@@ -516,12 +553,83 @@ final class DDW_TWC_Settings {
         echo '<p><code>[twc_support_notice]</code> ' . esc_html__( 'places the support message in a custom layout or a Shortcode block.', 'tools-for-woocommerce' ) . '</p></fieldset>';
     }
 
-    /** Render uninstall settings. */
-    private static function management_fields( array $options ): void {
+    private static function quicknav_fields( array $options ): void {
+        foreach ( array(
+            'quicknav_enabled' => __( 'Show QuickNav in the WordPress toolbar', 'tools-for-woocommerce' ),
+            'quicknav_operations' => __( 'Show orders, products, customers and analytics', 'tools-for-woocommerce' ),
+            'quicknav_settings' => __( 'Show shop settings and the Email Designer', 'tools-for-woocommerce' ),
+            'quicknav_extensions' => __( 'Show links to supported extensions', 'tools-for-woocommerce' ),
+        ) as $key => $label ) {
+            self::checkbox( $key, $label, $options );
+        }
+        $fallback = $options['rename_menu'] ? $options['admin_label'] : 'WooCommerce';
+        echo '<p><label for="tfwc-quicknav-label">' . esc_html__( 'Toolbar menu name', 'tools-for-woocommerce' ) . '</label> <input id="tfwc-quicknav-label" type="text" maxlength="60" name="' . esc_attr( self::OPTION . '[quicknav_label]' ) . '" value="' . esc_attr( $options['quicknav_label'] ) . '" placeholder="' . esc_attr( $fallback ) . '"></p>';
+        echo '<fieldset><legend>' . esc_html__( 'Toolbar icon', 'tools-for-woocommerce' ) . '</legend><div class="ddw-twc-icon-options">';
+        $icons = array(
+            'barcode' => __( 'Barcode', 'tools-for-woocommerce' ),
+            'boxes' => __( 'Boxes', 'tools-for-woocommerce' ),
+            'chart-no-axes-combined' => __( 'Chart', 'tools-for-woocommerce' ),
+            'clipboard-list' => __( 'Checklist', 'tools-for-woocommerce' ),
+            'credit-card' => __( 'Credit card', 'tools-for-woocommerce' ),
+            'disc' => __( 'Disc', 'tools-for-woocommerce' ),
+            'file-text' => __( 'Document', 'tools-for-woocommerce' ),
+            'headphones' => __( 'Headphones', 'tools-for-woocommerce' ),
+            'layers' => __( 'Layers', 'tools-for-woocommerce' ),
+            'mail-check' => __( 'Confirmed mail', 'tools-for-woocommerce' ),
+            'mail' => __( 'Envelope', 'tools-for-woocommerce' ),
+            'package' => __( 'Package', 'tools-for-woocommerce' ),
+            'settings' => __( 'Gear', 'tools-for-woocommerce' ),
+            'shopping-bag' => __( 'Shopping bag', 'tools-for-woocommerce' ),
+            'shopping-cart' => __( 'Shopping cart', 'tools-for-woocommerce' ),
+            'store' => __( 'Storefront', 'tools-for-woocommerce' ),
+            'tag' => __( 'Tag', 'tools-for-woocommerce' ),
+            'tags' => __( 'Tags', 'tools-for-woocommerce' ),
+            'truck' => __( 'Truck', 'tools-for-woocommerce' ),
+            'workflow' => __( 'Workflow', 'tools-for-woocommerce' ),
+        );
+        foreach ( $icons as $icon => $title ) {
+            printf( '<label><input type="radio" name="%s" value="%s" %s><img width="22" height="22" src="%s" alt=""> %s</label>', esc_attr( self::OPTION . '[quicknav_icon]' ), esc_attr( $icon ), checked( $options['quicknav_icon'], $icon, false ), esc_url( plugins_url( 'assets/quicknav/' . $icon . '.svg', DDW_TWC_FILE ) ), esc_html( $title ) );
+        }
+        echo '</div></fieldset><section class="ddw-twc-quicknav-products" aria-labelledby="tfwc-product-shortcuts-title"><h3 id="tfwc-product-shortcuts-title">' . esc_html__( 'Product shortcuts', 'tools-for-woocommerce' ) . '</h3>';
+        echo '<p class="ddw-twc-toolbar-path">' . esc_html__( 'QuickNav → Products → Shortcuts', 'tools-for-woocommerce' ) . '</p>';
+        echo '<p id="tfwc-product-shortcuts-description">' . esc_html__( 'Choose up to 15 products. Everyone who can edit a selected product can reach it here from the WordPress toolbar.', 'tools-for-woocommerce' ) . '</p>';
+        echo '<label for="tfwc-quicknav-products">' . esc_html__( 'Search by product name or SKU', 'tools-for-woocommerce' ) . '</label>';
+        if ( function_exists( 'wc_get_product' ) ) {
+            $name = self::OPTION . '[quicknav_products][]';
+            echo '<input type="hidden" name="' . esc_attr( $name ) . '" value=""><div class="ddw-twc-product-picker"><select id="tfwc-quicknav-products" class="wc-product-search" data-action="woocommerce_json_search_products" data-placeholder="' . esc_attr__( 'Search by product name or SKU', 'tools-for-woocommerce' ) . '"><option value=""></option></select></div>';
+            echo '<p class="ddw-twc-product-picker-message" role="status" data-limit-message="' . esc_attr__( 'You can select up to 15 products.', 'tools-for-woocommerce' ) . '"></p>';
+            echo '<ul class="ddw-twc-product-selection" aria-label="' . esc_attr__( 'Selected products', 'tools-for-woocommerce' ) . '" data-field-name="' . esc_attr( $name ) . '" data-remove-label="' . esc_attr__( 'Remove %s', 'tools-for-woocommerce' ) . '">';
+            foreach ( array_filter( array_map( 'absint', explode( ',', $options['quicknav_products'] ) ) ) as $id ) {
+                $product = wc_get_product( $id );
+                if ( $product && ! $product->is_type( 'variation' ) && current_user_can( 'edit_post', $id ) ) {
+                    $label = wp_strip_all_tags( $product->get_formatted_name() );
+                    printf( '<li><span>%s</span><button type="button" class="button-link" aria-label="%s"><span aria-hidden="true">×</span></button><input type="hidden" name="%s" value="%d"></li>', esc_html( $label ), esc_attr( sprintf( __( 'Remove %s', 'tools-for-woocommerce' ), $label ) ), esc_attr( $name ), $id );
+                }
+            }
+            echo '</ul>';
+        } else {
+            echo '<input id="tfwc-quicknav-products" type="text" class="regular-text" name="' . esc_attr( self::OPTION . '[quicknav_products]' ) . '" value="' . esc_attr( $options['quicknav_products'] ) . '">';
+        }
+        self::checkbox( 'quicknav_product_new_tab', __( 'Open product pages and previews in a new tab', 'tools-for-woocommerce' ), $options );
+        echo '</section><section class="ddw-twc-personal-favorites" aria-labelledby="tfwc-personal-favorites-title"><h3 id="tfwc-personal-favorites-title">' . esc_html__( 'Personal menu favorites', 'tools-for-woocommerce' ) . '</h3>';
+        echo '<p>' . esc_html__( 'Choose your own QuickNav links to areas such as orders or analytics.', 'tools-for-woocommerce' ) . '</p>';
+        if ( class_exists( 'DDW_TWC_QuickNav', false ) && $options['quicknav_enabled'] ) {
+            echo '<p><a href="' . esc_url( DDW_TWC_QuickNav::favorites_url() ) . '">' . esc_html__( 'Edit my menu favorites', 'tools-for-woocommerce' ) . '</a></p>';
+        }
+        echo '</section>';
+    }
+
+    private static function email_fields( array $options ): void {
         echo '<fieldset><legend><h2>' . esc_html__( 'Email preview', 'tools-for-woocommerce' ) . '</h2></legend>';
         self::checkbox( 'preview_real_orders', __( 'Use real order data in the email preview', 'tools-for-woocommerce' ), $options );
         self::checkbox( 'preview_external_images', __( 'Allow external images in the email preview', 'tools-for-woocommerce' ), $options );
+        echo '</fieldset><fieldset><legend><h2>' . esc_html__( 'Recovery emails', 'tools-for-woocommerce' ) . '</h2></legend>';
+        self::checkbox( 'recovery_branding', __( 'Use the published Email Designer style for recovery emails', 'tools-for-woocommerce' ), $options );
         echo '</fieldset>';
+    }
+
+    /** Render uninstall settings. */
+    private static function management_fields( array $options ): void {
         echo '<fieldset><legend><h2>' . esc_html__( 'Data retention', 'tools-for-woocommerce' ) . '</h2></legend>';
         self::checkbox( 'delete_data', __( 'Delete this plugin’s website settings on uninstall (products and orders are always kept)', 'tools-for-woocommerce' ), $options );
         echo '</fieldset>';
@@ -706,7 +814,7 @@ final class DDW_TWC_Settings {
         echo '<footer class="ddw-twc-footer" aria-label="' . esc_attr__( 'Plugin information', 'tools-for-woocommerce' ) . '"><div><strong>Tools for WooCommerce</strong> <span>' . esc_html__( 'Version', 'tools-for-woocommerce' ) . ' ' . esc_html( DDW_TWC_VERSION ) . '</span> · <a href="' . esc_url( $url ) . '" id="ddw-twc-history" aria-haspopup="dialog" aria-controls="ddw-twc-dialog">' . esc_html__( 'Changelog', 'tools-for-woocommerce' ) . '</a> · <a href="' . esc_url( $wiki ) . '">' . esc_html__( 'Documentation', 'tools-for-woocommerce' ) . '</a><p>' . esc_html__( 'More clarity in your shop.', 'tools-for-woocommerce' ) . '</p></div><div><span>© 2026 <a href="https://deckerwebplugins.com/' . ( 'de' === $lang ? 'de/' : 'en/' ) . '" target="_blank" rel="noopener noreferrer">David Decker – DECKERWEB</a></span><a href="https://deckerwebplugins.com/' . ( 'de' === $lang ? 'de/plugins/tools-for-woocommerce/' : 'en/plugins/tools-for-woocommerce/' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Plugin website', 'tools-for-woocommerce' ) . '</a></div></footer>';
         echo '<dialog hidden id="ddw-twc-dialog" aria-labelledby="ddw-twc-dialog-title"><header><h2 id="ddw-twc-dialog-title">' . esc_html__( 'Changelog', 'tools-for-woocommerce' ) . '</h2><form method="dialog"><button type="submit" class="button" id="ddw-twc-dialog-close" autofocus>' . esc_html__( 'Close', 'tools-for-woocommerce' ) . '</button></form></header>';
         $text = file_get_contents( dirname( __DIR__ ) . '/' . $file );
-        echo wp_kses_post( Deckerweb_Changelog_Renderer_V1::render( $text ) );
+        echo '<div class="ddw-changelog-content">' . wp_kses_post( Deckerweb_Changelog_Renderer_V1::render( $text ) ) . '</div>';
         echo '</dialog>';
     }
 }

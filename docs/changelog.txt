@@ -1,5 +1,16 @@
 == Changelog ==
 
+= 1.1.0 — 2026-11-16 =
+
+* New: QuickNav with Lucide icons, a customizable toolbar entry, important products, and grouped shop and extension links.
+* New: WooCommerce QuickNav and per-site favorites.
+* New: Recovery email branding and sample preview.
+* New: Payment-state previews, order item display options and order number lookup.
+* New: Decorator migration report for published mail settings and draft import.
+* Improved: QuickNav has a dedicated page for personal menu favorites and can open product pages and previews in a new tab.
+* Improved: Compact, searchable QuickNav favorites and nested settings links for WooCommerce, Germanized, and PDF invoices.
+* Improved: Modules and Management separate configuration from settings transfer.
+
 = 1.0.0 — 2026-11-13 =
 
 * New: Shop settings overview with direct links and checks for shop pages and shipping zones.

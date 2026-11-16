@@ -2,7 +2,7 @@
 
 [Deutsch](Getting-started-de)
 
-![Shop settings overview](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/matrix.png?raw=true)
+![Shop settings overview](../blob/main/docs/screenshots/matrix.png?raw=true)
 
 1. Use PHP 8.3+, WordPress 7.0+ and WooCommerce 11.1.2+.
 2. Deactivate a previous cleanup snippet or the earlier Purify WooCommerce test build.

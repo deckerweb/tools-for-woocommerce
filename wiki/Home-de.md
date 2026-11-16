@@ -1,14 +1,12 @@
-![Tools for WooCommerce](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/artwork/github-banner-de-1280x640.png?raw=true)
-
 # Startseite
 
 [English](Home)
 
-![E-Mail-Designer](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/designer.png?raw=true)
+![E-Mail-Designer](../blob/main/docs/screenshots/designer.png?raw=true)
 
 Tools for WooCommerce ergänzt WooCommerce um eine ruhigere Arbeitsoberfläche und klar einstellbare Shop-Funktionen. Regulärer Verkauf, kostenlose Angebote, Präsentationskatalog und Bestellgrenzen lassen sich passend zum jeweiligen Shop konfigurieren.
 
-Version 1.0.0 · WordPress ab 7.0 · PHP ab 8.3 · WooCommerce ab 11.1.2
+Version 1.0.0-rc.4 · WordPress ab 7.0 · PHP ab 8.3 · WooCommerce ab 11.1.2
 
 - WooCommerce-Menüs aufräumen und auf Wunsch Shop-Alltag und Verwaltung trennen.
 - WooCommerce-Standardmails mit Grundstilen, Dynamic Tags, Live-Vorschau und Testversand gestalten.

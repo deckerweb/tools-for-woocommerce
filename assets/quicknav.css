@@ -1,0 +1,34 @@
+#wpadminbar .tfwc-quicknav-icon {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    margin-inline-end: 5px;
+    vertical-align: middle;
+}
+
+#wpadminbar #wp-admin-bar-tfwc-quicknav-important-products-default {
+    width: max-content;
+    max-width: min(36ch, 52vw);
+}
+#wpadminbar #wp-admin-bar-tfwc-quicknav-important-products-default .tfwc-quicknav-product {
+    display: flex;
+    align-items: stretch;
+}
+#wpadminbar #wp-admin-bar-tfwc-quicknav-important-products-default .tfwc-quicknav-product > a {
+    min-width: 0;
+    box-sizing: border-box;
+}
+#wpadminbar .tfwc-quicknav-product > a:first-child {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#wpadminbar .tfwc-quicknav-product > .tfwc-quicknav-product-view {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 32px;
+    padding-inline: 0;
+}
+#wpadminbar .tfwc-quicknav-product-view img { margin: 0; }
+#wpadminbar .tfwc-quicknav-product > a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }

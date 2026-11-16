@@ -1074,3 +1074,234 @@ msgstr ""
 #: tools-for-woocommerce.php
 msgid "A tidier shop admin, email designer, free offers, catalog mode and flexible cart rules for WooCommerce."
 msgstr ""
+
+msgid "Show QuickNav in the WordPress toolbar"
+msgstr ""
+
+msgid "Show orders, products, customers and analytics"
+msgstr ""
+
+msgid "Show shop settings and the Email Designer"
+msgstr ""
+
+msgid "Show links to supported extensions"
+msgstr ""
+
+msgid "Recovery emails"
+msgstr ""
+
+msgid "Use the published Email Designer style for recovery emails"
+msgstr ""
+
+msgid "Manage recovery email templates"
+msgstr ""
+
+msgid "Recovery email (sample cart)"
+msgstr ""
+
+msgid "Your cart is waiting"
+msgstr ""
+
+msgid "You left an item in your shopping cart."
+msgstr ""
+
+msgid "Sample product"
+msgstr ""
+
+msgid "Return to your cart"
+msgstr ""
+
+msgid "Unsubscribe"
+msgstr ""
+
+msgid "Edit favorites"
+msgstr ""
+
+msgid "WooCommerce QuickNav favorites"
+msgstr ""
+
+msgid "No accessible order with that number was found."
+msgstr ""
+
+msgid "PDF Invoices & Packing Slips"
+msgstr ""
+
+msgid "Back to modules"
+msgstr ""
+
+msgid "Categories, brands & attributes"
+msgstr ""
+
+msgid "Choose up to 15 products for everyone who can edit them."
+msgstr ""
+
+msgid "Configure"
+msgstr ""
+
+msgid "Configure %s"
+msgstr ""
+
+msgid "Edit personal favorites"
+msgstr ""
+
+msgid "Follow-up emails"
+msgstr ""
+
+msgid "Free shipping, downloads and voluntary support."
+msgstr ""
+
+msgid "Important products"
+msgstr ""
+
+msgid "Individual settings"
+msgstr ""
+
+msgid "Integrations"
+msgstr ""
+
+msgid "Modules"
+msgstr ""
+
+msgid "Present products and receive enquiries."
+msgstr ""
+
+msgid "Preview preferences and recovery email branding."
+msgstr ""
+
+msgid "Quantity and order value limits."
+msgstr ""
+
+msgid "Shop admin navigation, promotions and order screens."
+msgstr ""
+
+msgid "Shop shortcuts and important products in the WordPress toolbar."
+msgstr ""
+
+msgid "TfWC settings"
+msgstr ""
+
+msgid "Toolbar & QuickNav"
+msgstr ""
+
+msgid "Toolbar icon"
+msgstr ""
+
+msgid "Toolbar menu name"
+msgstr ""
+
+msgid "Product organization"
+msgstr ""
+
+msgid "Add favorites"
+msgstr ""
+
+msgid "Search shortcuts"
+msgstr ""
+
+msgid "Barcode"
+msgstr ""
+
+msgid "Boxes"
+msgstr ""
+
+msgid "Chart"
+msgstr ""
+
+msgid "Checklist"
+msgstr ""
+
+msgid "Credit card"
+msgstr ""
+
+msgid "Document"
+msgstr ""
+
+msgid "Headphones"
+msgstr ""
+
+msgid "Layers"
+msgstr ""
+
+msgid "Confirmed mail"
+msgstr ""
+
+msgid "Envelope"
+msgstr ""
+
+msgid "Package"
+msgstr ""
+
+msgid "Gear"
+msgstr ""
+
+msgid "Shopping bag"
+msgstr ""
+
+msgid "Shopping cart"
+msgstr ""
+
+msgid "Storefront"
+msgstr ""
+
+msgid "Tag"
+msgstr ""
+
+msgid "Tags"
+msgstr ""
+
+msgid "Truck"
+msgstr ""
+
+msgid "Workflow"
+msgstr ""
+
+msgid "Product shortcuts"
+msgstr ""
+
+msgid "QuickNav → Products → Shortcuts"
+msgstr ""
+
+msgid "Shortcuts"
+msgstr ""
+
+msgid "Choose up to 15 products. Everyone who can edit a selected product can reach it here from the WordPress toolbar."
+msgstr ""
+
+msgid "Personal menu favorites"
+msgstr ""
+
+msgid "In your profile, choose your own QuickNav links to areas such as orders or analytics."
+msgstr ""
+
+msgid "Edit my menu favorites"
+msgstr ""
+
+msgid "View product: %s"
+msgstr ""
+
+msgid "Open product preview: %s"
+msgstr ""
+
+msgid "Features can be switched separately"
+msgstr ""
+
+msgid "You can select up to 15 products."
+msgstr ""
+
+msgid "Selected products"
+msgstr ""
+
+msgid "Remove %s"
+msgstr ""
+
+msgid "My menu favorites"
+msgstr ""
+
+msgid "%s (opens in a new tab)"
+msgstr ""
+
+msgid "Open product pages and previews in a new tab"
+msgstr ""
+
+msgid "Choose your own QuickNav links to areas such as orders or analytics."
+msgstr ""

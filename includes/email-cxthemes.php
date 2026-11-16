@@ -44,6 +44,10 @@ final class DDW_TWC_Email_CxThemes {
                 }
             }
         }
+        $decorator = self::decorator( array() );
+        if ( $decorator['rows'] || $decorator['branding'] || $decorator['manualBranding'] ) {
+            $sources['decorator'] = 'Decorator (WebToffee)';
+        }
         return array( 'options' => $sources, 'preferred' => array_key_exists( self::read( 'template' ), $sources ) ? self::read( 'template' ) : '' );
     }
 
@@ -58,6 +62,7 @@ final class DDW_TWC_Email_CxThemes {
     }
 
     public static function inspect( string $source, array $available ): array {
+        if ( 'decorator' === $source ) { return self::decorator( $available ); }
         if ( ! isset( self::SOURCES[ $source ] ) ) { return array(); }
         wp_prime_option_caches( array_map( static fn( $key ) => 'ec_' . $source . '_' . $key, self::keys() ) );
         $rows = array();
@@ -99,6 +104,80 @@ final class DDW_TWC_Email_CxThemes {
         if ( $footer ) {
             $converted = self::tags( $footer );
             if ( self::has_old_tags( $converted ) ) { $manual_branding['footer_text'] = $footer; } else { $branding['footer_text'] = $converted; }
+        }
+        return array( 'rows' => $rows, 'branding' => $branding, 'manualBranding' => $manual_branding );
+    }
+
+    /** Read published Decorator options and return the shared migration report. */
+    private static function decorator( array $available ): array {
+        $mapping = array( 'subject' => 'subject', 'heading' => 'heading', 'additional_content' => 'extra' );
+        $branding_map = array( 'header_image' => 'header_logo', 'footer_content_text' => 'footer_text', 'background_color' => 'canvas', 'email_background_color' => 'paper', 'text_color' => 'ink', 'link_color' => 'accent' );
+        $options = array_keys( $branding_map );
+        foreach ( self::TEMPLATES as $key => $id ) {
+            foreach ( array( 'subject', 'heading', 'additional_content', 'body', 'body_paid', 'subject_paid', 'heading_paid', 'subtitle' ) as $field ) {
+                $options[] = $key . '_' . $field;
+            }
+        }
+        wp_prime_option_caches( array_map( static fn( $option ) => 'rp_decorator_' . $option, $options ) );
+        $published = (array) get_option( 'wt_decorator_custom_styles', array() );
+        $legacy = (array) get_option( 'rp_decorator', array() );
+        $read = static function ( string $key, string $template = '' ) use ( $published, $legacy ): string {
+            $option = '' === $template ? $key : $template . '_' . $key;
+            $value = get_option( 'rp_decorator_' . $option, '' );
+            if ( '' === $value ) {
+                $saved = (array) ( $published[ $template ] ?? array() );
+                $value = $saved[ $option ] ?? $saved[ $key ] ?? $legacy[ $option ] ?? ( '' === $template ? ( $legacy[ $key ] ?? '' ) : '' );
+            }
+            return is_string( $value ) ? trim( wp_check_invalid_utf8( substr( $value, 0, 4000 ), true ) ) : '';
+        };
+        $convert = static fn( string $text ): string => strtr( $text, array(
+            '{site_title}' => '{shop_name}', '{customer_first_name}' => '{kunde:vorname}',
+            '{customer_full_name}' => '{kunde:vollname}', '{order_date}' => '{bestelldatum:lang}',
+        ) );
+        $supported = static fn( string $value ): bool => ! preg_match( '/\{(?!shop_name\}|order_number\}|kunde:(?:vorname|vollname)\}|bestelldatum:lang\})[^{}]+\}/i', $value );
+        $rows = $branding = $manual_branding = array();
+        foreach ( self::TEMPLATES as $key => $id ) {
+            $fields = $manual = $review = array();
+            $map = $mapping;
+            if ( 'customer_invoice' === $key ) {
+                $map += array( 'body' => 'intro_open', 'body_paid' => 'intro_paid', 'subject_paid' => 'subject_paid', 'heading_paid' => 'heading_paid' );
+            }
+            foreach ( array_unique( array_merge( array_keys( $map ), array( 'body', 'subtitle' ) ) ) as $field ) {
+                $value = $read( $field, $key );
+                if ( '' === $value ) { continue; }
+                $converted = $convert( $value );
+                if ( ! isset( $available[ $id ], $map[ $field ] ) || ! $supported( $converted ) || ( str_starts_with( $map[ $field ], 'intro_' ) && $converted !== wp_strip_all_tags( $converted ) ) ) {
+                    $manual[ $field ] = $value;
+                    continue;
+                }
+                $fields[ $map[ $field ] ] = $converted;
+                if ( 'body' === $field || 'body_paid' === $field ) { $review[ $field ] = $value; }
+            }
+            if ( $fields || $manual ) {
+                $rows[ $id ] = array( 'title' => $available[ $id ] ?? $key, 'fields' => $fields, 'manual' => $manual, 'review' => $review );
+            }
+        }
+        foreach ( $branding_map as $field => $key ) {
+            $value = $read( $field );
+            $variants = array();
+            foreach ( array_keys( self::TEMPLATES ) as $template ) {
+                $candidate = $read( $field, $template );
+                if ( '' !== $candidate ) { $variants[ $template ] = $candidate; }
+            }
+            if ( count( array_unique( $variants ) ) > 1 || ( $value && array_diff( $variants, array( $value ) ) ) ) {
+                foreach ( $variants as $template => $candidate ) {
+                    $manual_branding[ $template . ' · ' . $field ] = $candidate;
+                }
+                continue;
+            }
+            $value = $value ?: ( reset( $variants ) ?: '' );
+            if ( '' === $value ) { continue; }
+            $safe = match ( $key ) {
+                'header_logo' => wp_parse_url( $value, PHP_URL_HOST ) ? esc_url_raw( $value, array( 'https', 'http' ) ) : '',
+                'footer_text' => $supported( $convert( $value ) ) ? $convert( $value ) : '',
+                default => sanitize_hex_color( $value ),
+            };
+            if ( $safe ) { $branding[ $key ] = $safe; } else { $manual_branding[ $field ] = $value; }
         }
         return array( 'rows' => $rows, 'branding' => $branding, 'manualBranding' => $manual_branding );
     }

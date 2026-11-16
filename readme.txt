@@ -4,7 +4,7 @@ Tags: woocommerce, catalog, cart, checkout, cleanup
 Requires at least: 7.0
 Tested up to: 7.1.4
 Requires PHP: 8.3
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,17 @@ Settings remain by default. Only the opt-in deletion setting removes this plugin
 
 == Changelog ==
 
+= 1.1.0 — 2026-11-16 =
+
+* New: QuickNav with Lucide icons, a customizable toolbar entry, important products, and grouped shop and extension links.
+* New: WooCommerce QuickNav and per-site favorites.
+* New: Recovery email branding and sample preview.
+* New: Payment-state previews, order item display options and order number lookup.
+* New: Decorator migration report for published mail settings and draft import.
+* Improved: QuickNav has a dedicated page for personal menu favorites and can open product pages and previews in a new tab.
+* Improved: Compact, searchable QuickNav favorites and nested settings links for WooCommerce, Germanized, and PDF invoices.
+* Improved: Modules and Management separate configuration from settings transfer.
+
 = 1.0.0 — 2026-11-13 =
 
 * New: Shop settings overview with direct links and checks for shop pages and shipping zones.
@@ -69,6 +80,12 @@ Settings remain by default. Only the opt-in deletion setting removes this plugin
 * Fixed: Add missing German labels to the settings overview.
 
 = 0.3.0 — 2026-11-10 =
+* New: Download diagnostics on orders, a free-offer check and delivery status in the Email Designer.
+* New: Optional support messages in free completion emails, product details in catalog inquiries, and printable packing lists.
+* New: Download diagnostics on orders, a free-offer check and delivery status in the Email Designer.
+* New: Optional support messages in free completion emails, product details in catalog inquiries, and printable packing lists.
+* New: Transfer all settings, general settings or the Email Designer separately. Review imports before applying them.
+* New: Bring supported cxThemes texts and branding into a draft and review individual email previews before publishing.
 * New: Catalog mode with optional hidden prices, an explanatory message and a contact link.
 * New: Cart Rules for exactly one item, minimum/maximum quantities, product values and quantity increments.
 * New: Optional voluntary support messages for free physical products and downloads.

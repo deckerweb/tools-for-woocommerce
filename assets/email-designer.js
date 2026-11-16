@@ -27,6 +27,7 @@
         node('summary', label, details);
         return details;
     };
+    let invoiceVariant = '', orderNumber = '';
     let design, emails, email, position = 0, timer, sequence = 0, openPicker, busy = false;
     let edits = 0, published = false, colorRoots = [];
     let nativeBranding = {}, revision, realOrder = false, externalImages = false;
@@ -35,7 +36,7 @@
         postcard: t('Postcard', 'Postkarte'), letter: t('Letter', 'Brief'),
         parcel: t('Parcel', 'Paket'), gallery: t('Gallery', 'Galerie')
     };
-    const brandingKeys = ['style', 'accent', 'canvas', 'paper', 'ink', 'frame', 'header_title', 'header_slogan', 'footer_title', 'footer_copyright'];
+    const brandingKeys = ['style', 'accent', 'canvas', 'paper', 'ink', 'frame', 'item_images', 'item_sku', 'item_image_size', 'header_title', 'header_slogan', 'footer_title', 'footer_copyright'];
     for (const part of ['header', 'footer']) {
         for (const suffix of ['enabled', 'align', 'logo', 'logo_width', 'link', 'alt', 'text']) brandingKeys.push(part + '_' + suffix);
     }
@@ -283,6 +284,17 @@
     const realOrderNote = node('small', t('Order data enabled', 'Bestelldaten aktiviert'), orderBar);
     realOrderNote.hidden = true;
     context.setAttribute('aria-live', 'polite');
+    const searchOrder = node('span', '', orderBar);
+    const orderInput = node('input', '', searchOrder);
+    orderInput.type = 'search';
+    orderInput.placeholder = t('Order number', 'Bestellnummer');
+    orderInput.setAttribute('aria-label', orderInput.placeholder);
+    function findOrder() { orderNumber = orderInput.value.trim().replace(/^#/, ''); position = 0; loadPreview(); }
+    orderInput.addEventListener('keydown', event => {
+        if (event.key === 'Enter') { event.preventDefault(); findOrder(); }
+    });
+    button(t('Find order', 'Bestellung suchen'), searchOrder, findOrder);
+    button(t('Clear', 'Zurücksetzen'), searchOrder, () => { orderInput.value = ''; findOrder(); });
     const newer = button('←', orderBar, () => { position--; loadPreview(); });
     const older = button('→', orderBar, () => { position++; loadPreview(); });
     newer.setAttribute('aria-label', t('Newer order', 'Neuere Bestellung'));
@@ -666,7 +678,7 @@
             return;
         }
 
-        const sourceLabel = node('label', 'cxThemes · ', panel);
+        const sourceLabel = node('label', t('Designer · ', 'Designer · '), panel);
         const source = node('select', '', sourceLabel);
         if (!migrationSources.preferred && sources.length > 1) {
             const placeholder = node('option', t('Select source design', 'Quelldesign auswählen'), source);
@@ -688,7 +700,7 @@
             header_logo: t('Header logo', 'Logo im Kopfbereich'),
             footer_text: t('Footer text', 'Fußzeilentext')
         };
-        button(t('Review cxThemes content', 'cxThemes-Inhalte prüfen'), panel, async () => {
+        button(t('Review source content', 'Quellinhalte prüfen'), panel, async () => {
             if (!source.value) return;
             report.textContent = t('Reading source settings…', 'Quelle wird gelesen …');
             const requested = source.value;
@@ -872,7 +884,7 @@
         node('h2', t('Apply shared design', 'Gemeinsames Design anwenden'), coverage);
         const summary = node('p', '', coverage);
         summary.setAttribute('role', 'status');
-        const compatible = emails.filter(item => item.type === 'html');
+        const compatible = emails.filter(item => item.type === 'html' && item.id !== 'tfwc_recovery_sample');
         const excluded = emails.filter(item => item.type !== 'html');
         if (excluded.length) {
             const list = disclosure(t('Excluded due to email format', 'Wegen E-Mail-Format ausgenommen') + ' (' + excluded.length + ')', coverage);
@@ -888,7 +900,7 @@
                 const settings = design.templates[item.id] ||= {};
                 settings.enabled = true;
             }
-            if (email.type === 'html') activation.checked = true;
+            if (activation && email.type === 'html') activation.checked = true;
             schedule();
         });
         refreshCoverage = () => {
@@ -951,6 +963,19 @@
             for (const redraw of controls) redraw();
             schedule();
         });
+        const items = brandSection(t('Order items', 'Bestellpositionen'));
+        for (const [key, label, choices] of [
+            ['item_images', t('Product images', 'Produktbilder'), [['yes', t('Show', 'Anzeigen')], ['no', t('Hide', 'Ausblenden')]]],
+            ['item_sku', t('Product SKUs', 'Artikelnummern'), [['yes', t('Show', 'Anzeigen')], ['no', t('Hide', 'Ausblenden')]]],
+            ['item_image_size', t('Product image size', 'Produktbildgröße'), [['32', '32 px'], ['48', '48 px']]],
+        ]) {
+            const control = node('label', label, items);
+            const select = node('select', '', control);
+            node('option', t('WooCommerce default', 'WooCommerce-Standard'), select).value = '';
+            for (const [value, caption] of choices) node('option', caption, select).value = value;
+            select.value = design[key] || '';
+            select.onchange = () => { design[key] = select.value; schedule(); };
+        }
         const framing = brandSection(t('Email frame', 'E-Mail-Rahmen'));
         const surround = node('select', '', framing);
         surround.setAttribute('aria-label', t('Email frame', 'E-Mail-Rahmen'));
@@ -987,13 +1012,34 @@
         titleBlock.className = 'ddw-twc-email-template-title';
         node('span', t('Email template name', 'Name der E-Mail-Vorlage'), titleBlock);
         node('h2', email.title, titleBlock);
+        if (email.id === 'tfwc_recovery_sample') {
+            activation = null;
+            nativeText = null;
+            node('p', t('Sample cart for the shared design. Edit your recovery sequence and template texts in Cart Abandonment Recovery.', 'Beispielwarenkorb für das gemeinsame Design. Versandfolge und Vorlagentexte bearbeitest du in Cart Abandonment Recovery.'), templatePanel);
+            return;
+        }
         activation = check(templatePanel, t('Use the shared design for this template', 'Gemeinsames Design für diese Vorlage verwenden'), template, 'enabled');
         if (email.type !== 'html') {
             activation.disabled = true;
             node('p', t('Set this email to HTML in WooCommerce to use the design.', 'Stelle diese E-Mail in WooCommerce auf HTML um, um das Design zu verwenden.'), templatePanel);
         }
-        field(templatePanel, t('Subject', 'Betreff'), template, 'subject', { tags: true, order: email.order, placeholder: t('WooCommerce default', 'WooCommerce-Standard') });
-        field(templatePanel, t('Heading inside the email', 'Überschrift in der E-Mail'), template, 'heading', { tags: true, order: email.order, placeholder: t('WooCommerce default', 'WooCommerce-Standard') });
+        field(templatePanel, email.id === 'WC_Email_Customer_Invoice' ? t('Subject (payment pending)', 'Betreff (Zahlung offen)') : t('Subject', 'Betreff'), template, 'subject', { tags: true, order: email.order, placeholder: t('WooCommerce default', 'WooCommerce-Standard') });
+        field(templatePanel, email.id === 'WC_Email_Customer_Invoice' ? t('Heading (payment pending)', 'Überschrift (Zahlung offen)') : t('Heading inside the email', 'Überschrift in der E-Mail'), template, 'heading', { tags: true, order: email.order, placeholder: t('WooCommerce default', 'WooCommerce-Standard') });
+        if (email.id === 'WC_Email_Customer_Invoice') {
+            const label = node('label', t('Preview payment status', 'Zahlungsstatus in der Vorschau'), templatePanel);
+            const select = node('select', '', label);
+            for (const [value, caption] of [['', t('Automatic', 'Automatisch')], ['open', t('Payment pending', 'Zahlung offen')], ['paid', t('Paid', 'Bezahlt')]]) {
+                node('option', caption, select).value = value;
+            }
+            select.value = invoiceVariant;
+            select.onchange = () => { invoiceVariant = select.value; loadPreview(); };
+            for (const [key, en, de] of [
+                ['subject_paid', 'Subject (paid)', 'Betreff (bezahlt)'],
+                ['heading_paid', 'Heading (paid)', 'Überschrift (bezahlt)'],
+                ['intro_open', 'Introduction (payment pending)', 'Einleitung (Zahlung offen)'],
+                ['intro_paid', 'Introduction (paid)', 'Einleitung (bezahlt)'],
+            ]) field(templatePanel, t(en, de), template, key, { tags: true, order: true });
+        }
         field(templatePanel, t('Additional text', 'Zusätzlicher Text'), template, 'extra', { tags: true, order: email.order, multiline: true, links: true });
         nativeText = disclosure(t('WooCommerce template text', 'WooCommerce-Vorlagentexte'), templatePanel);
         node('p', t('Leave fields empty to keep the default. Keep format markers such as %s.', 'Leere Felder verwenden den Standardtext. Formatmarker wie %s bleiben erhalten.'), nativeText);
@@ -1001,7 +1047,7 @@
         nativeText.seen = new Set();
     }
 
-    function payload() { return { email: email.id, position, design, revision, realOrder }; }
+    function payload() { return { email: email.id, position, design, revision, realOrder, invoiceVariant, orderNumber }; }
 
     function schedule() {
         if (refreshCoverage) refreshCoverage();
@@ -1038,6 +1084,7 @@
             imageNote.hidden = !external || !externalImages;
             realOrderButton.hidden = !email.order || realOrder;
             realOrderNote.hidden = !email.order || !realOrder;
+            searchOrder.hidden = !email.order || !realOrder;
             showFrame(frame, result.html);
             linkList.replaceChildren();
             const missing = result.unresolved || [];
@@ -1047,6 +1094,7 @@
             for (const id of missing) node('li', id + ' · ' + t('No matching target. Link omitted.', 'Kein passendes Ziel. Der Link entfällt.'), linkList);
             for (const [id, url] of resolved) node('li', id + ' → ' + (url === true ? t('Order link available', 'Bestelllink verfügbar') : url), linkList);
             const template = design.templates[email.id];
+            if (!nativeText) return;
             const list = nativeText.lastElementChild;
             for (const [key, value] of Object.entries(result.copy)) {
                 if (!value || nativeText.seen.has(key)) continue;
@@ -1146,7 +1194,7 @@
         emails = result.emails;
         address = result.address;
         if (!emails.length) throw new Error(t('No WooCommerce templates are available.', 'Es sind keine WooCommerce-Vorlagen verfügbar.'));
-        for (const source of ['', 'Germanized', 'Germanized Pro']) {
+        for (const source of ['', 'Germanized', 'Germanized Pro', 'Cart Abandonment Recovery']) {
             const items = emails.filter(item => (item.source || '') === source);
             if (!items.length) continue;
             const group = node('optgroup', '', select);

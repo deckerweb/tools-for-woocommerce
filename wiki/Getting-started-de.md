@@ -2,7 +2,7 @@
 
 [English](Getting-started)
 
-![Shop-Einstellungen im Überblick](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/matrix.png?raw=true)
+![Shop-Einstellungen im Überblick](../blob/main/docs/screenshots/matrix.png?raw=true)
 
 1. PHP ab 8.3, WordPress ab 7.0 und WooCommerce ab 11.1.2 verwenden.
 2. Ein bisheriges Bereinigungs-Snippet oder die frühere Purify-WooCommerce-Testfassung deaktivieren.

@@ -2,15 +2,13 @@
 
 [Deutsch](User-guide-de)
 
-![Email Designer](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/designer.png?raw=true)
+![Email Designer](../blob/main/docs/screenshots/designer.png?raw=true)
 
-![Nine base styles](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/styles.png?raw=true)
+![Nine base styles](../blob/main/docs/screenshots/styles.png?raw=true)
 
-![Shop settings overview](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/matrix.png?raw=true)
+![Shop settings overview](../blob/main/docs/screenshots/matrix.png?raw=true)
 
 ### Tidy shop
-
-![Tidy shop](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/tidy.png?raw=true)
 
 Reduce advertising recommendations, marketing/survey notes, onboarding tasks and review prompts individually. Defaults preserve regular purchases, gateways and admin entry points. Menu visibility is separate: hiding payment menus does not disable gateways. Customers and the shared WooCommerce app remain accessible.
 
@@ -26,19 +24,11 @@ Under **Branding → Import from WooCommerce**, select saved colors, header logo
 
 The WordPress command palette finds TfWC settings and the Email Designer when the corresponding menu is available to the signed-in account. Under **Tools → Site Health → Info**, the TfWC section lists versions, connection status, enabled shop features and whether an email design has been published.
 
-![Dynamic tags beside the field](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/tags.png?raw=true)
-
-![Email branding controls](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/branding.png?raw=true)
-
 ### Transfer settings
-
-![Management](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/management.png?raw=true)
 
 Under **Management → Transfer settings**, choose all TfWC settings, general settings only or Email Designer only. Paste the JSON in the destination installation and review the import. Check imported email designs in the designer before publishing them. Review logos and fixed links on the destination site. The designer offers cxThemes migration assistance when it detects a suitable source.
 
 ### Free offers
-
-![Free offers](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/offers.png?raw=true)
 
 The Free offers preset has physical-shipping and download variants. Applying it deliberately replaces all plugin switches; Individual retains saved values. The admin name is editable for a material-distribution service, for example.
 
@@ -52,13 +42,9 @@ Optionally enter donation/tip information and an external link. Classic shop, pr
 
 ### Catalog
 
-![Catalog](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/catalog.png?raw=true)
-
 Catalog mode shows products but blocks new storefront purchases, including Store API purchases and administrators. Prices can remain visible or be hidden. An optional explanation and contact link can point to an existing contact page or inquiry form. Use `[twc_catalog_notice]` for custom layouts. No new inquiry form or archive is created. Existing orders and customer accounts remain. Clear page caches after switching modes.
 
 ### Cart Rules
-
-![Cart Rules](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/rules.png?raw=true)
 
 Enable cart and order limits. For exactly one copy, also select Exactly one item. This allows one unit in total and overrides the other quantity/value rules.
 

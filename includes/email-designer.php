@@ -19,6 +19,7 @@ final class DDW_TWC_Email_Designer {
         add_filter( 'woocommerce_email_setting_columns', array( self::class, 'woocommerce_columns' ) );
         add_action( 'woocommerce_email_setting_column_tfwc_design', array( self::class, 'woocommerce_cell' ) );
         add_action( 'rest_api_init', array( self::class, 'routes' ) );
+        add_filter( 'wcf_ca_email_body_before_send', array( self::class, 'recovery_body' ), 50, 2 );
         add_filter( 'woocommerce_mail_callback_params', array( self::class, 'outgoing' ), 50, 2 );
     }
 
@@ -123,6 +124,9 @@ final class DDW_TWC_Email_Designer {
         if ( ! current_user_can( 'manage_options' ) ) { return; }
         echo '<div class="wrap ddw-twc-root ddw-twc-designer-page">';
         DDW_TWC_Settings::header( __( 'Email Designer', 'tools-for-woocommerce' ) );
+        if ( class_exists( 'Cartflows_Ca_Email_Templates', false ) ) {
+            echo '<p><a href="' . esc_url( admin_url( 'admin.php?page=woo-cart-abandonment-recovery&path=follow-up' ) ) . '">' . esc_html__( 'Manage recovery email templates', 'tools-for-woocommerce' ) . '</a></p>';
+        }
         echo '<div id="ddw-twc-email-editor"></div>';
         DDW_TWC_Settings::footer();
         echo '</div>';
@@ -228,6 +232,10 @@ final class DDW_TWC_Email_Designer {
             $out[ $part . '_alt' ] = sanitize_text_field( self::string( $input[ $part . '_alt' ] ?? '', 200 ) );
             $out[ $part . '_text' ] = DDW_TWC_Email_Tags::sanitize_markup( self::string( $input[ $part . '_text' ] ?? '', 4000 ), self::allowed_html() );
         }
+        foreach ( array( 'item_images', 'item_sku' ) as $key ) {
+            $out[ $key ] = in_array( $input[ $key ] ?? '', array( 'yes', 'no' ), true ) ? $input[ $key ] : '';
+        }
+        $out['item_image_size'] = in_array( $input['item_image_size'] ?? '', array( '32', '48' ), true ) ? $input['item_image_size'] : '';
         if ( $branding_only ) {
             unset( $out['templates'] );
             return $out;
@@ -245,8 +253,8 @@ final class DDW_TWC_Email_Designer {
         foreach ( array_filter( (array) ( $input['templates'] ?? array() ), static fn( $id ) => is_string( $id ) && preg_match( '/^WC_Email_[A-Za-z0-9_]{1,100}$/D', $id ), ARRAY_FILTER_USE_KEY ) as $id => $template ) {
             if ( ! is_array( $template ) ) { continue; }
             $fields = array( 'enabled' => true === ( $template['enabled'] ?? false ) );
-            foreach ( array( 'subject', 'heading' ) as $field ) {
-                $fields[ $field ] = sanitize_text_field( self::string( $template[ $field ] ?? '', 400 ) );
+            foreach ( array( 'subject', 'heading', 'subject_paid', 'heading_paid', 'intro_paid', 'intro_open' ) as $field ) {
+                $fields[ $field ] = sanitize_text_field( self::string( $template[ $field ] ?? ( str_ends_with( $field, '_paid' ) && 'intro_paid' !== $field ? ( $template[ substr( $field, 0, -5 ) ] ?? '' ) : '' ), 400 ) );
             }
             $fields['extra'] = DDW_TWC_Email_Tags::sanitize_markup( self::string( $template['extra'] ?? '', 4000 ), self::allowed_html() );
             $fields['copy'] = array();
@@ -357,6 +365,12 @@ final class DDW_TWC_Email_Designer {
     /** Render classic core email contents inside the selected branded frame. */
     private static function render( WC_Email $email, array $design, array &$strings, bool $collect = true ): array {
         $fields = $design['templates'][ self::template_id( $email ) ] ?? array();
+        if ( 'customer_invoice' === $email->id && $email->object instanceof WC_Order && ! $email->object->needs_payment() ) {
+            foreach ( array( 'subject', 'heading' ) as $key ) {
+                // Legacy designs used the same override for both payment states.
+                $fields[ $key ] = $fields[ $key . '_paid' ] ?? $fields[ $key ] ?? '';
+            }
+        }
         $values = self::values( $email->object );
         if ( ! $email->is_customer_email() ) { unset( $values['_order'] ); }
         $subject = ! empty( $fields['subject'] ) ? self::replace( $fields['subject'], $values ) : $email->get_subject();
@@ -364,6 +378,17 @@ final class DDW_TWC_Email_Designer {
         $heading = ! empty( $fields['heading'] ) ? self::replace( $fields['heading'], $values ) : $native_heading;
         $copy = static function ( $translation, $source ) use ( &$strings, $fields, $values, $email, $collect ) {
             $repeated_intro = 'customer_completed_order' === $email->id && 'We have finished processing your order.' === $source;
+            if ( 'customer_invoice' === $email->id && self::is_template_text() ) {
+                if ( ! empty( $fields['intro_paid'] ) && 'Here are the details of your order placed on %s:' === $source ) {
+                    return str_replace( '%', '%%', self::replace( $fields['intro_paid'], $values ) );
+                }
+                if ( ! empty( $fields['intro_open'] ) && (
+                    str_starts_with( $source, 'An order has been created for you on %1$s.' )
+                    || str_starts_with( $source, 'Sorry, your order on %1$s was unsuccessful.' )
+                ) ) {
+                    return esc_html( str_replace( '%', '%%', self::replace( $fields['intro_open'], $values ) ) ) . ' %2$s';
+                }
+            }
             $override = isset( $fields['copy'][ $source ] );
             if ( ( ! $collect && ! $override && ! $repeated_intro ) || ! self::is_template_text() ) { return $translation; }
             if ( $collect && count( $strings ) < 160 && strlen( $source ) <= 1200 ) { $strings[ $source ] = $translation; }
@@ -386,10 +411,24 @@ final class DDW_TWC_Email_Designer {
             $domains = array_merge( $domains, array( 'woocommerce-germanized', 'woocommerce-germanized-pro', 'storeabill', 'shiptastic', 'eu-order-withdrawal-button-for-woocommerce' ) );
         }
         foreach ( $domains as $domain ) { add_filter( 'gettext_' . $domain, $copy, 20, 2 ); }
+        $items = static function ( array $args ) use ( $design ): array {
+            foreach ( array( 'item_images' => 'show_image', 'item_sku' => 'show_sku' ) as $setting => $argument ) {
+                if ( ! empty( $design[ $setting ] ) ) {
+                    $args[ $argument ] = 'yes' === $design[ $setting ];
+                }
+            }
+            if ( ! empty( $design['item_image_size'] ) ) {
+                $size = (int) $design['item_image_size'];
+                $args['image_size'] = array( $size, $size );
+            }
+            return $args;
+        };
+        add_filter( 'woocommerce_email_order_items_args', $items );
         $buffer_level = ob_get_level();
         try {
             $body = $email->get_content_html();
         } finally {
+            remove_filter( 'woocommerce_email_order_items_args', $items );
             while ( ob_get_level() > $buffer_level ) { ob_end_clean(); }
             foreach ( $domains as $domain ) { remove_filter( 'gettext_' . $domain, $copy, 20 ); }
             if ( false !== $hp ) { add_action( 'woocommerce_email_header', $header, $hp ); }
@@ -484,7 +523,7 @@ final class DDW_TWC_Email_Designer {
             . '<body style="margin:0;background:' . $bg . '"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="' . $bg . '"><tr><td align="center" style="padding:18px 8px">'
             . '<!--[if mso]><table role="presentation" width="620"><tr><td><![endif]-->'
             . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="' . $paper . '" style="max-width:620px;' . $frame_css . 'color:' . $ink . ';font-family:' . $font . ';font-size:16px;line-height:1.55">'
-            . $brand_row . $headline . $body_row . $footer_row
+            . $brand_row . ( '' === $heading ? '' : $headline ) . $body_row . $footer_row
             . '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>';
     }
 
@@ -545,6 +584,37 @@ final class DDW_TWC_Email_Designer {
         return $html->get_updated_html();
     }
 
+    /** Apply the published design to Recovery's already resolved HTML body. */
+    public static function recovery_body( string $body, object $email ): string {
+        if ( ! DDW_TWC_Commerce::enabled( 'recovery_branding' ) || empty( $email->email_template_id ) ) {
+            return $body;
+        }
+        $design = self::state()['live'] ?? array();
+        if ( empty( $design['style'] ) ) {
+            return $body;
+        }
+
+        // Recovery adds the WooCommerce wrapper after this filter.
+        $wrapper = Cartflows_Ca_Email_Templates::get_instance()->get_email_template_meta_by_key( $email->email_template_id, 'use_woo_email_style' );
+        $warnings = array();
+        $branded = self::layout( stripslashes( $body ), '', $design, self::values( null ), $warnings );
+        if ( '1' !== ( $wrapper->meta_value ?? '' ) ) {
+            return wp_slash( $branded );
+        }
+
+        // Match this specific message after Recovery has added its native wrapper.
+        $marker = 'tfwc-recovery-' . wp_generate_uuid4();
+        $replace = static function ( array $params ) use ( &$replace, $marker, $branded ): array {
+            if ( str_contains( $params[2] ?? '', $marker ) ) {
+                remove_filter( 'woocommerce_mail_callback_params', $replace, 60 );
+                $params[2] = $branded;
+            }
+            return $params;
+        };
+        add_filter( 'woocommerce_mail_callback_params', $replace, 60 );
+        return '<div id="' . esc_attr( $marker ) . '">' . $body . '</div>';
+    }
+
     public static function outgoing( array $params, WC_Email $email ): array {
         $design = self::state()['live'] ?? array();
         if ( empty( $design['templates'][ self::template_id( $email ) ]['enabled'] ) || 'html' !== $email->get_email_type() ) { return $params; }
@@ -580,6 +650,16 @@ final class DDW_TWC_Email_Designer {
                 'recipient' => $email->is_customer_email() ? '' : sanitize_text_field( (string) $email->get_option( 'recipient', get_option( 'admin_email' ) ) ),
                 'live' => ! empty( $state['live']['templates'][ $id ]['enabled'] ),
                 'settingsUrl' => add_query_arg( array( 'page' => 'wc-settings', 'tab' => 'email', 'section' => strtolower( (string) ( array_search( $email, WC()->mailer()->get_emails(), true ) ?: $id ) ) ), admin_url( 'admin.php' ) ),
+            );
+        }
+        if ( class_exists( 'Cartflows_Ca_Email_Templates', false ) ) {
+            $emails[] = array(
+                'id' => 'tfwc_recovery_sample',
+                'title' => __( 'Recovery email (sample cart)', 'tools-for-woocommerce' ),
+                'type' => 'html', 'order' => false, 'source' => 'Cart Abandonment Recovery',
+                'enabled' => DDW_TWC_Commerce::enabled( 'recovery_branding' ), 'admin' => false,
+                'recipient' => '', 'live' => DDW_TWC_Commerce::enabled( 'recovery_branding' ) && ! empty( $state['live'] ),
+                'settingsUrl' => admin_url( 'admin.php?page=woo-cart-abandonment-recovery&path=follow-up' ),
             );
         }
         return array( 'previewOptions' => array( 'realOrder' => DDW_TWC_Commerce::enabled( 'preview_real_orders' ), 'externalImages' => DDW_TWC_Commerce::enabled( 'preview_external_images' ) ), 'revision' => self::revision( $state ), 'woocommerceBranding' => self::woocommerce_branding(), 'senderSettingsUrl' => admin_url( 'admin.php?page=wc-settings&tab=email' ), 'emails' => $emails, 'design' => $state['draft'] ?? $state['live'] ?? self::clean( array() ), 'styles' => array_keys( self::styles() ), 'migration' => DDW_TWC_Email_CxThemes::sources(), 'importedLive' => $state['imported_live'] ?? null, 'published' => isset( $state['live'] ), 'saved' => isset( $state['draft'] ), 'conflicts' => self::conflicts(), 'tags' => DDW_TWC_Email_Tags::catalog(), 'address' => wp_get_current_user()->user_email );
@@ -708,6 +788,18 @@ final class DDW_TWC_Email_Designer {
 
     private static function sample( WP_REST_Request $request, bool $demo ): array|WP_Error {
         $id = $request->get_param( 'email' );
+        if ( 'tfwc_recovery_sample' === $id && class_exists( 'Cartflows_Ca_Email_Templates', false ) && strlen( (string) $request->get_body() ) <= 524288 ) {
+            $design = self::clean( $request->get_param( 'design' ) );
+            $warnings = array();
+            $subject = __( 'Your cart is waiting', 'tools-for-woocommerce' );
+            $body = '<p>' . esc_html__( 'You left an item in your shopping cart.', 'tools-for-woocommerce' ) . '</p>'
+                . '<table width="100%"><tr><th>' . esc_html__( 'Product', 'woocommerce' ) . '</th><th>' . esc_html__( 'Quantity', 'woocommerce' ) . '</th></tr>'
+                . '<tr><td>' . esc_html__( 'Sample product', 'tools-for-woocommerce' ) . '</td><td>1</td></tr></table>'
+                . '<p><a href="#">' . esc_html__( 'Return to your cart', 'tools-for-woocommerce' ) . '</a></p>'
+                . '<p><a href="#">' . esc_html__( 'Unsubscribe', 'tools-for-woocommerce' ) . '</a></p>';
+            return array( 'subject' => $subject, 'heading' => '', 'html' => self::layout( $body, '', $design, self::values( null ), $warnings ), 'context' => null, 'strings' => array(), 'unresolved' => array(), 'resolved' => array() );
+        }
+
         $emails = self::emails();
         if ( ! is_string( $id ) || ! isset( $emails[ $id ] ) || strlen( (string) $request->get_body() ) > 524288 ) {
             return new WP_Error( 'ddw_twc_email', __( 'Invalid email preview request.', 'tools-for-woocommerce' ), array( 'status' => 400 ) );
@@ -716,10 +808,29 @@ final class DDW_TWC_Email_Designer {
         $count = 0;
         $order = null;
         if ( ! $demo && true === $request->get_param( 'realOrder' ) && self::uses_order( $id ) && current_user_can( 'edit_shop_orders' ) ) {
-            $query = wc_get_orders( array( 'status' => 'completed', 'orderby' => array( 'date' => 'DESC', 'ID' => 'DESC' ), 'order' => 'DESC', 'limit' => 1, 'offset' => $position, 'paginate' => true ) );
-            $count = min( 100, (int) $query->total );
-            $candidate = $query->orders[0] ?? null;
-            if ( $candidate && current_user_can( 'edit_shop_order', $candidate->get_id() ) ) { $order = $candidate; }
+            $number = $request->get_param( 'orderNumber' );
+            if ( is_string( $number ) && '' !== trim( $number ) ) {
+                $number = sanitize_text_field( substr( trim( $number ), 0, 80 ) );
+                $ids = ctype_digit( $number ) ? array( (int) $number ) : array();
+                $ids = apply_filters( 'tfwc_preview_order_number_ids', $ids, $number );
+                foreach ( array_slice( (array) $ids, 0, 10 ) as $candidate_id ) {
+                    $candidate = wc_get_order( absint( $candidate_id ) );
+                    if ( $candidate instanceof WC_Order && $number === (string) $candidate->get_order_number() && current_user_can( 'edit_shop_order', $candidate->get_id() ) ) {
+                        $order = $candidate;
+                        $count = 1;
+                        $position = 0;
+                        break;
+                    }
+                }
+                if ( ! $order ) {
+                    return new WP_Error( 'tfwc_preview_order', __( 'No accessible order with that number was found.', 'tools-for-woocommerce' ), array( 'status' => 404 ) );
+                }
+            } else {
+                $query = wc_get_orders( array( 'status' => 'completed', 'orderby' => array( 'date' => 'DESC', 'ID' => 'DESC' ), 'order' => 'DESC', 'limit' => 1, 'offset' => $position, 'paginate' => true ) );
+                $count = min( 100, (int) $query->total );
+                $candidate = $query->orders[0] ?? null;
+                if ( $candidate && current_user_can( 'edit_shop_order', $candidate->get_id() ) ) { $order = $candidate; }
+            }
         }
         $preview = \Automattic\WooCommerce\Internal\Admin\EmailPreview\EmailPreview::instance();
         $preview_mode = static fn() => true;
@@ -744,6 +855,15 @@ final class DDW_TWC_Email_Designer {
                 $email->placeholders['{order_date}'] = $order->get_date_created() ? wc_format_datetime( $order->get_date_created() ) : '';
             } else {
                 $preview->set_up_filters();
+            }
+            $variant = $request->get_param( 'invoiceVariant' );
+            if ( 'customer_invoice' === $email->id && $email->object instanceof WC_Order && in_array( $variant, array( 'open', 'paid' ), true ) ) {
+                $example = clone $email->object;
+                $example->set_status( 'open' === $variant ? 'pending' : 'processing' );
+                if ( 'open' === $variant && (float) $example->get_total() <= 0 ) {
+                    $example->set_total( 25 );
+                }
+                $email->set_object( $example );
             }
             $strings = array();
             $out = self::render( $email, self::clean( $request->get_param( 'design' ) ), $strings );

@@ -173,6 +173,9 @@ final class DDW_TWC_Settings_Map {
             echo '<section><h2><a href="' . esc_url( $url ) . '">' . esc_html( $group['label'] ) . '</a></h2>';
             if ( isset( $descriptions[ $tab ] ) ) { echo '<p>' . esc_html( $descriptions[ $tab ] ) . '</p>'; }
             self::links( $tab, $url, (array) $group['sections'] );
+        if ( 'email' === $tab && class_exists( 'Cartflows_Ca_Email_Templates', false ) ) {
+            echo '<p><a href="' . esc_url( admin_url( 'admin.php?page=woo-cart-abandonment-recovery&path=follow-up' ) ) . '">' . esc_html__( 'Manage recovery email templates', 'tools-for-woocommerce' ) . '</a></p>';
+        }
             if ( 'products' === $tab ) { self::product_links(); }
             if ( 'advanced' === $tab && class_exists( 'DDW_TWC_Shop_Checks', false ) ) { DDW_TWC_Shop_Checks::pages(); }
             if ( 'shipping' === $tab && class_exists( 'DDW_TWC_Shop_Checks', false ) ) { DDW_TWC_Shop_Checks::shipping(); }

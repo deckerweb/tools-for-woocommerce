@@ -1,14 +1,12 @@
-![Tools for WooCommerce](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/artwork/github-banner-en-1280x640.png?raw=true)
-
 # Home
 
 [Deutsch](Home-de)
 
-![Email Designer](https://github.com/deckerweb/tools-for-woocommerce/blob/main/docs/screenshots/designer.png?raw=true)
+![Email Designer](../blob/main/docs/screenshots/designer.png?raw=true)
 
 Tools for WooCommerce adds a calmer workspace and clearly configurable store features to WooCommerce. Regular sales, free offers, a presentation catalog and order limits can be configured for each store.
 
-Version 1.0.0 · WordPress 7.0+ · PHP 8.3+ · WooCommerce 11.1.2+
+Version 1.0.0-rc.4 · WordPress 7.0+ · PHP 8.3+ · WooCommerce 11.1.2+
 
 - Tidy WooCommerce menus and optionally split everyday shop tasks from management.
 - Design WooCommerce core emails with base styles, dynamic tags, live previews and test sends.

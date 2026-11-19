@@ -24,6 +24,11 @@ final class DDW_TWC_Settings_Map {
     }
 
     public static function groups(): array {
+        return DDW_TWC_Settings::read_wc_navigation( static fn() => self::collect_groups() );
+    }
+
+    /** Collect registered tabs and sections inside the preserved navigation context. */
+    private static function collect_groups(): array {
         $pages = WC_Admin_Settings::get_settings_pages();
         $tabs = apply_filters( 'woocommerce_settings_tabs_array', array() );
         $sections = array();

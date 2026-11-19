@@ -64,6 +64,26 @@ final class DDW_TWC_Settings {
         return self::normalize( array_merge( self::defaults(), $stored ) );
     }
     /**
+     * Read navigation metadata without changing the active WooCommerce settings page.
+     * Some WooCommerce section getters select a default section as a side effect.
+     *
+     * @param callable $reader Navigation metadata reader.
+     * @return mixed Reader result.
+     */
+    public static function read_wc_navigation( callable $reader ) {
+        $had_tab = array_key_exists( 'current_tab', $GLOBALS );
+        $had_section = array_key_exists( 'current_section', $GLOBALS );
+        $saved_tab = $GLOBALS['current_tab'] ?? null;
+        $saved_section = $GLOBALS['current_section'] ?? null;
+        try {
+            return $reader();
+        } finally {
+            if ( $had_tab ) { $GLOBALS['current_tab'] = $saved_tab; } else { unset( $GLOBALS['current_tab'] ); }
+            if ( $had_section ) { $GLOBALS['current_section'] = $saved_section; } else { unset( $GLOBALS['current_section'] ); }
+        }
+    }
+
+    /**
      * Return the selected starting configuration without applying it.
      * @param string $name Selected preset name.
      * @param string $variant Free-offer delivery variant.

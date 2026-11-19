@@ -66,6 +66,8 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 
 = 1.1.0 — 2026-11-16 =
 
+* Behoben: QuickNav und die Shop-Übersicht erhalten beim Lesen von Untermenüs den aktuellen Einstellungsabschnitt; WooCommerce-Einstellungsseiten bleiben vollständig sichtbar.
+
 * Behoben: Die WordPress.com-Verbindungssperre berücksichtigt auch abweichende Groß- und Kleinschreibung von REST-Adressen.
 
 * Neu: Getrennte Optionen für die WordPress.com-Benutzerspalte, Jetpack-Verbindungswerbung und das Sperren neuer Verbindungen. WooCommerce.com-Updates bleiben unberührt.

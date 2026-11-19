@@ -66,6 +66,8 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 
 = 1.1.0 — 2026-11-16 =
 
+* Fixed: QuickNav and the shop overview preserve the active settings section when reading navigation links, keeping WooCommerce settings pages visible.
+
 * Fixed: WordPress.com connection restrictions also cover REST routes with different letter casing.
 
 * New: Separate controls for the WordPress.com user column, Jetpack connection promotions and preventing new connections, while preserving WooCommerce.com updates.

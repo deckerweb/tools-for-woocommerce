@@ -98,7 +98,9 @@ final class DDW_TWC_QuickNav {
             }
             self::commerce_sections( $items );
             if ( is_admin() ) {
-                self::woocommerce_sections( $items );
+                DDW_TWC_Settings::read_wc_navigation( static function () use ( &$items ): void {
+                    self::woocommerce_sections( $items );
+                } );
             }
             if ( class_exists( 'Cartflows_Ca_Email_Templates', false ) ) {
                 $base = 'admin.php?page=woo-cart-abandonment-recovery';

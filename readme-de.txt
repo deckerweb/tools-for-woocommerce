@@ -71,7 +71,7 @@ Einstellungen bleiben standardmäßig erhalten. Nur bei aktivierter Löschoption
 * Verbessert: QuickNav bietet eine eigene Seite für persönliche Menüfavoriten und kann Produktansicht und Vorschau in einem neuen Tab öffnen.
 * Verbessert: Kompakte, durchsuchbare QuickNav-Favoriten und verschachtelte Einstellungslinks für WooCommerce, Germanized und PDF-Rechnungen.
 * Verbessert: Module und Verwaltung trennen Konfiguration und Einstellungsübertragung.
-* Behoben: QuickNav-Icons verwenden die nativen Toolbar-Farben und eine mittige Ausrichtung über WordPress-Versionen hinweg.
+* Behoben: QuickNav verwendet native Toolbar-Farben für das Haupt-Icon und dezente, gleichmäßig ausgerichtete Untermenü-Icons.
 
 = 1.0.0 — 2026-11-13 =
 

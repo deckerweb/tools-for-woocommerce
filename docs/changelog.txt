@@ -12,7 +12,7 @@
 * Improved: QuickNav has a dedicated page for personal menu favorites and can open product pages and previews in a new tab.
 * Improved: Compact, searchable QuickNav favorites and nested settings links for WooCommerce, Germanized, and PDF invoices.
 * Improved: Modules and Management separate configuration from settings transfer.
-* Fixed: QuickNav icons follow native toolbar colors and alignment across WordPress versions.
+* Fixed: QuickNav uses native toolbar colors for the main icon and muted, consistently aligned submenu icons.
 
 = 1.0.0 — 2026-11-13 =
 

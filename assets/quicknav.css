@@ -14,13 +14,18 @@
 #wpadminbar #wp-admin-bar-tfwc-quicknav > .ab-item .tfwc-quicknav-icon {
     top: 2px;
 }
-#wpadminbar #wp-admin-bar-tfwc-quicknav .ab-submenu .tfwc-quicknav-icon {
-    padding-block: 3px;
-    margin-inline-end: 5px;
+#wpadminbar #wp-toolbar #wp-admin-bar-tfwc-quicknav .ab-submenu .tfwc-quicknav-icon {
+    display: inline-block;
+    float: none;
+    top: 0;
+    padding: 0;
+    margin: 0 7px 0 0;
+    vertical-align: middle;
 }
 #wpadminbar #wp-admin-bar-tfwc-quicknav .ab-submenu .tfwc-quicknav-icon::before {
     width: 17px;
     height: 20px;
+    color: #a7aaad;
 }
 #wpadminbar #wp-admin-bar-tfwc-quicknav-important-products-default {
     width: max-content;

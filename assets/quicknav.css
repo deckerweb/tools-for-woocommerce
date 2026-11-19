@@ -1,11 +1,27 @@
 #wpadminbar .tfwc-quicknav-icon {
-    display: inline-block;
-    width: 17px;
-    height: 17px;
-    margin-inline-end: 5px;
-    vertical-align: middle;
+    width: 20px;
+    height: 20px;
 }
-
+#wpadminbar .tfwc-quicknav-icon::before {
+    content: "";
+    display: block;
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    -webkit-mask: var(--tfwc-icon) center / contain no-repeat;
+    mask: var(--tfwc-icon) center / contain no-repeat;
+}
+#wpadminbar #wp-admin-bar-tfwc-quicknav > .ab-item .tfwc-quicknav-icon {
+    top: 2px;
+}
+#wpadminbar #wp-admin-bar-tfwc-quicknav .ab-submenu .tfwc-quicknav-icon {
+    padding-block: 3px;
+    margin-inline-end: 5px;
+}
+#wpadminbar #wp-admin-bar-tfwc-quicknav .ab-submenu .tfwc-quicknav-icon::before {
+    width: 17px;
+    height: 20px;
+}
 #wpadminbar #wp-admin-bar-tfwc-quicknav-important-products-default {
     width: max-content;
     max-width: min(36ch, 52vw);
@@ -30,5 +46,46 @@
     flex: 0 0 32px;
     padding-inline: 0;
 }
-#wpadminbar .tfwc-quicknav-product-view img { margin: 0; }
+#wpadminbar #wp-admin-bar-tfwc-quicknav .tfwc-quicknav-product-view .tfwc-quicknav-icon { margin: 0; padding: 0; }
 #wpadminbar .tfwc-quicknav-product > a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+@media screen and (max-width: 782px) {
+    #wpadminbar #wp-admin-bar-tfwc-quicknav > .ab-item .tfwc-quicknav-icon {
+        top: 0;
+        display: inline-grid;
+        place-items: center;
+        float: none;
+        width: 32px;
+        height: 46px;
+        padding: 0;
+        vertical-align: top;
+    }
+    #wpadminbar #wp-admin-bar-tfwc-quicknav > .ab-item .tfwc-quicknav-icon::before {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+#wpadminbar .tfwc-icon-barcode { --tfwc-icon: url("quicknav/barcode.svg"); }
+#wpadminbar .tfwc-icon-boxes { --tfwc-icon: url("quicknav/boxes.svg"); }
+#wpadminbar .tfwc-icon-chart-no-axes-combined { --tfwc-icon: url("quicknav/chart-no-axes-combined.svg"); }
+#wpadminbar .tfwc-icon-clipboard-list { --tfwc-icon: url("quicknav/clipboard-list.svg"); }
+#wpadminbar .tfwc-icon-credit-card { --tfwc-icon: url("quicknav/credit-card.svg"); }
+#wpadminbar .tfwc-icon-disc { --tfwc-icon: url("quicknav/disc.svg"); }
+#wpadminbar .tfwc-icon-file-text { --tfwc-icon: url("quicknav/file-text.svg"); }
+#wpadminbar .tfwc-icon-headphones { --tfwc-icon: url("quicknav/headphones.svg"); }
+#wpadminbar .tfwc-icon-layers { --tfwc-icon: url("quicknav/layers.svg"); }
+#wpadminbar .tfwc-icon-mail-check { --tfwc-icon: url("quicknav/mail-check.svg"); }
+#wpadminbar .tfwc-icon-mail { --tfwc-icon: url("quicknav/mail.svg"); }
+#wpadminbar .tfwc-icon-eye { --tfwc-icon: url("quicknav/menu/eye.svg"); }
+#wpadminbar .tfwc-icon-star { --tfwc-icon: url("quicknav/menu/star.svg"); }
+#wpadminbar .tfwc-icon-users { --tfwc-icon: url("quicknav/menu/users.svg"); }
+#wpadminbar .tfwc-icon-package { --tfwc-icon: url("quicknav/package.svg"); }
+#wpadminbar .tfwc-icon-settings { --tfwc-icon: url("quicknav/settings.svg"); }
+#wpadminbar .tfwc-icon-shopping-bag { --tfwc-icon: url("quicknav/shopping-bag.svg"); }
+#wpadminbar .tfwc-icon-shopping-cart { --tfwc-icon: url("quicknav/shopping-cart.svg"); }
+#wpadminbar .tfwc-icon-store { --tfwc-icon: url("quicknav/store.svg"); }
+#wpadminbar .tfwc-icon-tag { --tfwc-icon: url("quicknav/tag.svg"); }
+#wpadminbar .tfwc-icon-tags { --tfwc-icon: url("quicknav/tags.svg"); }
+#wpadminbar .tfwc-icon-truck { --tfwc-icon: url("quicknav/truck.svg"); }
+#wpadminbar .tfwc-icon-workflow { --tfwc-icon: url("quicknav/workflow.svg"); }

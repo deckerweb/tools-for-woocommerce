@@ -291,14 +291,19 @@ final class DDW_TWC_QuickNav {
         }
     }
 
+    /**
+     * Render a local Lucide silhouette using the native toolbar icon styling.
+     *
+     * @param string $name Allowlisted local icon filename without its extension.
+     * @return string Decorative icon markup, or an empty string for a missing asset.
+     */
     private static function icon( string $name ): string {
         $path = dirname( __DIR__ ) . '/assets/quicknav/' . sanitize_key( $name ) . '.svg';
         if ( in_array( $name, array( 'users', 'star', 'eye' ), true ) ) {
             $path = dirname( $path ) . '/menu/' . $name . '.svg';
         }
         if ( ! is_file( $path ) ) { return ''; }
-        $svg = str_replace( 'currentColor', '#a7aaad', file_get_contents( $path ) );
-        return '<img class="tfwc-quicknav-icon" src="data:image/svg+xml;base64,' . base64_encode( $svg ) . '" width="17" height="17" alt=""> ';
+        return '<span class="ab-icon tfwc-quicknav-icon tfwc-icon-' . esc_attr( sanitize_key( $name ) ) . '" aria-hidden="true"></span>';
     }
 
     private static function favorites(): array {

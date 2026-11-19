@@ -71,6 +71,7 @@ Settings remain by default. Only the opt-in deletion setting removes this plugin
 * Improved: QuickNav has a dedicated page for personal menu favorites and can open product pages and previews in a new tab.
 * Improved: Compact, searchable QuickNav favorites and nested settings links for WooCommerce, Germanized, and PDF invoices.
 * Improved: Modules and Management separate configuration from settings transfer.
+* Fixed: QuickNav icons follow native toolbar colors and alignment across WordPress versions.
 
 = 1.0.0 — 2026-11-13 =
 

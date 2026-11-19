@@ -1323,3 +1323,39 @@ msgstr ""
 
 msgid "Open PDF document settings"
 msgstr ""
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "WordPress.com and Jetpack"
+msgstr ""
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "WordPress.com account"
+msgstr ""
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "Hide the WordPress.com account column in the user list"
+msgstr ""
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "Hide Jetpack promotional and connection invitations"
+msgstr ""
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "Prevent new WordPress.com and Jetpack connections"
+msgstr ""
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "Suppresses supported Jetpack promotional messages. Security, connection errors and connection management remain visible."
+msgstr ""
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "Blocks new site registrations, account links and reconnections. Existing tokens are kept and existing services are not disconnected. WooPayments, Shipping, Tax and app connections may require this option to be off. WooCommerce.com extension updates are unaffected."
+msgstr ""
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "New WordPress.com and Jetpack connections are disabled in Tools for WooCommerce."
+msgstr ""
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "Active services that may need this connection:"
+msgstr ""

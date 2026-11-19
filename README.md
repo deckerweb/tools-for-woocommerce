@@ -29,6 +29,8 @@ Version 1.0.0-rc.4 · WordPress 7.0+ · PHP 8.3+ · WooCommerce 11.1.2+
 
 ### Feature highlights
 
+- **Control WordPress.com and Jetpack integration.** Manage the user column, promotional prompts and new connections separately while keeping WooCommerce.com extension updates.
+
 - **Shop emails in your own design.** Choose a base style, customize the header and footer, and insert relevant dynamic tags directly in text fields. Previewing, test sends and publishing are separate steps.
 - **A checkout for free offers.** Ship materials or provide downloads at zero cost. An optional support message can link to an external page.
 - **Exactly one copy per order.** One rule limits the entire cart to one unit. Use quantity and value limits for other offers.
@@ -51,6 +53,8 @@ When manually switching to the new plugin folder, previous website settings are 
 ## Features and usage
 
 ### Tidy shop
+
+Three new, off-by-default switches control the WordPress.com user column, supported Jetpack promotions including the user-list tooltip, and new site registrations, account links and reconnections. Stored connections are neither disconnected nor deleted. Existing services remain connected; this is not a global network blocker. WooPayments and other dependent services may require connection access for setup or reconnection. Security and connection errors remain visible. The separate WooCommerce.com update connection is unaffected.
 
 Reduce advertising recommendations, marketing/survey notes, onboarding tasks and review prompts individually. Defaults preserve regular purchases, gateways and admin entry points. Menu visibility is separate: hiding payment menus does not disable gateways. Customers and the shared WooCommerce app remain accessible.
 

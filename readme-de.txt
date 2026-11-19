@@ -57,9 +57,16 @@ Die neue Fassung liest die alte Konfiguration, bis neue Einstellungen gespeicher
 = Was passiert bei Deinstallation? =
 Einstellungen bleiben standardmäßig erhalten. Nur bei aktivierter Löschoption werden eigene Website-Einstellungen entfernt; Produkte und Bestellungen bleiben erhalten.
 
+
+= WordPress.com und Jetpack abschalten? =
+Unter „Aufgeräumter Shop“ gibt es drei getrennte, standardmäßig ausgeschaltete Optionen: WordPress.com-Kontospalte ausblenden, unterstützte Jetpack-Werbung und Verbindungseinladungen ausblenden sowie neue Registrierungen, Kontoverknüpfungen und Wiederverbindungen sperren. Die Werbeoption entfernt auch den Jetpack-Werbetext aus dem Tooltip der Benutzerliste. Sicherheits- und Verbindungsfehler sowie die Verbindungsverwaltung bleiben sichtbar.
+Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. Die Sperre schaltet laufende verbundene Dienste nicht pauschal ab. WooPayments, Shipping, Tax, Google for WooCommerce und die App können für Einrichtung oder Wiederverbindung eine Freigabe benötigen. Die separate WooCommerce.com-Verbindung für Erweiterungsupdates bleibt unberührt. Einstellungen gelten je Website; Ausschalten oder Deaktivieren von TfWC gibt die Verbindungswege wieder frei.
+
 == Changelog ==
 
 = 1.1.0 — 2026-11-16 =
+
+* Neu: Getrennte Optionen für die WordPress.com-Benutzerspalte, Jetpack-Verbindungswerbung und das Sperren neuer Verbindungen. WooCommerce.com-Updates bleiben unberührt.
 
 * Neu: Der E-Mail-Designer zeigt konfigurierte PDF-Anhänge von WP Overnight. Die Shop-Übersicht verlinkt auf die PDF-Dokumenteinstellungen.
 * Neu: QuickNav bietet Bestellstatus-Filter und Schnellzugriffe auf Shop-Seiten mit Ansicht und Bearbeitung.

@@ -1321,3 +1321,39 @@ msgstr "QuickNav (Toolbar)"
 
 msgid "Open PDF document settings"
 msgstr "PDF-Dokumenteinstellungen öffnen"
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "WordPress.com and Jetpack"
+msgstr "WordPress.com und Jetpack"
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "WordPress.com account"
+msgstr "WordPress.com-Konto"
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "Hide the WordPress.com account column in the user list"
+msgstr "WordPress.com-Kontospalte in der Benutzerliste ausblenden"
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "Hide Jetpack promotional and connection invitations"
+msgstr "Jetpack-Werbung und Verbindungseinladungen ausblenden"
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "Prevent new WordPress.com and Jetpack connections"
+msgstr "Neue WordPress.com- und Jetpack-Verbindungen unterbinden"
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "Suppresses supported Jetpack promotional messages. Security, connection errors and connection management remain visible."
+msgstr "Unterdrückt unterstützte Jetpack-Werbehinweise. Sicherheitsmeldungen, Verbindungsfehler und die Verbindungsverwaltung bleiben sichtbar."
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "Blocks new site registrations, account links and reconnections. Existing tokens are kept and existing services are not disconnected. WooPayments, Shipping, Tax and app connections may require this option to be off. WooCommerce.com extension updates are unaffected."
+msgstr "Sperrt neue Website-Registrierungen, Kontoverknüpfungen und Wiederverbindungen. Vorhandene Zugangsdaten bleiben erhalten und bestehende Dienste werden nicht getrennt. Für WooPayments, Shipping, Tax und App-Verbindungen muss diese Option gegebenenfalls ausgeschaltet sein. Updates für WooCommerce.com-Erweiterungen bleiben unberührt."
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "New WordPress.com and Jetpack connections are disabled in Tools for WooCommerce."
+msgstr "Neue WordPress.com- und Jetpack-Verbindungen sind in Tools for WooCommerce deaktiviert."
+
+#: includes/wpcom-controls.php includes/settings.php
+msgid "Active services that may need this connection:"
+msgstr "Aktive Dienste, die diese Verbindung benötigen können:"

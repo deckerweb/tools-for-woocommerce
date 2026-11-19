@@ -13,6 +13,7 @@ final class DDW_TWC_Settings {
         return array(
             'quicknav_enabled' => false, 'quicknav_operations' => true, 'quicknav_settings' => true, 'quicknav_extensions' => true,
             'recovery_branding' => false,
+            'hide_wpcom_column' => false, 'hide_wpcom_prompts' => false, 'block_wpcom_connections' => false,
             'quicknav_label' => '', 'quicknav_icon' => 'shopping-cart', 'quicknav_products' => '', 'quicknav_product_new_tab' => false,
             'hide_marketplace_ads' => true, 'hide_payment_ads' => true,
             'hide_shipping_ads' => true, 'hide_promo_notes' => true,
@@ -452,6 +453,11 @@ final class DDW_TWC_Settings {
                 'hide_setup_redirect' => __( 'Prevent automatic setup-wizard redirects', 'tools-for-woocommerce' ),
                 'hide_footer_prompt' => __( 'Hide the WooCommerce footer review prompt', 'tools-for-woocommerce' ),
             ),
+            __( 'WordPress.com and Jetpack', 'tools-for-woocommerce' ) => array(
+                'hide_wpcom_column' => __( 'Hide the WordPress.com account column in the user list', 'tools-for-woocommerce' ),
+                'hide_wpcom_prompts' => __( 'Hide Jetpack promotional and connection invitations', 'tools-for-woocommerce' ),
+                'block_wpcom_connections' => __( 'Prevent new WordPress.com and Jetpack connections', 'tools-for-woocommerce' ),
+            ),
             __( 'Navigation', 'tools-for-woocommerce' ) => array(
                 'settings_map_menu' => __( 'Show the shop settings overview in the admin menu', 'tools-for-woocommerce' ),
                 'split_admin_menu' => __( 'Split the WooCommerce menu into shop and management', 'tools-for-woocommerce' ),
@@ -486,6 +492,18 @@ final class DDW_TWC_Settings {
                 }
                 if ( 'hide_payments_menu' === $key ) {
                     echo '<p class="description">' . esc_html__( 'Hiding payment screens does not disable gateways.', 'tools-for-woocommerce' ) . '</p>';
+                }
+                if ( 'hide_wpcom_prompts' === $key ) {
+                    echo '<p class="description">' . esc_html__( 'Suppresses supported Jetpack promotional messages. Security, connection errors and connection management remain visible.', 'tools-for-woocommerce' ) . '</p>';
+                }
+                if ( 'block_wpcom_connections' === $key ) {
+                    echo '<p class="description">' . esc_html__( 'Blocks new site registrations, account links and reconnections. Existing tokens are kept and existing services are not disconnected. WooPayments, Shipping, Tax and app connections may require this option to be off. WooCommerce.com extension updates are unaffected.', 'tools-for-woocommerce' ) . '</p>';
+                }
+                if ( 'block_wpcom_connections' === $key && class_exists( 'DDW_TWC_WPCom_Controls', false ) ) {
+                    $services = DDW_TWC_WPCom_Controls::dependent_services();
+                    if ( $services ) {
+                        echo '<p class="description"><strong>' . esc_html__( 'Active services that may need this connection:', 'tools-for-woocommerce' ) . '</strong> ' . esc_html( implode( ', ', $services ) ) . '</p>';
+                    }
                 }
                 if ( 'rename_menu' === $key ) { self::menu_icon_field( $options ); }
             }

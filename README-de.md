@@ -29,6 +29,8 @@ Version 1.0.0-rc.4 · WordPress ab 7.0 · PHP ab 8.3 · WooCommerce ab 11.1.2
 
 ### Feature-Highlights
 
+- **WordPress.com und Jetpack gezielt begrenzen.** Benutzerspalte, Werbehinweise und neue Verbindungen getrennt steuern; WooCommerce.com-Erweiterungsupdates bleiben erhalten.
+
 - **Shop-Mails im eigenen Design.** Einen Grundstil wählen, Kopf- und Fußbereich gestalten und passende Dynamic Tags direkt am Textfeld einfügen. Vorschau, Testmail und Veröffentlichung sind eigene Schritte.
 - **Gratisangebote mit passendem Bestellablauf.** Material versenden oder Dateien bereitstellen, jeweils für 0 €. Ein freiwilliger Unterstützungshinweis kann auf ein externes Angebot verweisen.
 - **Genau ein Exemplar pro Bestellung.** Eine Regel begrenzt den gesamten Warenkorb auf ein Stück. Für andere Angebote lassen sich Mengen- und Wertgrenzen einstellen.
@@ -51,6 +53,8 @@ Beim manuellen Wechsel auf den neuen Pluginordner werden vorhandene alte Website
 ## Funktionen und Bedienung
 
 ### Aufgeräumter Shop
+
+Drei neue, standardmäßig ausgeschaltete Schalter steuern die WordPress.com-Benutzerspalte, unterstützte Jetpack-Werbung samt Tooltip sowie neue Website-Registrierungen, Kontoverknüpfungen und Wiederverbindungen. Gespeicherte Verbindungen werden nicht getrennt oder gelöscht. Bestehende Dienste bleiben verbunden; die Sperre ist kein globaler Netzwerkblocker. WooPayments und andere abhängige Dienste können zur Einrichtung oder Wiederverbindung eine Freigabe benötigen. Sicherheits- und Verbindungsfehler bleiben sichtbar. Die separate WooCommerce.com-Updateverbindung bleibt unberührt.
 
 Werbeempfehlungen, Marketing-/Umfragenotizen, Einrichtungsaufgaben und Bewertungsaufforderungen einzeln reduzieren. Die Standardkonfiguration erhält reguläre Käufe, Zahlungsarten und alle Admin-Einstiege. Menüausblendung ist separat: ein ausgeblendetes Zahlungsmenü schaltet keine Zahlungsart ab. Kundenverwaltung und gemeinsame WooCommerce-App bleiben verfügbar.
 

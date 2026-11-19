@@ -2,6 +2,8 @@
 
 = 1.1.0 — 2026-11-16 =
 
+* New: Separate controls for the WordPress.com user column, Jetpack connection promotions and preventing new connections, while preserving WooCommerce.com updates.
+
 * New: See configured WP Overnight PDF attachments in the Email Designer and open PDF document settings from the shop overview.
 * New: QuickNav provides order status filters and shortcuts for viewing and editing shop pages.
 * New: QuickNav with Lucide icons, a customizable toolbar entry, important products, and grouped shop and extension links.

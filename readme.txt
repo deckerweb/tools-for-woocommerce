@@ -57,9 +57,16 @@ The new build reads the old configuration until new settings are saved. Deactiva
 = What happens on uninstall? =
 Settings remain by default. Only the opt-in deletion setting removes this plugin’s website configuration; products and orders remain.
 
+
+= Can I disable WordPress.com and Jetpack integration? =
+Tidy shop provides three separate, off-by-default controls: hide the WordPress.com user column, suppress supported Jetpack promotions and connection invitations, and prevent new site registrations, account links and reconnections. The promotions option also removes the Jetpack promotional tooltip from the user list. Security and connection errors and connection management remain visible.
+Existing tokens and connections are neither deleted nor disconnected. Blocking new connections does not shut down all existing connected services. WooPayments, Shipping, Tax, Google for WooCommerce and the app may need connection access for setup or reconnection. The separate WooCommerce.com connection for extension updates is unaffected. Settings apply to the current site; turning the switch off or deactivating TfWC restores access.
+
 == Changelog ==
 
 = 1.1.0 — 2026-11-16 =
+
+* New: Separate controls for the WordPress.com user column, Jetpack connection promotions and preventing new connections, while preserving WooCommerce.com updates.
 
 * New: See configured WP Overnight PDF attachments in the Email Designer and open PDF document settings from the shop overview.
 * New: QuickNav provides order status filters and shortcuts for viewing and editing shop pages.

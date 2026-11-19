@@ -64,6 +64,8 @@ function ddw_twc_boot(): void {
     require_once __DIR__ . '/includes/practice-tools.php';
     add_action( 'admin_init', array( 'DDW_TWC_Practice_Tools', 'register' ) );
     DDW_TWC_Commerce::register();
+    require_once __DIR__ . "/includes/wpcom-controls.php";
+    DDW_TWC_WPCom_Controls::register();
     require_once __DIR__ . '/includes/quicknav.php';
     DDW_TWC_QuickNav::register();
     if ( is_admin() ) {

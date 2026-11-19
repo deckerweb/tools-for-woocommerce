@@ -66,6 +66,8 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 
 = 1.1.0 — 2026-11-16 =
 
+* Fixed: WordPress.com connection restrictions also cover REST routes with different letter casing.
+
 * New: Separate controls for the WordPress.com user column, Jetpack connection promotions and preventing new connections, while preserving WooCommerce.com updates.
 
 * New: See configured WP Overnight PDF attachments in the Email Designer and open PDF document settings from the shop overview.

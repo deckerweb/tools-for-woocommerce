@@ -66,6 +66,8 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 
 = 1.1.0 — 2026-11-16 =
 
+* Behoben: Die WordPress.com-Verbindungssperre berücksichtigt auch abweichende Groß- und Kleinschreibung von REST-Adressen.
+
 * Neu: Getrennte Optionen für die WordPress.com-Benutzerspalte, Jetpack-Verbindungswerbung und das Sperren neuer Verbindungen. WooCommerce.com-Updates bleiben unberührt.
 
 * Neu: Der E-Mail-Designer zeigt konfigurierte PDF-Anhänge von WP Overnight. Die Shop-Übersicht verlinkt auf die PDF-Dokumenteinstellungen.

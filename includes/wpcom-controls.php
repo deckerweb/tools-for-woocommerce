@@ -94,7 +94,8 @@ final class DDW_TWC_WPCom_Controls {
     /** Block only account/site connection mutations and authorization URL requests. */
     public static function rest( $result, WP_REST_Server $server, WP_REST_Request $request ) {
         if ( ! DDW_TWC_Commerce::enabled( 'block_wpcom_connections' ) ) { return $result; }
-        $route = untrailingslashit( $request->get_route() );
+        // Core matches REST routes case-insensitively; use the same identity here.
+        $route = strtolower( untrailingslashit( $request->get_route() ) );
         $routes = array(
             '/jetpack/v4/verify_registration', '/jetpack/v4/remote_authorize',
             '/jetpack/v4/remote_provision', '/jetpack/v4/remote_register', '/jetpack/v4/remote_connect',

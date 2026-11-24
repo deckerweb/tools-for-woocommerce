@@ -24,6 +24,8 @@ define( 'DDW_TWC_FILE', __FILE__ );
 define( 'DDW_TWC_VERSION', '1.1.0' );
 require_once __DIR__ . '/includes/write-lock.php';
 require_once __DIR__ . '/includes/settings.php';
+require_once __DIR__ . '/includes/germanized-pdf.php';
+DDW_TWC_Germanized_PDF::register();
 require_once __DIR__ . '/includes/commerce.php';
 require_once __DIR__ . '/includes/cart-rules.php';
 require_once __DIR__ . '/includes/catalog.php';

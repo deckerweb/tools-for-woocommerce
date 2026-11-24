@@ -59,3 +59,20 @@ Order rules apply to classic WooCommerce checkout and Store API. Admin imports, 
 Company-field removal and modified checkout captions target classic checkout. Block fields/captions and custom builder layouts can require their own configuration. Third-party advertising and all remote requests are not globally blocked. Late failures introduced by other plugins can leave pending orders or reservations.
 
 The add-on remains activatable without WooCommerce: dependent store features pause and the safe settings screen remains accessible. Tested environments and limits are in the local validation report; no untested multisite or hosting guarantee.
+
+### Germanized PDF design
+
+Open Modules → Germanized PDF design. The optional integration requires Germanized Pro 4.3.10+ with StoreaBill 3.7.3+. Native invoicing must be enabled; packing-slip previews also require the native Shiptastic integration. Without these dependencies, PDF actions pause while the saved profile remains editable.
+
+Save a shared PNG/JPEG logo, accent and text colors, and a sans-serif or serif style. Choose a clean or accent-rule layout, regular or compact item-table spacing, and 10–30 mm page margins. PDF fonts are bundled locally under their included free license; no external font service is used. Email uses appropriate system-font fallbacks.
+
+1. Save the profile. Create a draft copy of an invoice, cancellation or packing-slip template.
+2. Preview the saved profile as a PDF with native sample data. This is a prospective preview, including changes not yet applied to the copy.
+3. Apply the design to the selected module-created draft. Review all pages and dynamic fields in the native editor and PDF preview.
+4. Publish the copy and select it as default deliberately in Germanized. The module never changes the default automatically.
+
+Original and published templates are protected. Existing dynamic blocks are retained; only existing logo blocks are replaced. If a template has no logo block, add one in the native editor. SVG requires a separate PNG/JPEG copy. Inspect first-page variants, long addresses, line items, taxes, discounts and shipping before use. Native editor typography may differ from the final PDF preview.
+
+Branding can be imported from the effective email design or transferred to an email draft. The published email design is unchanged until deliberately published in the Email Designer. The PDF is not a conversion of email HTML.
+
+Applied PDF designs use a saved snapshot: later profile changes need another deliberate application to a draft. Archived PDFs are not regenerated. Invoice numbering, calculation, finalization, order processing and delivery timing are unchanged. Existing document/template data, including module-created copies, remain on uninstall. Settings transfer does not include document templates or media: select the destination site's logo again after import.

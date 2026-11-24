@@ -124,6 +124,7 @@ final class DDW_TWC_Email_Designer {
         if ( ! current_user_can( 'manage_options' ) ) { return; }
         echo '<div class="wrap ddw-twc-root ddw-twc-designer-page">';
         DDW_TWC_Settings::header( __( 'Email Designer', 'tools-for-woocommerce' ) );
+        echo '<p><a href="' . esc_url( DDW_TWC_Germanized_PDF::url() ) . '">' . esc_html__( 'Shared branding and Germanized PDF design', 'tools-for-woocommerce' ) . '</a></p>';
         if ( class_exists( 'Cartflows_Ca_Email_Templates', false ) ) {
             echo '<p><a href="' . esc_url( admin_url( 'admin.php?page=woo-cart-abandonment-recovery&path=follow-up' ) ) . '">' . esc_html__( 'Manage recovery email templates', 'tools-for-woocommerce' ) . '</a></p>';
         }
@@ -212,6 +213,7 @@ final class DDW_TWC_Email_Designer {
         $input = is_array( $input ) ? $input : array();
         $style = $input['style'] ?? '';
         $out = array( 'style' => is_string( $style ) && isset( self::styles()[ $style ] ) ? $style : 'studio', 'templates' => array() );
+        $out['typeface'] = in_array( $input['typeface'] ?? '', array( 'sans', 'serif' ), true ) ? $input['typeface'] : '';
         $frame = $input['frame'] ?? '';
         $out['frame'] = in_array( $frame, array( 'outline', 'card' ), true ) ? $frame : '';
         foreach ( array( 'accent', 'canvas', 'paper', 'ink' ) as $color ) {
@@ -282,6 +284,14 @@ final class DDW_TWC_Email_Designer {
 
     private static function revision( array $state ): string {
         return hash( 'sha256', serialize( $state ) );
+    }
+
+    /** Expose effective draft/live branding for a deliberate shared-profile import. @return array */
+    public static function shared_branding(): array {
+        $state = self::state();
+        $design = $state['draft'] ?? $state['live'] ?? self::clean( array() );
+        $style = self::styles()[ $design['style'] ];
+        return array( 'accent' => $design['accent'] ?: $style[3], 'ink' => $design['ink'] ?: $style[2], 'font' => $design['typeface'] ?: ( str_contains( $style[6], 'Georgia' ) ? 'serif' : 'sans' ), 'logo' => $design['header_logo'] );
     }
 
     public static function export_state(): array {
@@ -468,6 +478,7 @@ final class DDW_TWC_Email_Designer {
     private static function layout( string $body, string $heading, array $design, array $values, array &$warnings ): string {
         $style = $design['style'];
         list( $bg, $paper, $ink, $accent, $brand_bg, $brand_ink, $font, $pad ) = self::styles()[ $style ];
+        if ( ! empty( $design['typeface'] ) ) { $font = 'serif' === $design['typeface'] ? 'Georgia, serif' : 'Arial, sans-serif'; }
         $bg = ( $design['canvas'] ?? '' ) ?: $bg;
         $accent = ( $design['accent'] ?? '' ) ?: $accent;
         $paper = ( $design['paper'] ?? '' ) ?: $paper;

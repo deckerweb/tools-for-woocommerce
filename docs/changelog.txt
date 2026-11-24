@@ -2,6 +2,8 @@
 
 = 1.1.0 — 2026-11-16 =
 
+* New: Optional Germanized PDF design with shared email branding, protected native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
+
 * Fixed: QuickNav and the shop overview preserve the active settings section when reading navigation links, keeping WooCommerce settings pages visible.
 
 * Fixed: WordPress.com connection restrictions also cover REST routes with different letter casing.

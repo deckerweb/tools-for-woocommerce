@@ -2,6 +2,10 @@
 namespace Automattic\WooCommerce\StoreApi\Exceptions { class RouteException extends \Exception { public function __construct($code,$message,$status) { parent::__construct($message,$status); } } }
 namespace {
 define('ABSPATH', __DIR__);
+function absint($value){return abs((int)$value);}
+function sanitize_hex_color($value){return preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/iD',$value)?$value:null;}
+require_once __DIR__.'/../includes/germanized-pdf.php';
+
 function get_option($key,$default=[]){return $GLOBALS['test_options']??$default;}
 function __($text,$domain){return $GLOBALS['test_translations'][$text]??$text;}
 function wp_html_excerpt($text,$length,$more){return substr($text,0,$length);}

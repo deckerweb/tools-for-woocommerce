@@ -2,6 +2,10 @@
 
 [English](Changelog)
 
+### 1.1.0
+
+- **Neu:** Optionale Germanized-PDF-Gestaltung mit gemeinsamem E-Mail-Erscheinungsbild, nativen Entwurfskopien, PDF-Vorschau und bewusster Übernahme für Rechnungen, Stornierungen und Lieferscheine.
+
 ### 1.0.0 — 2026-11-13
 
 - **Neu:** Shop-Einstellungsübersicht mit Direkteinstiegen sowie Prüfungen für Shop-Seiten und Versandzonen.

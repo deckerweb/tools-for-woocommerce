@@ -1,0 +1,3 @@
+DejaVu fonts 2.37 — unmodified runtime fonts for Germanized PDF design.
+Official source: https://github.com/dejavu-fonts/dejavu-fonts/releases/tag/version_2_37
+Copyright and redistribution terms: LICENSE in this directory.

@@ -1,6 +1,10 @@
 <?php
 /** Bootstrap and module registration tests; no WordPress integration claims. */
 define( 'ABSPATH', __DIR__ );
+function absint($value){return abs((int)$value);}
+function sanitize_hex_color($value){return preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/iD',$value)?$value:null;}
+require_once __DIR__.'/../includes/germanized-pdf.php';
+
 if ( ( $argv[1] ?? '' ) !== 'missing' ) { define( 'WC_VERSION', '11.1.2' ); }
 $GLOBALS['hooks'] = array();
 function add_action( $hook, $callback, $priority = 10, $accepted_args = 1 ) { $GLOBALS['hooks'][$hook][] = array( $priority, $callback ); }

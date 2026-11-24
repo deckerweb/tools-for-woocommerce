@@ -1357,3 +1357,215 @@ msgstr "Neue WordPress.com- und Jetpack-Verbindungen sind in Tools for WooCommer
 #: includes/wpcom-controls.php includes/settings.php
 msgid "Active services that may need this connection:"
 msgstr "Aktive Dienste, die diese Verbindung benötigen können:"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "The PDF template is not available or cannot be edited."
+msgstr "Die PDF-Vorlage ist nicht verfügbar oder kann nicht bearbeitet werden."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "This document type is not supported."
+msgstr "Dieser Dokumenttyp wird nicht unterstützt."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Choose an available PNG or JPEG logo from this media library. Convert SVG logos to a suitable raster copy first."
+msgstr "Bitte ein verfügbares PNG- oder JPEG-Logo aus dieser Mediathek wählen. SVG-Logos vorher in eine geeignete Rasterkopie umwandeln."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Enable the Germanized PDF module first."
+msgstr "Bitte zuerst das Germanized-PDF-Modul aktivieren."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "The template or design profile changed. Reload before continuing."
+msgstr "Vorlage oder Gestaltungsprofil wurden geändert. Vor dem Fortfahren bitte neu laden."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "You cannot create PDF template copies."
+msgstr "Keine Berechtigung zum Kopieren von PDF-Vorlagen."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Could not create a PDF template copy."
+msgstr "Die PDF-Vorlage konnte nicht kopiert werden."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Could not mark the PDF template copy."
+msgstr "Die PDF-Vorlagenkopie konnte nicht gekennzeichnet werden."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Apply design only to an unpublished copy created by this module. Published and original templates are protected."
+msgstr "Die Gestaltung kann nur auf eine unveröffentlichte Kopie dieses Moduls angewendet werden. Veröffentlichte Vorlagen und Originale sind geschützt."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Every page template must be an editable draft."
+msgstr "Jede Seitenvorlage muss ein bearbeitbarer Entwurf sein."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Could not save the PDF design. Review the draft before using it."
+msgstr "Die PDF-Gestaltung konnte nicht gespeichert werden. Den Entwurf vor der Verwendung prüfen."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "The PDF design action failed. No original template was changed. Review the draft before using it."
+msgstr "Die PDF-Gestaltungsaktion ist fehlgeschlagen. Keine Originalvorlage wurde geändert. Den Entwurf vor der Verwendung prüfen."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "You cannot manage document designs."
+msgstr "Keine Berechtigung zum Verwalten von Dokumentgestaltungen."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "The PDF preview is unavailable. Save the profile and check that native Germanized invoicing and, for packing slips, Shiptastic are enabled."
+msgstr "Die PDF-Vorschau ist nicht verfügbar. Bitte das Profil speichern und prüfen, ob die Germanized-Rechnungsfunktion und für Lieferscheine auch Shiptastic aktiviert sind."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "WooCommerce is required for email branding transfer."
+msgstr "Für die Übertragung der E-Mail-Gestaltung wird WooCommerce benötigt."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Could not save the shared design profile."
+msgstr "Das gemeinsame Gestaltungsprofil konnte nicht gespeichert werden."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Shared branding, separate layouts: save logo, colors and typography here. Transfer them deliberately to an email draft or to a native PDF template copy."
+msgstr "Gemeinsames Erscheinungsbild, eigene Layouts: Hier Logo, Farben und Schriftstil speichern. Anschließend gezielt auf einen E-Mail-Entwurf oder eine native PDF-Vorlagenkopie übertragen."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "PDF actions paused: Germanized Pro 4.3.10+ with StoreaBill 3.7.3+ is required. Profile settings remain editable and are kept."
+msgstr "PDF-Aktionen pausieren: Germanized Pro ab 4.3.10 mit StoreaBill ab 3.7.3 wird benötigt. Die Profileinstellungen bleiben bearbeitbar und erhalten."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Enable Germanized PDF design"
+msgstr "Germanized-PDF-Gestaltung aktivieren"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Shared logo"
+msgstr "Gemeinsames Logo"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Accent color"
+msgstr "Akzentfarbe"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Text color"
+msgstr "Textfarbe"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "PDF page margins in mm (10–30)"
+msgstr "PDF-Seitenränder in mm (10–30)"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "No logo selected"
+msgstr "Kein Logo gewählt"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Choose PNG or JPEG"
+msgstr "PNG oder JPEG wählen"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Clear logo"
+msgstr "Logo entfernen"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Typography"
+msgstr "Schriftstil"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Sans serif"
+msgstr "Serifenlos"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Serif"
+msgstr "Mit Serifen"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "PDF base layout"
+msgstr "PDF-Grundlayout"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Clean"
+msgstr "Schlicht"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Accent rule"
+msgstr "Akzentlinie"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Order table spacing"
+msgstr "Abstände der Positionstabelle"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Regular"
+msgstr "Normal"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Compact"
+msgstr "Kompakt"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Only existing logo blocks are updated. Dynamic amounts, addresses, taxes and document fields are preserved. SVG needs a separate PNG/JPEG copy for reliable PDF rendering."
+msgstr "Nur vorhandene Logoblöcke werden aktualisiert. Dynamische Beträge, Anschriften, Steuern und Dokumentfelder bleiben erhalten. SVG benötigt für eine zuverlässige PDF-Darstellung eine separate PNG-/JPEG-Kopie."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Changes saved. Review the draft before publishing."
+msgstr "Änderungen gespeichert. Den Entwurf vor der Veröffentlichung prüfen."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Review and transfer"
+msgstr "Prüfen und übertragen"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Save the profile above first. Create a draft copy, preview it, then apply the saved design. Publish and select the default only in the native editor after checking. Archived PDFs are not regenerated."
+msgstr "Zuerst das Profil oben speichern. Dann eine Entwurfskopie erstellen, die Vorschau prüfen und die gespeicherte Gestaltung anwenden. Erst nach der Prüfung im nativen Editor veröffentlichen und als Standard wählen. Archivierte PDFs werden nicht neu erzeugt."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Transfer branding to email draft"
+msgstr "Gestaltung auf E-Mail-Entwurf übertragen"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Use email branding for this profile"
+msgstr "E-Mail-Gestaltung ins Profil übernehmen"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "The published email design stays unchanged. Review and publish the draft in the Email Designer."
+msgstr "Die veröffentlichte E-Mail-Gestaltung bleibt unverändert. Den Entwurf im E-Mail-Designer prüfen und veröffentlichen."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Draft"
+msgstr "Entwurf"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Published"
+msgstr "Veröffentlicht"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Create draft copy"
+msgstr "Entwurfskopie erstellen"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Preview saved profile as PDF"
+msgstr "Gespeichertes Profil als PDF vorschauen"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Apply to this draft copy"
+msgstr "Auf diese Entwurfskopie anwenden"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Open native editor"
+msgstr "Nativen Editor öffnen"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Germanized PDF design"
+msgstr "Germanized-PDF-Gestaltung"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Shared branding and native PDF template copies."
+msgstr "Gemeinsames Erscheinungsbild und native PDF-Vorlagenkopien."
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Shared branding and Germanized PDF design"
+msgstr "Gemeinsames Erscheinungsbild und Germanized-PDF-Gestaltung"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Document template"
+msgstr "Dokumentvorlage"
+
+#: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
+msgid "Select template"
+msgstr "Vorlage auswählen"

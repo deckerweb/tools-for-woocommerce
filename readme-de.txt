@@ -24,6 +24,8 @@ Tools for WooCommerce ergänzt WooCommerce um eine ruhigere Arbeitsoberfläche u
 * Genau ein Artikel oder flexible Min-/Max-Regeln durchsetzen.
 * Einstellungen je Website, Übernahme alter Konfiguration und JSON-Transfer.
 
+Optionale Germanized-PDF-Gestaltung: Erscheinungsbild mit E-Mail-Entwürfen teilen und auf native Rechnungs-, Storno- und Lieferscheinvorlagenkopien anwenden. Benötigt Germanized Pro ab 4.3.10 / StoreaBill ab 3.7.3; ohne diese Voraussetzungen pausieren PDF-Aktionen. Originalvorlagen und archivierte PDFs bleiben erhalten.
+
 == Installation ==
 
 1. PHP ab 8.3, WordPress ab 7.0 und WooCommerce ab 11.1.2 verwenden.
@@ -51,10 +53,8 @@ Die kostenlosen Varianten sind getrennt. Im regulären Bestellbetrieb gelten wei
 = Gibt es ein Anfrageformular im Katalog? =
 Der Katalog bietet einen konfigurierbaren Kontaktlink zu einer vorhandenen Seite oder einem Formular.
 
-= Was passiert mit meinen bisherigen Einstellungen? =
-Die neue Fassung liest die alte Konfiguration, bis neue Einstellungen gespeichert werden. Die alte Pluginfassung und das Snippet vorher deaktivieren.
-
 = Was passiert bei Deinstallation? =
+Die neue Fassung liest die alte Konfiguration, bis neue Einstellungen gespeichert werden. Die alte Pluginfassung und das Snippet vorher deaktivieren.
 Einstellungen bleiben standardmäßig erhalten. Nur bei aktivierter Löschoption werden eigene Website-Einstellungen entfernt; Produkte und Bestellungen bleiben erhalten.
 
 
@@ -65,6 +65,8 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 == Changelog ==
 
 = 1.1.0 — 2026-11-16 =
+
+* Neu: Optionale Germanized-PDF-Gestaltung mit gemeinsamem E-Mail-Erscheinungsbild, geschützten nativen Entwurfskopien, PDF-Vorschau und bewusster Übernahme für Rechnungen, Stornierungen und Lieferscheine.
 
 * Behoben: QuickNav und die Shop-Übersicht erhalten beim Lesen von Untermenüs den aktuellen Einstellungsabschnitt; WooCommerce-Einstellungsseiten bleiben vollständig sichtbar.
 

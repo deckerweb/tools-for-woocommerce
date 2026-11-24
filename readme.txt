@@ -24,6 +24,8 @@ Tools for WooCommerce adds a calmer workspace and clearly configurable store fea
 * Enforce exactly one item or flexible minimum/maximum rules.
 * Website-local settings, previous configuration support and JSON transfer.
 
+Optional Germanized PDF design: share branding with email drafts and apply it to native invoice, cancellation and packing-slip template copies. Requires Germanized Pro 4.3.10+ / StoreaBill 3.7.3+; actions pause without them. Original templates and archived PDFs are preserved.
+
 == Installation ==
 
 1. Use PHP 8.3+, WordPress 7.0+ and WooCommerce 11.1.2+.
@@ -51,10 +53,8 @@ Free variants are separate. Regular order mode retains WooCommerce functionality
 = Does the catalog provide an inquiry form? =
 It provides a configurable link to an existing contact page or form.
 
-= What happens to earlier settings? =
-The new build reads the old configuration until new settings are saved. Deactivate the previous plugin and snippet first.
-
 = What happens on uninstall? =
+The new build reads the old configuration until new settings are saved. Deactivate the previous plugin and snippet first.
 Settings remain by default. Only the opt-in deletion setting removes this plugin’s website configuration; products and orders remain.
 
 
@@ -65,6 +65,8 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 == Changelog ==
 
 = 1.1.0 — 2026-11-16 =
+
+* New: Optional Germanized PDF design with shared email branding, protected native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
 
 * Fixed: QuickNav and the shop overview preserve the active settings section when reading navigation links, keeping WooCommerce settings pages visible.
 

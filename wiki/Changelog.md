@@ -2,6 +2,10 @@
 
 [Deutsch](Changelog-de)
 
+### 1.1.0
+
+- **New:** Optional Germanized PDF design with shared email branding, native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
+
 ### 1.0.0 — 2026-11-13
 
 - **New:** Shop settings overview with direct links and checks for shop pages and shipping zones.

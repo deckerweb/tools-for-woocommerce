@@ -59,3 +59,20 @@ Die neuen Bestellregeln greifen im klassischen WooCommerce-Checkout und in der S
 Firmenfeld und angepasste Checkout-Überschriften betreffen den klassischen Checkout. Block-Felder/-Beschriftungen und besondere Builder-Layouts können eigene Einstellungen benötigen. Drittanbieter-Werbung und sämtliche Remote-Anfragen werden nicht pauschal blockiert. Ein später durch ein Fremdplugin ausgelöster Bestellfehler kann bereits eine offene Bestellung oder Reservierung hinterlassen.
 
 Das Add-on bleibt ohne WooCommerce aktivierbar: abhängige Shop-Funktionen pausieren, die sichere Einstellungsseite bleibt erreichbar. Getestete Umgebungen und Grenzen stehen im lokalen Prüfbericht; keine ungeprüfte Multisite- oder Hosting-Garantie.
+
+### Germanized-PDF-Gestaltung
+
+Module → Germanized-PDF-Gestaltung öffnen. Die optionale Integration benötigt Germanized Pro ab 4.3.10 mit StoreaBill ab 3.7.3. Die native Rechnungsfunktion muss aktiv sein; die Lieferscheinvorschau benötigt außerdem die native Shiptastic-Integration. Ohne diese Voraussetzungen pausieren PDF-Aktionen; das gespeicherte Profil bleibt bearbeitbar.
+
+Ein gemeinsames PNG-/JPEG-Logo, Akzent- und Textfarbe sowie einen Schriftstil mit oder ohne Serifen speichern. Dazu ein schlichtes Grundlayout oder eine Akzentlinie, normale oder kompakte Tabellenabstände und 10–30 mm Seitenrand wählen. Die PDF-Schriften liegen lokal mit ihrer freien Lizenz bei; ein externer Schriftdienst wird nicht verwendet. E-Mails verwenden passende Systemschriften als Rückfall.
+
+1. Das Profil speichern. Eine Entwurfskopie einer Rechnungs-, Storno- oder Lieferscheinvorlage erstellen.
+2. Das gespeicherte Profil mit nativen Beispieldaten als PDF vorschauen. Diese Vorschau zeigt auch Änderungen, die noch nicht auf die Kopie angewendet wurden.
+3. Die Gestaltung auf die ausgewählte Entwurfskopie dieses Moduls anwenden. Alle Seiten und dynamischen Felder im nativen Editor und in der PDF-Vorschau prüfen.
+4. Die Kopie bewusst in Germanized veröffentlichen und als Standard wählen. Das Modul ändert die Standardvorlage niemals automatisch.
+
+Originale und veröffentlichte Vorlagen sind geschützt. Dynamische Blöcke bleiben erhalten; nur vorhandene Logoblöcke werden ersetzt. Fehlende Logoblöcke im nativen Editor ergänzen. SVG benötigt eine separate PNG-/JPEG-Kopie. Erste-Seite-Varianten, lange Anschriften, Positionen, Steuern, Rabatte und Versand vor der Verwendung prüfen. Die Schriftansicht im nativen Editor kann von der endgültigen PDF-Vorschau abweichen.
+
+Das Erscheinungsbild lässt sich aus der wirksamen E-Mail-Gestaltung übernehmen oder auf einen E-Mail-Entwurf übertragen. Die veröffentlichte E-Mail-Gestaltung ändert sich erst nach bewusster Veröffentlichung im E-Mail-Designer. Das PDF wird nicht aus dem E-Mail-HTML konvertiert.
+
+Angewendete PDF-Gestaltungen verwenden einen gespeicherten Stand: Spätere Profiländerungen müssen erneut gezielt auf einen Entwurf angewendet werden. Archivierte PDFs werden nicht neu erzeugt. Rechnungsnummern, Berechnung, Festschreibung, Bestellablauf und Versandzeitpunkte bleiben unverändert. Vorlagen und Dokumentdaten einschließlich der erstellten Kopien bleiben bei Deinstallation erhalten. Der Einstellungstransfer enthält weder Dokumentvorlagen noch Medien: Das Logo auf der Zielwebsite nach einem Import erneut auswählen.

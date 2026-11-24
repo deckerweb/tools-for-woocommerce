@@ -13,6 +13,7 @@ final class DDW_TWC_Settings {
         return array(
             'quicknav_enabled' => false, 'quicknav_operations' => true, 'quicknav_settings' => true, 'quicknav_extensions' => true,
             'recovery_branding' => false,
+            'pdf_enabled' => false, 'pdf_logo' => 0, 'pdf_accent' => '#33412a', 'pdf_ink' => '#20221d', 'pdf_font' => 'sans', 'pdf_layout' => 'plain', 'pdf_density' => 'regular', 'pdf_margin' => 15,
             'hide_wpcom_column' => false, 'hide_wpcom_prompts' => false, 'block_wpcom_connections' => false,
             'quicknav_label' => '', 'quicknav_icon' => 'shopping-cart', 'quicknav_products' => '', 'quicknav_product_new_tab' => false,
             'hide_marketplace_ads' => true, 'hide_payment_ads' => true,
@@ -135,6 +136,8 @@ final class DDW_TWC_Settings {
                 $out[$key] = is_string( $value ) ? wp_html_excerpt( sanitize_textarea_field( $value ), 4000, '' ) : '';
             } elseif ( in_array( $key, array( 'catalog_contact_label', 'donation_label' ), true ) ) {
                 $out[$key] = is_string( $value ) ? wp_html_excerpt( sanitize_text_field( $value ), 120, '' ) : '';
+            } elseif ( str_starts_with( $key, 'pdf_' ) ) {
+                $out[$key] = DDW_TWC_Germanized_PDF::sanitize( $key, $value );
             } elseif ( 'operation_mode' === $key ) {
                 $out[$key] = is_string( $value ) && in_array( $value, array( 'standard', 'free_physical', 'free_downloads' ), true ) ? $value : 'standard';
             } elseif ( 'admin_icon' === $key ) {
@@ -335,6 +338,7 @@ final class DDW_TWC_Settings {
         $tab = self::requested_tab();
         $modules = array(
             'tidy' => array( __( 'Tidy shop', 'tools-for-woocommerce' ), __( 'Shop admin navigation, promotions and order screens.', 'tools-for-woocommerce' ), null ),
+            'pdf' => array( __( 'Germanized PDF design', 'tools-for-woocommerce' ), __( 'Shared branding and native PDF template copies.', 'tools-for-woocommerce' ), $options['pdf_enabled'] ),
             'quicknav' => array( __( 'Toolbar & QuickNav', 'tools-for-woocommerce' ), __( 'Shop shortcuts and important products in the WordPress toolbar.', 'tools-for-woocommerce' ), $options['quicknav_enabled'] ),
             'offers' => array( __( 'Free offers', 'tools-for-woocommerce' ), __( 'Free shipping, downloads and voluntary support.', 'tools-for-woocommerce' ), 'standard' !== $options['operation_mode'] ),
             'catalog' => array( __( 'Catalog', 'tools-for-woocommerce' ), __( 'Present products and receive enquiries.', 'tools-for-woocommerce' ), $options['catalog_enabled'] ),
@@ -375,6 +379,7 @@ final class DDW_TWC_Settings {
         match ( $tab ) {
             'tidy' => self::tidy_fields( $options ),
             'quicknav' => self::quicknav_fields( $options ),
+            'pdf' => DDW_TWC_Germanized_PDF::fields( $options ),
             'email' => self::email_fields( $options ),
             'offers' => self::offer_fields( $options ),
             'catalog' => self::catalog_fields( $options ),
@@ -383,6 +388,7 @@ final class DDW_TWC_Settings {
         };
         submit_button();
         echo '</form>';
+        if ( 'pdf' === $tab ) { DDW_TWC_Germanized_PDF::actions(); }
         if ( 'offers' === $tab && class_exists( 'DDW_TWC_Practice_Tools', false ) ) { DDW_TWC_Practice_Tools::offer_check( $options ); }
         if ( 'management' === $tab ) {
             echo '<p class="description">' . esc_html__( 'Tested with WooCommerce 11.1.2 through 11.3.x.', 'tools-for-woocommerce' ) . '</p>';
@@ -395,7 +401,7 @@ final class DDW_TWC_Settings {
     /** Resolve a settings page from its allowlisted URL parameter. */
     private static function requested_tab(): string {
         $tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
-        return in_array( $tab, array( 'tidy', 'quicknav', 'email', 'offers', 'catalog', 'rules', 'management' ), true ) ? $tab : 'modules';
+        return in_array( $tab, array( 'tidy', 'quicknav', 'pdf', 'email', 'offers', 'catalog', 'rules', 'management' ), true ) ? $tab : 'modules';
     }
 
     /** Return the direct URL of a settings section. */
@@ -413,6 +419,7 @@ final class DDW_TWC_Settings {
                 'delete_data' === $key => 'management',
                 in_array( $key, array( 'recovery_branding', 'preview_real_orders', 'preview_external_images' ), true ) => 'email',
                 str_starts_with( $key, 'quicknav_' ) => 'quicknav',
+                str_starts_with( $key, 'pdf_' ) => 'pdf',
                 default => 'tidy',
             };
             return $tab === $owner;

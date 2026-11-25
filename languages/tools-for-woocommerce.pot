@@ -2000,3 +2000,51 @@ msgstr ""
 #: includes/customers.php
 msgid "Check the state or region for the selected country."
 msgstr ""
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Phone"
+msgstr ""
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Link copied ✓"
+msgstr ""
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Copy failed. Copy the link below manually."
+msgstr ""
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Unsaved changes"
+msgstr ""
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Discard unsaved address changes?"
+msgstr ""
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Saving…"
+msgstr ""
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Sort ascending"
+msgstr ""
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Sort descending"
+msgstr ""
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Shiptastic (Shipping)"
+msgstr ""
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "WooCommerce standard"
+msgstr ""
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Extension / add-on"
+msgstr ""
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Symbols identify the source of each settings card. Standard cards may also contain settings added by extensions."
+msgstr ""

@@ -87,3 +87,15 @@ Search by name, email or city and filter accounts/guests. Choose visible columns
 For accounts, choose Edit addresses and explicitly save. This changes saved account addresses only, never past orders. Reload if another edit has occurred. Guest orders are grouped by billing email; this does not prove a shared identity. Guest addresses come from the latest accessible order, linked as their source. Correct an individual order using its order link.
 
 The list uses WooCommerce’s native customer index, not a separate customer database. Missing entries may require updating native Analytics customer data. Disabling the module preserves customers, orders and addresses.
+
+### Customer overview: sorting and editing
+
+Click a column heading to sort the entire matching customer set; click again to reverse it. Arrows and the top sort controls show the same state. Order counts and latest-order dates are evaluated before pagination. Account and guest badges use muted blue and sand backgrounds as well as text labels. Customer and order rows have alternating, hover and keyboard-focus backgrounds.
+
+Copy link visibly confirms success. When clipboard access is unavailable, a selectable field allows manual copying. Contact fields are labeled Email and Phone. Phone links normalize unambiguous German numbers when the billing country is Germany, preserving display text. Unclear numbers do not receive a guessed country prefix.
+
+Save and Cancel remain accessible in a sticky action bar. Unsaved changes are indicated; discarding requires confirmation. Related short address fields share a row where space allows. Validation errors appear at the affected field and move keyboard focus there.
+
+### Shipping navigation and settings sources
+
+QuickNav → Shiptastic (Shipping) lists available native subpages, with bounded section lists at the third level. Missing/inactive extensions are not offered as available subpages. The shop settings overview labels each card with a package (WooCommerce standard) or puzzle (extension) source icon in its top-right corner; the tooltip is keyboard-accessible. Source refers to the card, not every link inside it.

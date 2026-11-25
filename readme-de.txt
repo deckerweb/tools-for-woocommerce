@@ -73,7 +73,6 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 * Neu: Der E-Mail-Designer zeigt konfigurierte PDF-Anhänge von WP Overnight. Die Shop-Übersicht verlinkt auf die PDF-Dokumenteinstellungen.
 
 * Neu: QuickNav bietet Bestellstatus-Filter und Schnellzugriffe auf Shop-Seiten mit Ansicht und Bearbeitung.
-
 * Neu: QuickNav mit Lucide-Icons, anpassbarem Haupteintrag, wichtigen Produkten und gruppierten Shop- und Erweiterungslinks.
 
 * Neu: WooCommerce QuickNav und persönliche Favoriten pro Shop.
@@ -83,6 +82,10 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 * Neu: Vorschau nach Zahlungsstatus, Anzeigeoptionen für Bestellpositionen und Bestellnummernsuche.
 
 * Neu: Decorator-Übernahmehilfe für veröffentlichte Mail-Einstellungen und Import in einen Entwurf.
+
+* Verbessert: Kundenübersicht mit sortierbaren Tabellenköpfen, klaren Typ-Badges, Telefonlinks, Kopierbestätigung und beim Scrollen erreichbarer Adress-Speicherleiste.
+
+* Verbessert: Shiptastic-Unterseiten in QuickNav und Herkunftssymbole für Standard- und Erweiterungs-Cards in der Shop-Übersicht.
 * Verbessert: QuickNav zeigt nur belegte Bestellstatus mit nativen Anzahlen und der kürzeren Beschriftung Shop-Einstellungen.
 * Verbessert: Klare Bereiche für PDF-Vorschau und Bearbeitung, ausdrückliche Bestätigungen beim Ersetzen von Gestaltungswerten, direkte Germanized-Einstellungslinks und PDF-Modul unter dem E-Mail-Designer.
 * Verbessert: QuickNav bietet eine eigene Seite für persönliche Menüfavoriten und kann Produktansicht und Vorschau in einem neuen Tab öffnen.

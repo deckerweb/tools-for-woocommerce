@@ -7,6 +7,9 @@
 - **New:** Optional customer overview for accounts and guests, with configurable columns, address details, account address editing and direct order links.
 - **New:** Optional Germanized PDF design with shared email branding, native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
 
+- **Improved:** Customer overview with sortable column headers, distinct account badges, phone links, copy confirmation and accessible sticky address save actions.
+- **Improved:** Shiptastic subpages in QuickNav and source icons distinguishing standard and extension cards in the shop overview.
+
 - **Improved:** QuickNav shows only populated order statuses with native counts and a shorter Shop settings label.
 - **Improved:** Clear PDF preview and editing areas, explicit confirmations, native settings links and module placement below the Email Designer.
 

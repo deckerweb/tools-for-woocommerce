@@ -230,10 +230,14 @@ final class DDW_TWC_QuickNav {
             if ( ! is_callable( array( $page, 'get_id' ) ) || ! is_callable( array( $page, 'get_sections' ) ) ) { continue; }
             $tab = $page->get_id();
             $base = admin_url( 'admin.php?page=wc-settings&tab=' . rawurlencode( $tab ) );
+            if ( is_a( $page, '\\Vendidero\\Shiptastic\\Admin\\Tabs\\Tabs' ) && current_user_can( 'manage_woocommerce' ) ) {
+                self::shiptastic_sections( $items, $page );
+            }
             if ( is_a( $page, 'WC_GZD_Settings_Germanized' ) && isset( $items['germanized'] ) ) {
                 foreach ( $page->get_tabs() as $module ) {
                     $name = $module->get_name();
                     if ( $module->hide_from_main_panel() || $module->needs_install() ) { continue; }
+                    if ( 'shiptastic' === $name ) { continue; }
                     $key = 'germanized-' . sanitize_key( $name );
                     $items[$key] = array( 'storeabill' === $name ? 'Germanized Pro' : wp_strip_all_tags( $module->get_label() ), $module->get_link(), 'germanized' );
                     if ( is_callable( array( $module, 'get_sections' ) ) ) {
@@ -256,6 +260,28 @@ final class DDW_TWC_QuickNav {
             $items[$key] = array( wp_strip_all_tags( $tabs[$tab] ), $base, 'overview' );
             $sections = $page->get_sections();
             if ( count( $sections ) > 1 ) { self::section_links( $items, $key, $sections, $base ); }
+        }
+    }
+
+    /** Expose available native Shiptastic tabs and their bounded sections.
+     * @param array $items Toolbar entries to extend.
+     * @param object $page Registered Shiptastic settings page.
+     * @return void
+     */
+    private static function shiptastic_sections( array &$items, object $page ): void {
+        if ( ! is_callable( array( $page, 'get_tabs' ) ) ) { return; }
+        $items['shiptastic'] = array( __( 'Shiptastic (Shipping)', 'tools-for-woocommerce' ), admin_url( 'admin.php?page=wc-settings&tab=shiptastic' ) );
+        foreach ( $page->get_tabs() as $module ) {
+            if ( ! is_object( $module ) || ! is_callable( array( $module, 'get_url' ) ) || ! is_callable( array( $module, 'get_name' ) ) || ! is_callable( array( $module, 'get_label' ) ) ) { continue; }
+            if ( ( is_callable( array( $module, 'hide_from_main_panel' ) ) && $module->hide_from_main_panel() ) || ( is_callable( array( $module, 'needs_install' ) ) && $module->needs_install() ) ) { continue; }
+            $name = $module->get_name();
+            if ( ! is_string( $name ) || ! preg_match( '/^[a-z0-9_-]+$/D', $name ) ) { continue; }
+            $key = 'shiptastic-' . $name;
+            $items[$key] = array( wp_strip_all_tags( $module->get_label() ), $module->get_url(), 'shiptastic' );
+            if ( is_callable( array( $module, 'get_sections' ) ) ) {
+                $sections = $module->get_sections();
+                if ( is_array( $sections ) && count( $sections ) > 1 ) { self::section_links( $items, $key, $sections, $module->get_url() ); }
+            }
         }
     }
 
@@ -332,7 +358,7 @@ final class DDW_TWC_QuickNav {
     }
 
     private static function favorites(): array {
-        return array_filter( (array) get_user_option( 'tfwc_quicknav_favorites' ), 'is_string' );
+        return array_values( array_unique( array_map( static fn( $key ) => 'germanized-shiptastic' === $key ? 'shiptastic' : $key, array_filter( (array) get_user_option( 'tfwc_quicknav_favorites' ), 'is_string' ) ) ) );
     }
 
     public static function menu( WP_Admin_Bar $bar ): void {
@@ -349,7 +375,7 @@ final class DDW_TWC_QuickNav {
         }
         $secondary = self::ROOT . '-secondary';
         $bar->add_group( array( 'id' => $secondary, 'parent' => self::ROOT, 'meta' => array( 'class' => 'ab-sub-secondary' ) ) );
-        $icons = array( 'orders' => 'clipboard-list', 'shop-pages' => 'store', 'products' => 'package', 'taxonomies' => 'tags', 'analytics' => 'chart-no-axes-combined', 'shipping' => 'truck', 'payments' => 'credit-card', 'designer' => 'mail', 'overview' => 'layers', 'customers' => 'users', 'germanized' => 'store', 'documents' => 'file-text', 'recovery' => 'mail-check', 'cartflows' => 'workflow' );
+        $icons = array( 'orders' => 'clipboard-list', 'shop-pages' => 'store', 'products' => 'package', 'taxonomies' => 'tags', 'analytics' => 'chart-no-axes-combined', 'shipping' => 'truck', 'shiptastic' => 'truck', 'payments' => 'credit-card', 'designer' => 'mail', 'overview' => 'layers', 'customers' => 'users', 'germanized' => 'store', 'documents' => 'file-text', 'recovery' => 'mail-check', 'cartflows' => 'workflow' );
         foreach ( $items as $key => $item ) {
             if ( 'tfwc-settings' === $key ) { continue; }
             [ $label, $path ] = $item;

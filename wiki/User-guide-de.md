@@ -87,3 +87,15 @@ Nach Name, E-Mail oder Ort suchen und nach Kundenkonten/Gästen filtern. Spalten
 Bei Kundenkonten „Adressen bearbeiten“ wählen und ausdrücklich speichern. Das betrifft nur die gespeicherten Kontoadressen, nicht frühere Bestellungen. Bei zwischenzeitlicher Änderung zunächst neu laden. Gastbestellungen werden nach Rechnungs-E-Mail gebündelt; das bestätigt keine gemeinsame Identität. Die gezeigten Gastadressen stammen aus der neuesten zugänglichen Bestellung. Korrekturen erfolgen über deren Bestelllink.
 
 Die Liste verwendet den nativen WooCommerce-Kundenindex, keine zusätzliche Kundendatenbank. Bei fehlenden Einträgen gegebenenfalls die nativen Analytics-Kundendaten aktualisieren. Deaktivieren des Moduls erhält Kunden, Bestellungen und Adressen.
+
+### Kundenübersicht: Sortieren und Bearbeiten
+
+Ein Klick auf eine Spaltenüberschrift sortiert den gesamten gefundenen Kundenbestand; ein weiterer Klick kehrt die Richtung um. Pfeile und die obere Sortierauswahl zeigen denselben Zustand. Bestellanzahl und letzte Bestellung werden vor der Seitenauswahl ausgewertet. Konten und Gäste sind zusätzlich zur Beschriftung durch matte blaue beziehungsweise sandfarbene Badges erkennbar. Kunden- und Bestellzeilen erhalten dezente Wechsel-, Hover- und Fokus-Hintergründe.
+
+„Link kopieren“ bestätigt den Erfolg sichtbar. Falls der Browser den Zugriff auf die Zwischenablage verhindert, steht ein markierbares Feld zum manuellen Kopieren bereit. E-Mail und Telefon sind beschriftet. Telefonlinks normalisieren eindeutig deutsche Nummern bei deutschem Rechnungsland; die angezeigte Schreibweise bleibt erhalten. Unklare Nummern erhalten keine erratene Landesvorwahl.
+
+Beim Bearbeiten bleiben Speichern und Abbrechen in einer beim Scrollen sichtbaren Aktionsleiste erreichbar. Ungespeicherte Änderungen werden angezeigt; Verwerfen erfordert eine Bestätigung. Kurze zusammengehörige Felder stehen bei ausreichender Breite nebeneinander. Adressfehler erscheinen am betroffenen Feld, das den Tastaturfokus erhält.
+
+### Versandnavigation und Herkunft der Einstellungen
+
+QuickNav → Shiptastic (Versand) bietet die tatsächlich verfügbaren nativen Unterseiten und bei überschaubaren Listen deren Abschnitte als dritte Ebene. Fehlende/inaktive Erweiterungen werden nicht als verfügbare Unterseiten angeboten. Die Shop-Einstellungsübersicht kennzeichnet jede Card oben rechts mit Paket (WooCommerce-Standard) oder Puzzle (Erweiterung); Hinweis auch per Tastatur erreichbar. Die Herkunft betrifft die Card, nicht jeden einzelnen darin enthaltenen Link.

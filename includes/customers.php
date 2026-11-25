@@ -31,6 +31,15 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
         wp_enqueue_style( 'tfwc-customers', plugins_url( 'assets/customers.css', DDW_TWC_FILE ), array(), DDW_TWC_VERSION . '.' . filemtime( dirname( DDW_TWC_FILE ) . '/assets/customers.css' ) );
         wp_enqueue_script( 'tfwc-customers', plugins_url( 'assets/customers.js', DDW_TWC_FILE ), array(), DDW_TWC_VERSION . '.' . filemtime( dirname( DDW_TWC_FILE ) . '/assets/customers.js' ), true );
         $strings = array(
+            'Phone' => __( 'Phone', 'tools-for-woocommerce' ),
+            'Link copied ✓' => __( 'Link copied ✓', 'tools-for-woocommerce' ),
+            'Copy failed. Copy the link below manually.' => __( 'Copy failed. Copy the link below manually.', 'tools-for-woocommerce' ),
+            'Unsaved changes' => __( 'Unsaved changes', 'tools-for-woocommerce' ),
+            'Discard unsaved address changes?' => __( 'Discard unsaved address changes?', 'tools-for-woocommerce' ),
+            'Saving…' => __( 'Saving…', 'tools-for-woocommerce' ),
+            'Sort ascending' => __( 'Sort ascending', 'tools-for-woocommerce' ),
+            'Sort descending' => __( 'Sort descending', 'tools-for-woocommerce' ),
+
             'Name' => __( 'Name', 'tools-for-woocommerce' ),
             'Type' => __( 'Type', 'tools-for-woocommerce' ),
             'Email' => __( 'Email', 'tools-for-woocommerce' ),
@@ -83,7 +92,7 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
         if ( ! self::allowed() ) { wp_die( esc_html__( 'You cannot access this customer overview.', 'tools-for-woocommerce' ), '', array( 'response' => 403 ) ); }
         echo '<div class="wrap ddw-twc-root">';
         DDW_TWC_Settings::header();
-        echo '<h2>' . esc_html__( 'Customer overview', 'tools-for-woocommerce' ) . '</h2><p>' . esc_html__( 'Find customer accounts and guests, check addresses and open their orders.', 'tools-for-woocommerce' ) . '</p><div id="tfwc-customers"><form id="tfwc-customer-search" class="tfwc-customer-tools"><label>' . esc_html__( 'Search name, email or city', 'tools-for-woocommerce' ) . '<input name="search" type="search" maxlength="100"></label><label>' . esc_html__( 'Customer type', 'tools-for-woocommerce' ) . '<select name="kind"><option value="all">' . esc_html__( 'All', 'tools-for-woocommerce' ) . '</option><option value="account">' . esc_html__( 'Customer accounts', 'tools-for-woocommerce' ) . '</option><option value="guest">' . esc_html__( 'Guests', 'tools-for-woocommerce' ) . '</option></select></label><label>' . esc_html__( 'Sort by', 'tools-for-woocommerce' ) . '<select name="sort"><option value="name">' . esc_html__( 'Name', 'tools-for-woocommerce' ) . '</option><option value="email">' . esc_html__( 'Email', 'tools-for-woocommerce' ) . '</option><option value="city">' . esc_html__( 'City', 'tools-for-woocommerce' ) . '</option></select></label><label>' . esc_html__( 'Sort direction', 'tools-for-woocommerce' ) . '<select name="direction"><option value="asc">' . esc_html__( 'Ascending', 'tools-for-woocommerce' ) . '</option><option value="desc">' . esc_html__( 'Descending', 'tools-for-woocommerce' ) . '</option></select></label><button class="button" type="submit">' . esc_html__( 'Search', 'tools-for-woocommerce' ) . '</button></form><details id="tfwc-customer-columns"><summary>' . esc_html__( 'Visible columns', 'tools-for-woocommerce' ) . '</summary></details><p>' . esc_html__( 'Uses the WooCommerce customer index. Missing customers may require updating the native Analytics customer data.', 'tools-for-woocommerce' ) . '</p><p id="tfwc-customer-message" role="status" aria-live="polite"></p><div class="tfwc-customer-layout"><div><div class="tfwc-customer-table" id="tfwc-customer-list"></div><nav id="tfwc-customer-pagination" aria-label="' . esc_attr__( 'Customer pages', 'tools-for-woocommerce' ) . '"></nav></div><aside id="tfwc-customer-detail" tabindex="-1" aria-label="' . esc_attr__( 'Customer details', 'tools-for-woocommerce' ) . '" hidden></aside></div></div>';
+        echo '<h2>' . esc_html__( 'Customer overview', 'tools-for-woocommerce' ) . '</h2><p>' . esc_html__( 'Find customer accounts and guests, check addresses and open their orders.', 'tools-for-woocommerce' ) . '</p><div id="tfwc-customers"><form id="tfwc-customer-search" class="tfwc-customer-tools"><label>' . esc_html__( 'Search name, email or city', 'tools-for-woocommerce' ) . '<input name="search" type="search" maxlength="100"></label><label>' . esc_html__( 'Customer type', 'tools-for-woocommerce' ) . '<select name="kind"><option value="all">' . esc_html__( 'All', 'tools-for-woocommerce' ) . '</option><option value="account">' . esc_html__( 'Customer accounts', 'tools-for-woocommerce' ) . '</option><option value="guest">' . esc_html__( 'Guests', 'tools-for-woocommerce' ) . '</option></select></label><label>' . esc_html__( 'Sort by', 'tools-for-woocommerce' ) . '<select name="sort"><option value="name">' . esc_html__( 'Name', 'tools-for-woocommerce' ) . '</option><option value="email">' . esc_html__( 'Email', 'tools-for-woocommerce' ) . '</option><option value="city">' . esc_html__( 'City', 'tools-for-woocommerce' ) . '</option><option value="kind">' . esc_html__( 'Type', 'tools-for-woocommerce' ) . '</option><option value="orders">' . esc_html__( 'Orders', 'tools-for-woocommerce' ) . '</option><option value="last_order">' . esc_html__( 'Last order', 'tools-for-woocommerce' ) . '</option></select></label><label>' . esc_html__( 'Sort direction', 'tools-for-woocommerce' ) . '<select name="direction"><option value="asc">' . esc_html__( 'Ascending', 'tools-for-woocommerce' ) . '</option><option value="desc">' . esc_html__( 'Descending', 'tools-for-woocommerce' ) . '</option></select></label><button class="button" type="submit">' . esc_html__( 'Search', 'tools-for-woocommerce' ) . '</button></form><details id="tfwc-customer-columns"><summary>' . esc_html__( 'Visible columns', 'tools-for-woocommerce' ) . '</summary></details><p>' . esc_html__( 'Uses the WooCommerce customer index. Missing customers may require updating the native Analytics customer data.', 'tools-for-woocommerce' ) . '</p><p id="tfwc-customer-message" role="status" aria-live="polite"></p><div class="tfwc-customer-layout"><div><div class="tfwc-customer-table" id="tfwc-customer-list"></div><nav id="tfwc-customer-pagination" aria-label="' . esc_attr__( 'Customer pages', 'tools-for-woocommerce' ) . '"></nav></div><aside id="tfwc-customer-detail" tabindex="-1" aria-label="' . esc_attr__( 'Customer details', 'tools-for-woocommerce' ) . '" hidden></aside></div></div>';
         DDW_TWC_Settings::footer();
         echo '</div>';
     }
@@ -95,7 +104,7 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
             'page' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 100000, 'default' => 1 ),
             'search' => array( 'type' => 'string', 'maxLength' => 100, 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ),
             'kind' => array( 'type' => 'string', 'enum' => array( 'all', 'account', 'guest' ), 'default' => 'all' ),
-            'sort' => array( 'type' => 'string', 'enum' => array( 'name', 'email', 'city' ), 'default' => 'name' ),
+            'sort' => array( 'type' => 'string', 'enum' => array( 'name', 'email', 'city', 'kind', 'orders', 'last_order' ), 'default' => 'name' ),
             'direction' => array( 'type' => 'string', 'enum' => array( 'asc', 'desc' ), 'default' => 'asc' ),
         ) ) );
         $id = array( 'type' => 'integer', 'minimum' => 1, 'required' => true );
@@ -143,6 +152,7 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
             AND (CONCAT_WS(' ',first_name,last_name) LIKE %s OR email LIKE %s OR city LIKE %s)",
             $table, $kind, $kind, $kind, $like, $like, $like
         ) );
+        $metrics = self::sort_metrics( in_array( $request['sort'], array( 'orders', 'last_order' ), true ) );
         $rows = $wpdb->get_results( $wpdb->prepare(
             "SELECT c.customer_id,c.user_id,c.first_name,c.last_name,c.email,c.city FROM %i c INNER JOIN (
             SELECT MIN(customer_id) AS id FROM %i
@@ -150,11 +160,16 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
             AND (CONCAT_WS(' ',first_name,last_name) LIKE %s OR email LIKE %s OR city LIKE %s)
             GROUP BY CASE WHEN user_id > 0 THEN CONCAT('u',user_id) WHEN email <> '' THEN CONCAT('g',LOWER(email)) ELSE CONCAT('i',customer_id) END
             ) g ON c.customer_id=g.id
+            LEFT JOIN ($metrics) metrics ON metrics.customer_key=CASE WHEN c.user_id > 0 THEN CONCAT('u',c.user_id) ELSE CONCAT('g',LOWER(c.email)) END
             ORDER BY
-            CASE WHEN %s='asc' THEN CASE %s WHEN 'email' THEN c.email WHEN 'city' THEN c.city ELSE CONCAT_WS(' ',c.last_name,c.first_name) END END ASC,
-            CASE WHEN %s='desc' THEN CASE %s WHEN 'email' THEN c.email WHEN 'city' THEN c.city ELSE CONCAT_WS(' ',c.last_name,c.first_name) END END DESC,
+            CASE WHEN %s='asc' AND %s='orders' THEN COALESCE(metrics.order_count,0) END ASC,
+            CASE WHEN %s='desc' AND %s='orders' THEN COALESCE(metrics.order_count,0) END DESC,
+            CASE WHEN %s='asc' AND %s='last_order' THEN metrics.last_order END ASC,
+            CASE WHEN %s='desc' AND %s='last_order' THEN metrics.last_order END DESC,
+            CASE WHEN %s='asc' THEN CASE %s WHEN 'email' THEN c.email WHEN 'city' THEN c.city WHEN 'kind' THEN CASE WHEN c.user_id > 0 THEN 'account' ELSE 'guest' END WHEN 'orders' THEN '' WHEN 'last_order' THEN '' ELSE CONCAT_WS(' ',c.last_name,c.first_name) END END ASC,
+            CASE WHEN %s='desc' THEN CASE %s WHEN 'email' THEN c.email WHEN 'city' THEN c.city WHEN 'kind' THEN CASE WHEN c.user_id > 0 THEN 'account' ELSE 'guest' END WHEN 'orders' THEN '' WHEN 'last_order' THEN '' ELSE CONCAT_WS(' ',c.last_name,c.first_name) END END DESC,
             c.customer_id ASC LIMIT 20 OFFSET %d",
-            $table, $table, $kind, $kind, $kind, $like, $like, $like, $request['direction'], $request['sort'], $request['direction'], $request['sort'], ( $request['page'] - 1 ) * 20
+            $table, $table, $kind, $kind, $kind, $like, $like, $like, $request['direction'], $request['sort'], $request['direction'], $request['sort'], $request['direction'], $request['sort'], $request['direction'], $request['sort'], $request['direction'], $request['sort'], $request['direction'], $request['sort'], ( $request['page'] - 1 ) * 20
         ) );
         $items = array();
         foreach ( $rows as $row ) {
@@ -163,6 +178,44 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
             $items[] = array( 'id' => (int) $row->customer_id, 'name' => trim( $row->first_name . ' ' . $row->last_name ) ?: $row->email, 'kind' => $row->user_id ? 'account' : 'guest', 'email' => $row->email, 'city' => $row->city, 'count' => (int) $orders->total, 'last' => $last && current_user_can( 'edit_shop_order', $last->get_id() ) ? self::order_data( $last ) : null );
         }
         return self::response( array( 'items' => $items, 'total' => $total, 'pages' => (int) ceil( $total / 20 ) ) );
+    }
+
+    /** Build an internal read-only aggregate only for globally sorted order columns.
+     * @param bool $needed Whether the selected sort requires aggregate order data.
+     * @return string Prepared SQL derived solely from native table names/statuses.
+     */
+    private static function sort_metrics( bool $needed ): string {
+        if ( ! $needed ) { return "SELECT '' AS customer_key, 0 AS order_count, NULL AS last_order"; }
+        global $wpdb;
+        $statuses = array_keys( wc_get_order_statuses() );
+        if ( ! $statuses ) { return "SELECT '' AS customer_key, 0 AS order_count, NULL AS last_order"; }
+        $placeholders = implode( ',', array_fill( 0, count( $statuses ), '%s' ) );
+        if ( \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled() ) {
+            return $wpdb->prepare(
+                "SELECT CASE WHEN customer_id > 0 THEN CONCAT('u',customer_id) ELSE CONCAT('g',LOWER(billing_email)) END AS customer_key, COUNT(id) AS order_count, MAX(date_created_gmt) AS last_order FROM %i WHERE type='shop_order' AND status IN ($placeholders) GROUP BY customer_key",
+                array_merge( array( $wpdb->prefix . 'wc_orders' ), $statuses )
+            );
+        }
+        return $wpdb->prepare(
+            "SELECT CASE WHEN u.meta_value > 0 THEN CONCAT('u',u.meta_value) ELSE CONCAT('g',LOWER(e.meta_value)) END AS customer_key, COUNT(DISTINCT p.ID) AS order_count, MAX(p.post_date_gmt) AS last_order
+            FROM %i p LEFT JOIN %i u ON u.post_id=p.ID AND u.meta_key='_customer_user' LEFT JOIN %i e ON e.post_id=p.ID AND e.meta_key='_billing_email'
+            WHERE p.post_type='shop_order' AND p.post_status IN ($placeholders) GROUP BY customer_key",
+            array_merge( array( $wpdb->posts, $wpdb->postmeta, $wpdb->postmeta ), $statuses )
+        );
+    }
+
+    /** Normalize an unambiguous phone URI while keeping display text unchanged.
+     * @param string $phone Original billing phone.
+     * @param string $country Billing country code.
+     * @return string Callable URI, or empty when a number cannot safely be recognized.
+     */
+    public static function phone_uri( string $phone, string $country ): string {
+        if ( ! preg_match( '/^[+0-9().\s\/-]+$/u', $phone ) ) { return ''; }
+        $number = preg_replace( '/[^+0-9]/', '', $phone );
+        if ( str_starts_with( $number, '00' ) ) { $number = '+' . substr( $number, 2 ); }
+        elseif ( 'DE' === $country && preg_match( '/^0[1-9]/', $number ) ) { $number = '+49' . substr( $number, 1 ); }
+        if ( 'DE' === $country && str_starts_with( $number, '+490' ) ) { $number = '+49' . substr( $number, 4 ); }
+        return preg_match( '/^\+?[0-9]{5,15}$/D', $number ) ? 'tel:' . $number : '';
     }
 
     /** Query only the selected account or guest email through the active order datastore.
@@ -214,7 +267,7 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
         $latest = self::orders( $row, 1, 1 )->orders[0] ?? null;
         $owner = $customer ?: ( $latest && current_user_can( 'edit_shop_order', $latest->get_id() ) ? $latest : null );
         $addresses = $owner ? self::addresses( $owner ) : array( 'billing' => array(), 'shipping' => array() );
-        return self::response( array( 'id' => (int) $row->customer_id, 'name' => trim( $row->first_name . ' ' . $row->last_name ) ?: $row->email, 'email' => $row->email, 'phone' => $owner ? $owner->get_billing_phone() : '', 'kind' => $row->user_id ? 'account' : 'guest', 'addresses' => $addresses, 'revision' => hash( 'sha256', serialize( $addresses ) ), 'editable' => $customer && current_user_can( 'edit_user', $customer->get_id() ), 'source' => ! $customer && $latest && current_user_can( 'edit_shop_order', $latest->get_id() ) ? self::order_data( $latest ) : null, 'orders' => $orders, 'pages' => (int) $query->max_num_pages ) );
+        return self::response( array( 'id' => (int) $row->customer_id, 'name' => trim( $row->first_name . ' ' . $row->last_name ) ?: $row->email, 'email' => $row->email, 'phone' => $owner ? $owner->get_billing_phone() : '', 'phone_uri' => $owner ? self::phone_uri( $owner->get_billing_phone(), $owner->get_billing_country() ) : '', 'kind' => $row->user_id ? 'account' : 'guest', 'addresses' => $addresses, 'revision' => hash( 'sha256', serialize( $addresses ) ), 'editable' => $customer && current_user_can( 'edit_user', $customer->get_id() ), 'source' => ! $customer && $latest && current_user_can( 'edit_shop_order', $latest->get_id() ) ? self::order_data( $latest ) : null, 'orders' => $orders, 'pages' => (int) $query->max_num_pages ) );
     }
 
     /** Update only saved account addresses, with object permission and optimistic locking.
@@ -237,10 +290,10 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
             $values[$kind] = array_map( 'sanitize_text_field', $request[$kind] );
             $merged = array_merge( self::addresses( $customer )[$kind], $values[$kind] );
             $country = strtoupper( $merged['country'] );
-            if ( $country && ! isset( WC()->countries->get_countries()[$country] ) ) { return new WP_Error( 'tfwc_country', __( 'Choose a valid country.', 'tools-for-woocommerce' ), array( 'status' => 400 ) ); }
-            if ( $merged['postcode'] && $country && ! WC_Validation::is_postcode( $merged['postcode'], $country ) ) { return new WP_Error( 'tfwc_postcode', __( 'Check the postcode for the selected country.', 'tools-for-woocommerce' ), array( 'status' => 400 ) ); }
+            if ( $country && ! isset( WC()->countries->get_countries()[$country] ) ) { return new WP_Error( 'tfwc_country', __( 'Choose a valid country.', 'tools-for-woocommerce' ), array( 'status' => 400, 'field' => $kind . ':country' ) ); }
+            if ( $merged['postcode'] && $country && ! WC_Validation::is_postcode( $merged['postcode'], $country ) ) { return new WP_Error( 'tfwc_postcode', __( 'Check the postcode for the selected country.', 'tools-for-woocommerce' ), array( 'status' => 400, 'field' => $kind . ':postcode' ) ); }
             $states = $country ? WC()->countries->get_states( $country ) : false;
-            if ( is_array( $states ) && $states && $merged['state'] && ! isset( $states[$merged['state']] ) ) { return new WP_Error( 'tfwc_state', __( 'Check the state or region for the selected country.', 'tools-for-woocommerce' ), array( 'status' => 400 ) ); }
+            if ( is_array( $states ) && $states && $merged['state'] && ! isset( $states[$merged['state']] ) ) { return new WP_Error( 'tfwc_state', __( 'Check the state or region for the selected country.', 'tools-for-woocommerce' ), array( 'status' => 400, 'field' => $kind . ':state' ) ); }
             $values[$kind]['country'] = $country;
         }
         foreach ( $values as $kind => $fields ) { foreach ( $fields as $key => $value ) { $customer->{'set_' . $kind . '_' . $key}( $value ); } }

@@ -7,6 +7,9 @@
 - **Neu:** Optionale Kundenübersicht für Kundenkonten und Gäste mit wählbaren Spalten, Adressdetails, Bearbeitung von Kontoadressen und direkten Bestellverknüpfungen.
 - **Neu:** Optionale Germanized-PDF-Gestaltung mit gemeinsamem E-Mail-Erscheinungsbild, nativen Entwurfskopien, PDF-Vorschau und bewusster Übernahme für Rechnungen, Stornierungen und Lieferscheine.
 
+- **Verbessert:** Kundenübersicht mit sortierbaren Tabellenköpfen, klaren Typ-Badges, Telefonlinks, Kopierbestätigung und beim Scrollen erreichbarer Adress-Speicherleiste.
+- **Verbessert:** Shiptastic-Unterseiten in QuickNav und Herkunftssymbole für Standard- und Erweiterungs-Cards in der Shop-Übersicht.
+
 - **Verbessert:** QuickNav zeigt nur belegte Bestellstatus mit nativen Anzahlen und der kürzeren Beschriftung Shop-Einstellungen.
 - **Verbessert:** Klare PDF-Vorschau- und Bearbeitungsbereiche, ausdrückliche Bestätigungen, native Einstellungslinks und Modul direkt unter dem E-Mail-Designer.
 

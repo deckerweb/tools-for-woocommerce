@@ -32,8 +32,12 @@ final class DDW_TWC_Settings_Map {
         $pages = WC_Admin_Settings::get_settings_pages();
         $tabs = apply_filters( 'woocommerce_settings_tabs_array', array() );
         $sections = array();
+        $origins = array();
         foreach ( $pages as $page ) {
             if ( is_callable( array( $page, 'get_id' ) ) && is_callable( array( $page, 'get_sections' ) ) ) {
+                $file = ( new ReflectionClass( $page ) )->getFileName();
+                $core = $file && str_starts_with( wp_normalize_path( $file ), trailingslashit( wp_normalize_path( WC_ABSPATH ) ) );
+                $origins[ $page->get_id() ] = $core ? 'core' : 'extension';
                 $sections[ $page->get_id() ] = $page->get_sections();
                 if ( is_a( $page, 'WC_GZD_Settings_Germanized' ) ) {
                     foreach ( $page->get_tabs() as $module ) {
@@ -56,7 +60,7 @@ final class DDW_TWC_Settings_Map {
                 );
                 $links = array_map( static fn( $name ) => is_string( $name ) ? ( $translations[ $name ] ?? $name ) : $name, (array) $links );
             }
-            $groups[ $tab ] = array( 'label' => $label, 'sections' => $links );
+            $groups[ $tab ] = array( 'label' => $label, 'sections' => $links, 'origin' => $origins[$tab] ?? 'extension' );
         }
         return $groups;
     }
@@ -151,9 +155,20 @@ final class DDW_TWC_Settings_Map {
             $entries[ $target ] = array( $row[0], admin_url( $target ), '' );
         }
         if ( ! $entries ) { return; }
-        echo '<section><h2>' . esc_html__( 'Analytics', 'woocommerce' ) . '</h2>';
+        echo '<section>'; self::origin_badge( 'core' ); echo '<h2>' . esc_html__( 'Analytics', 'woocommerce' ) . '</h2>';
         self::render_links( $entries );
         echo '</section>';
+    }
+
+    /** Render a local Lucide source marker with a keyboard-visible explanatory tooltip.
+     * @param string $origin core or extension, based on the registered page's defining file.
+     * @return void Outputs contextually escaped marker markup.
+     */
+    private static function origin_badge( string $origin ): void {
+        $core = 'core' === $origin;
+        $label = $core ? __( 'WooCommerce standard', 'tools-for-woocommerce' ) : __( 'Extension / add-on', 'tools-for-woocommerce' );
+        $icon = $core ? 'package' : 'puzzle';
+        echo '<span class="tfwc-card-origin" tabindex="0" role="img" aria-label="' . esc_attr( $label ) . '"><img src="' . esc_url( plugins_url( 'assets/quicknav/' . $icon . '.svg', DDW_TWC_FILE ) ) . '" alt="" width="18" height="18"><span class="tfwc-origin-tooltip" aria-hidden="true">' . esc_html( $label ) . '</span></span>';
     }
 
     public static function page(): void {
@@ -163,7 +178,7 @@ final class DDW_TWC_Settings_Map {
         if ( current_user_can( 'manage_options' ) ) {
             echo '<p class="ddw-twc-map-back"><a href="' . esc_url( DDW_TWC_Settings::url() ) . '"><span aria-hidden="true">← </span>' . esc_html__( 'Back to TfWC settings', 'tools-for-woocommerce' ) . '</a></p>';
         }
-        echo '<div class="ddw-twc-settings-map">';
+        echo '<p class="tfwc-origin-legend"><span><img src="' . esc_url( plugins_url( 'assets/quicknav/package.svg', DDW_TWC_FILE ) ) . '" alt="" width="18" height="18"> ' . esc_html__( 'WooCommerce standard', 'tools-for-woocommerce' ) . '</span><span><img src="' . esc_url( plugins_url( 'assets/quicknav/puzzle.svg', DDW_TWC_FILE ) ) . '" alt="" width="18" height="18"> ' . esc_html__( 'Extension / add-on', 'tools-for-woocommerce' ) . '</span></p><p class="description">' . esc_html__( 'Symbols identify the source of each settings card. Standard cards may also contain settings added by extensions.', 'tools-for-woocommerce' ) . '</p><div class="ddw-twc-settings-map">';
         $descriptions = array(
             'general' => __( 'Store address, selling locations and currency.', 'tools-for-woocommerce' ),
             'products' => __( 'Product display, inventory and downloads.', 'tools-for-woocommerce' ),
@@ -175,7 +190,7 @@ final class DDW_TWC_Settings_Map {
         );
         foreach ( self::groups() as $tab => $group ) {
             $url = add_query_arg( array( 'page' => 'wc-settings', 'tab' => $tab ), admin_url( 'admin.php' ) );
-            echo '<section><h2><a href="' . esc_url( $url ) . '">' . esc_html( $group['label'] ) . '</a></h2>';
+            echo '<section>'; self::origin_badge( $group['origin'] ); echo '<h2><a href="' . esc_url( $url ) . '">' . esc_html( $group['label'] ) . '</a></h2>';
             if ( isset( $descriptions[ $tab ] ) ) { echo '<p>' . esc_html( $descriptions[ $tab ] ) . '</p>'; }
             self::links( $tab, $url, (array) $group['sections'] );
         if ( 'email' === $tab && class_exists( 'Cartflows_Ca_Email_Templates', false ) ) {
@@ -188,7 +203,7 @@ final class DDW_TWC_Settings_Map {
         }
         $pdf_url = DDW_TWC_PDF_Integration::settings_url();
         if ( $pdf_url ) {
-            echo '<section><h2>' . esc_html__( 'PDF Invoices & Packing Slips', 'tools-for-woocommerce' ) . '</h2><p><a href="' . esc_url( $pdf_url ) . '">' . esc_html__( 'Open PDF document settings', 'tools-for-woocommerce' ) . '</a></p></section>';
+            echo '<section>'; self::origin_badge( 'extension' ); echo '<h2>' . esc_html__( 'PDF Invoices & Packing Slips', 'tools-for-woocommerce' ) . '</h2><p><a href="' . esc_url( $pdf_url ) . '">' . esc_html__( 'Open PDF document settings', 'tools-for-woocommerce' ) . '</a></p></section>';
         }
         self::analytics();
         echo '</div>';

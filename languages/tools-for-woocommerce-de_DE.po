@@ -1998,3 +1998,51 @@ msgstr "Bitte die Postleitzahl für das gewählte Land prüfen."
 #: includes/customers.php
 msgid "Check the state or region for the selected country."
 msgstr "Bitte Bundesland oder Region für das gewählte Land prüfen."
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Phone"
+msgstr "Telefon"
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Link copied ✓"
+msgstr "Link kopiert ✓"
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Copy failed. Copy the link below manually."
+msgstr "Kopieren fehlgeschlagen. Den folgenden Link bitte manuell kopieren."
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Unsaved changes"
+msgstr "Ungespeicherte Änderungen"
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Discard unsaved address changes?"
+msgstr "Ungespeicherte Adressänderungen verwerfen?"
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Saving…"
+msgstr "Wird gespeichert …"
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Sort ascending"
+msgstr "Aufsteigend sortieren"
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Sort descending"
+msgstr "Absteigend sortieren"
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Shiptastic (Shipping)"
+msgstr "Shiptastic (Versand)"
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "WooCommerce standard"
+msgstr "WooCommerce-Standard"
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Extension / add-on"
+msgstr "Erweiterung / Add-on"
+
+#: includes/customers.php includes/quicknav.php includes/settings-map.php
+msgid "Symbols identify the source of each settings card. Standard cards may also contain settings added by extensions."
+msgstr "Die Symbole kennzeichnen die Herkunft jeder Einstellungs-Card. Standard-Cards können auch Einstellungen von Erweiterungen enthalten."

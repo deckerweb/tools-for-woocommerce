@@ -69,18 +69,18 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 * New: Site-wide shop menu editor with Shop/Management assignment, hiding, ordering, source explanations and preview; also works without split menus.
 
 * New: Administrator-only System & Diagnostics links, including native subpages and scheduled-action filters, with a separate toolbar toggle.
+
 * New: Optional customer overview for accounts and guests, with configurable columns, address details, account address editing and direct order links.
 * New: Optional Germanized PDF design with shared email branding, protected native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
-
 * New: Separate controls for the WordPress.com user column, Jetpack connection promotions and preventing new connections, while preserving WooCommerce.com updates.
+
 * New: See configured WP Overnight PDF attachments in the Email Designer and open PDF document settings from the shop overview.
-
 * New: QuickNav provides order status filters and shortcuts for viewing and editing shop pages.
+
 * New: QuickNav with Lucide icons, a customizable toolbar entry, important products, and grouped shop and extension links.
-
 * New: WooCommerce QuickNav and per-site favorites.
-* New: Recovery email branding and sample preview.
 
+* New: Recovery email branding and sample preview.
 * New: Payment-state previews, order item display options and order number lookup.
 
 * New: Decorator migration report for published mail settings and draft import.
@@ -92,11 +92,13 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 * Improved: Customer overview with sortable column headers, distinct account badges, phone links, copy confirmation and accessible sticky address save actions.
 
 * Improved: Shiptastic subpages in QuickNav and source icons distinguishing standard and extension cards in the shop overview.
+
 * Improved: QuickNav shows only populated order statuses with native counts and a shorter Shop settings label.
 * Improved: Clear PDF preview and editing areas, explicit confirmations for design replacement, native Germanized settings links and PDF module placement below the Email Designer.
 * Improved: QuickNav has a dedicated page for personal menu favorites and can open product pages and previews in a new tab.
 * Improved: Compact, searchable QuickNav favorites and nested settings links for WooCommerce, Germanized, and PDF invoices.
 * Improved: Modules and Management separate configuration from settings transfer.
+* Fixed: Grouped Analytics reports retain the chosen menu area and correctly highlight Analytics when placed under Management.
 * Fixed: Changelog entries consistently follow New, Improved, Fixed, Misc order.
 * Fixed: Preserve packing-slip email designs across Germanized Pro 4.x/5.x and resolve relocated shipment settings through the native API.
 * Fixed: QuickNav and the shop overview preserve the active settings section when reading navigation links, keeping WooCommerce settings pages visible.

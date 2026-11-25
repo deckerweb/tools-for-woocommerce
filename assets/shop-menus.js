@@ -1,6 +1,25 @@
 /* Site-wide shop navigation preferences; changes take effect only after saving. */
 (() => {
     'use strict';
+    // Use WooCommerce's public pages filter before its app changes menu classes.
+    if (window.tfwcAnalyticsMenus && window.wp?.hooks) {
+        window.wp.hooks.addFilter('woocommerce_admin_pages_list', 'tools-for-woocommerce/shop-menus', pages => {
+            const navigation = window.tfwcAnalyticsMenus;
+            const decorate = (page, path) => ({...page, path, wpOpenMenu:navigation[path].parent, wpMenuUrl:navigation[path].url});
+            return pages.flatMap(page => {
+                if (page.path === '/analytics/:report') {
+                    // Concrete routes keep per-report destinations during WooCommerce SPA navigation.
+                    const reports = Object.keys(navigation).filter(path => !pages.some(candidate => candidate.path === path));
+                    return [...reports.map(path => {
+                        const entry = decorate(page,path);
+                        if (typeof page.breadcrumbs === 'function') entry.breadcrumbs = props => page.breadcrumbs({...props,match:{...props.match,params:{...props.match?.params,report:path.split('/').pop()}}});
+                        return entry;
+                    }),page];
+                }
+                return navigation[page.path] ? decorate(page,page.path) : page;
+            });
+        });
+    }
     const form = document.getElementById('tfwc-shop-menus-form');
     if (!form || typeof tfwcShopMenus === 'undefined') return;
     const labels = tfwcShopMenus, split = document.getElementById('tfwc-menu-split'), preview = document.getElementById('tfwc-menu-preview');
@@ -9,7 +28,13 @@
     let dragging = null, marker = null;
     const rows = () => [...container.querySelectorAll('tr[data-entry]')];
     const title = row => row.querySelector('[data-menu-label]').value.trim() || row.dataset.label;
-    const area = row => row.querySelector('select').value === 'hidden' ? 'hidden' : split.checked ? (row.querySelector('select').value === 'grouped' ? 'shop' : row.querySelector('select').value) : row.dataset.parent;
+    // Grouped reports inherit the Analytics entry's destination, never a fixed Shop area.
+    const analyticsArea = () => {
+        const anchor = entries.find(row => row.dataset.analyticsRoot === '1');
+        const destination = anchor?.querySelector('select').value;
+        return ['shop','management','hidden'].includes(destination) ? destination : 'shop';
+    };
+    const area = row => row.querySelector('select').value === 'hidden' ? 'hidden' : split.checked ? (row.querySelector('select').value === 'grouped' ? analyticsArea() : row.querySelector('select').value) : row.dataset.parent;
     const parents = [...new Map(entries.map(row => [row.dataset.parent, {label:row.dataset.parentLabel,order:Number(row.dataset.parentOrder)}])).entries()].sort((a,b)=>a[1].order-b[1].order);
     const announce = () => { document.getElementById('tfwc-menu-order-status').textContent = labels.moved; };
     const refresh = () => {
@@ -56,10 +81,10 @@
         // Keeping Analytics grouping when sorting inside Shop; crossing a boundary explicitly changes it.
         if (destination === 'hidden') select.value = 'hidden';
         else if (split.checked) {
-            if (!(select.value === 'grouped' && destination === 'shop')) select.value = destination;
+            if (!(select.value === 'grouped' && destination === area(row))) select.value = destination;
             row.dataset.home = select.value;
         } else select.value = 'show';
-        zone.querySelector('tbody').insertBefore(row, before); refresh(); announce(); return true;
+        zone.querySelector('tbody').insertBefore(row, before); regroup(); announce(); return true;
     };
     container.addEventListener('click', event => {
         const original = event.target.closest('[data-original-label]');

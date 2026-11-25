@@ -123,3 +123,5 @@ The Toolbar & QuickNav module can separately disable this toolbar entry; the car
 With split menus, Shop and Management are separate drop areas. Drag a handle across the divider to change an entry’s destination; insertion markers show its position. Placement selectors and Up/Down buttons provide keyboard alternatives. Hidden entries live in a collapsible area. Without split menus, native menu areas are shown and entries can be reordered within their original area.
 
 Use Rename to enter a custom label (up to 80 characters). It applies only to the left admin menu; page titles and the toolbar stay unchanged. The original name remains visible inside the rename area. Use original name clears the field. Changes apply only after Save shop menus. Restore standard layout also removes custom labels.
+
+Reports grouped under Analytics follow the main Analytics entry into Shop or Management. Grouping does not change its destination area.

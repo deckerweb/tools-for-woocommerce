@@ -15,6 +15,7 @@ final class DDW_TWC_Admin_Menu {
 
     public static function register(): void {
         add_action( 'admin_menu', array( self::class, 'editor_menu' ), 40 );
+        add_action( 'admin_enqueue_scripts', array( self::class, 'analytics_assets' ), 0 );
         add_filter( 'parent_file', array( self::class, 'parent' ), PHP_INT_MAX );
         add_action( 'in_admin_header', array( self::class, 'report_navigation' ), 20 );
         add_filter( 'submenu_file', array( self::class, 'child' ), PHP_INT_MAX, 2 );
@@ -253,6 +254,30 @@ final class DDW_TWC_Admin_Menu {
         } );
     }
 
+    /** Align WooCommerce's client-side Analytics navigation with the configured menu destinations.
+     * Runs before the WooCommerce app enqueues its scripts; the native pages filter retains SPA navigation.
+     * @return void
+     */
+    public static function analytics_assets(): void {
+        $screen = get_current_screen();
+        $options = DDW_TWC_Settings::options();
+        if ( ! $options['split_admin_menu'] || ! current_user_can( 'manage_woocommerce' ) || ! $screen || 'woocommerce_page_wc-admin' !== $screen->id ) { return; }
+        $layout = $options['shop_menu_layout'];
+        $anchor = $layout[self::entry_id( self::url( self::ANALYTICS ) )]['area'] ?? 'shop';
+        $navigation = array();
+        foreach ( self::REPORTS as $report ) {
+            $url = 'admin.php?page=wc-admin&path=/analytics/' . $report;
+            $area = $layout[self::entry_id( $url )]['area'] ?? ( 'overview' === $report ? $anchor : 'grouped' );
+            if ( 'hidden' === $area ) { continue; }
+            $grouped = 'grouped' === $area;
+            $destination = $grouped ? $anchor : $area;
+            if ( ! in_array( $destination, array( 'shop', 'management' ), true ) ) { continue; }
+            $navigation['/analytics/' . $report] = array( 'parent' => 'management' === $destination ? 'toplevel_page_' . self::MANAGEMENT : 'toplevel_page_woocommerce', 'url' => $grouped ? 'admin.php?page=' . self::ANALYTICS : $url );
+        }
+        wp_enqueue_script( 'tfwc-shop-menus', plugins_url( 'assets/shop-menus.js', DDW_TWC_FILE ), array( 'wp-hooks' ), DDW_TWC_VERSION . '.' . filemtime( dirname( DDW_TWC_FILE ) . '/assets/shop-menus.js' ), true );
+        wp_localize_script( 'tfwc-shop-menus', 'tfwcAnalyticsMenus', $navigation );
+    }
+
     /** Calculate a concurrency token for this display configuration only. @return string */
     private static function revision(): string {
         $o = DDW_TWC_Settings::options();
@@ -321,7 +346,7 @@ final class DDW_TWC_Admin_Menu {
             $home = $layout[$id]['home'] ?? ( 'hidden' === $area ? $info['area'] : $area );
             $choices = $options['split_admin_menu'] ? array( 'shop' => __( 'Shop', 'tools-for-woocommerce' ), 'management' => __( 'Management', 'tools-for-woocommerce' ), 'hidden' => __( 'Hidden', 'tools-for-woocommerce' ) ) : array( 'show' => __( 'Show', 'tools-for-woocommerce' ), 'hidden' => __( 'Hidden', 'tools-for-woocommerce' ) );
             if ( $options['split_admin_menu'] && 'grouped' === $info['area'] ) { $choices['grouped'] = __( 'Grouped under Analytics', 'tools-for-woocommerce' ); }
-            echo '<tr data-entry="' . esc_attr( $id ) . '" data-parent="' . esc_attr( $info['parent'] ) . '" data-parent-label="' . esc_attr( $info['parent_label'] ) . '" data-parent-order="' . esc_attr( $info['parent_order'] ) . '" data-label="' . esc_attr( $info['label'] ) . '" data-home="' . esc_attr( $home ) . '" data-default="' . esc_attr( $info['area'] ) . '" data-protected="' . ( $info['protected'] ? '1' : '0' ) . '"><td><span class="tfwc-drag-handle" draggable="true" title="' . esc_attr__( 'Drag to move', 'tools-for-woocommerce' ) . '" aria-hidden="true">⠿</span><input type="hidden" name="order[]" value="' . esc_attr( $id ) . '"><input type="hidden" data-home-field name="home[' . esc_attr( $id ) . ']" value="' . esc_attr( $home ) . '"><strong>' . esc_html( $info['label'] ) . '</strong><details class="tfwc-menu-rename"><summary>' . esc_html__( 'Rename', 'tools-for-woocommerce' ) . '</summary><label>' . esc_html__( 'Name in the left admin menu only', 'tools-for-woocommerce' ) . '<br><small>' . esc_html( $info['label'] ) . '</small>' . '<input type="text" data-menu-label name="labels[' . esc_attr( $id ) . ']" maxlength="80" placeholder="' . esc_attr( $info['label'] ) . '" value="' . esc_attr( $layout[$id]['label'] ?? '' ) . '"></label><button type="button" class="button-link" data-original-label>' . esc_html__( 'Use original name', 'tools-for-woocommerce' ) . '</button><p class="description">' . esc_html__( 'Page titles and toolbar labels stay unchanged. Leave empty to use the original name.', 'tools-for-woocommerce' ) . '</p></details>';
+            echo '<tr data-analytics-root="' . ( '/analytics/overview' === self::report_path( $info['url'] ) ? '1' : '0' ) . '" data-entry="' . esc_attr( $id ) . '" data-parent="' . esc_attr( $info['parent'] ) . '" data-parent-label="' . esc_attr( $info['parent_label'] ) . '" data-parent-order="' . esc_attr( $info['parent_order'] ) . '" data-label="' . esc_attr( $info['label'] ) . '" data-home="' . esc_attr( $home ) . '" data-default="' . esc_attr( $info['area'] ) . '" data-protected="' . ( $info['protected'] ? '1' : '0' ) . '"><td><span class="tfwc-drag-handle" draggable="true" title="' . esc_attr__( 'Drag to move', 'tools-for-woocommerce' ) . '" aria-hidden="true">⠿</span><input type="hidden" name="order[]" value="' . esc_attr( $id ) . '"><input type="hidden" data-home-field name="home[' . esc_attr( $id ) . ']" value="' . esc_attr( $home ) . '"><strong>' . esc_html( $info['label'] ) . '</strong><details class="tfwc-menu-rename"><summary>' . esc_html__( 'Rename', 'tools-for-woocommerce' ) . '</summary><label>' . esc_html__( 'Name in the left admin menu only', 'tools-for-woocommerce' ) . '<br><small>' . esc_html( $info['label'] ) . '</small>' . '<input type="text" data-menu-label name="labels[' . esc_attr( $id ) . ']" maxlength="80" placeholder="' . esc_attr( $info['label'] ) . '" value="' . esc_attr( $layout[$id]['label'] ?? '' ) . '"></label><button type="button" class="button-link" data-original-label>' . esc_html__( 'Use original name', 'tools-for-woocommerce' ) . '</button><p class="description">' . esc_html__( 'Page titles and toolbar labels stay unchanged. Leave empty to use the original name.', 'tools-for-woocommerce' ) . '</p></details>';
             if ( $layout && ! isset( $layout[$id] ) ) { echo ' <span class="ddw-twc-module-badge is-active">' . esc_html__( 'New entry', 'tools-for-woocommerce' ) . '</span>'; }
             echo '</td><td><strong>' . esc_html( $info['origin'] ) . '</strong><br><small>' . esc_html__( 'Original menu:', 'tools-for-woocommerce' ) . ' ' . esc_html( $info['parent_label'] ) . '</small><p>' . esc_html( $info['description'] ) . '</p></td><td><label><span class="screen-reader-text">' . esc_html( $info['label'] ) . '</span><select name="placement[' . esc_attr( $id ) . ']">';
             foreach ( $choices as $key => $label ) { if ( $info['protected'] && 'hidden' === $key ) { continue; } echo '<option value="' . esc_attr( $key ) . '"' . selected( $options['split_admin_menu'] ? $area : ( 'hidden' === $area ? 'hidden' : 'show' ), $key, false ) . '>' . esc_html( $label ) . '</option>'; }
@@ -404,8 +429,10 @@ final class DDW_TWC_Admin_Menu {
         }
         if ( $best ) { return $best; }
         if ( 'admin.php' === $file && self::report_path( $request ) ) {
-            foreach ( $display[ self::CORE ] ?? array() as $row ) {
-                if ( self::key( $row[2] ) === self::key( self::url( self::ANALYTICS ) ) ) { return array( self::CORE, $row[2] ); }
+            foreach ( $display as $parent => $rows ) {
+                foreach ( $rows as $row ) {
+                    if ( self::key( $row[2] ) === self::key( self::url( self::ANALYTICS ) ) ) { return array( $parent, $row[2] ); }
+                }
             }
         }
 

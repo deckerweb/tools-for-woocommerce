@@ -123,3 +123,5 @@ Unter Toolbar & QuickNav lässt sich nur dieser Toolbar-Einstieg separat abschal
 Bei aktivierter Menüaufteilung bilden Shop und Verwaltung getrennte Bereiche. Am Ziehgriff einen Eintrag aufnehmen und über die Bereichsgrenze ziehen: Die Zuordnung wird damit geändert. Eine Einfügelinie zeigt die neue Position. Alternativ die Zuordnungsauswahl und Hoch-/Runter-Schaltflächen verwenden. Ausgeblendete Menüpunkte liegen in einem einklappbaren Bereich. Ohne Aufteilung werden die ursprünglichen Menübereiche angezeigt; Einträge lassen sich innerhalb ihres Bereichs sortieren.
 
 Unter Umbenennen einen eigenen Namen (bis 80 Zeichen) eingeben. Er gilt ausschließlich für das linke Admin-Menü, nicht für Seitentitel oder die Toolbar. Der Originalname bleibt im Umbenennungsbereich sichtbar. Originalname verwenden leert das Feld. Alle Änderungen werden erst mit Shop-Menüs speichern wirksam. Standardbelegung wiederherstellen entfernt auch eigene Namen.
+
+Unter Analysen gebündelte Berichte folgen dem Analysen-Haupteintrag in Shop oder Verwaltung. Die Bündelung ändert nicht dessen Bereich.

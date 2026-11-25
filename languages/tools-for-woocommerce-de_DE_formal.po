@@ -1569,3 +1569,176 @@ msgstr "Dokumentvorlage"
 #: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
 msgid "Select template"
 msgstr "Vorlage auswählen"
+
+#: includes/germanized-pdf.php
+msgid "Confirm which values will be replaced before continuing. No changes were made."
+msgstr "Bitte vor dem Fortfahren bestätigen, welche Werte ersetzt werden. Es wurde nichts geändert."
+
+#: includes/germanized-pdf.php
+msgid "Invoice settings"
+msgstr "Rechnungseinstellungen"
+
+#: includes/germanized-pdf.php
+msgid "Cancellation settings"
+msgstr "Stornoeinstellungen"
+
+#: includes/germanized-pdf.php
+msgid "Packing slip settings"
+msgstr "Lieferscheineinstellungen"
+
+#: includes/germanized-pdf.php
+msgid "Germanized document settings"
+msgstr "Germanized-Dokumenteinstellungen"
+
+#: includes/germanized-pdf.php
+msgid "Germanized settings:"
+msgstr "Germanized-Einstellungen:"
+
+#: includes/germanized-pdf.php
+msgid "A new draft copy was created. The default template is unchanged."
+msgstr "Eine neue Entwurfskopie wurde erstellt. Die Standardvorlage bleibt unverändert."
+
+#: includes/germanized-pdf.php
+msgid "Design saved in this draft copy. It was not published or selected as the default."
+msgstr "Die Gestaltung wurde in dieser Entwurfskopie gespeichert. Sie wurde weder veröffentlicht noch als Standard ausgewählt."
+
+#: includes/germanized-pdf.php
+msgid "Branding copied into the email draft. Published emails are unchanged."
+msgstr "Die Gestaltungswerte wurden in den E-Mail-Entwurf kopiert. Veröffentlichte E-Mails bleiben unverändert."
+
+#: includes/germanized-pdf.php
+msgid "Email branding copied into the saved PDF design settings. No PDF template was changed."
+msgstr "Die E-Mail-Gestaltungswerte wurden in den PDF-Einstellungen gespeichert. Keine PDF-Vorlage wurde geändert."
+
+#: includes/germanized-pdf.php
+msgid "View a PDF"
+msgstr "PDF ansehen"
+
+#: includes/germanized-pdf.php
+msgid "View only · no changes"
+msgstr "Nur ansehen · keine Änderungen"
+
+#: includes/germanized-pdf.php
+msgid "Choose a template to view with sample data. This does not change a template or create an invoice."
+msgstr "Eine Vorlage zur Ansicht mit Beispieldaten wählen. Dabei wird keine Vorlage geändert und keine Rechnung erstellt."
+
+#: includes/germanized-pdf.php
+msgid "Show selection"
+msgstr "Auswahl anzeigen"
+
+#: includes/germanized-pdf.php
+msgid "Selecting a template does not activate it or change the default."
+msgstr "Diese Auswahl aktiviert keine Vorlage und ändert nicht die Standardvorlage."
+
+#: includes/germanized-pdf.php
+msgid "No editable document templates are available. Open the Germanized settings to set up a native template first."
+msgstr "Keine bearbeitbaren Dokumentvorlagen vorhanden. Bitte zuerst in den Germanized-Einstellungen eine Vorlage einrichten."
+
+#: includes/germanized-pdf.php
+msgid "Default for this document type"
+msgstr "Standardvorlage für diesen Dokumenttyp"
+
+#: includes/germanized-pdf.php
+msgid "Saved template"
+msgstr "Gespeicherte Vorlage"
+
+#: includes/germanized-pdf.php
+msgid "Shows the selected template as saved, with sample data. Opens in a new tab."
+msgstr "Zeigt die ausgewählte Vorlage in ihrem gespeicherten Zustand mit Beispieldaten. Öffnet sich in einem neuen Tab."
+
+#: includes/germanized-pdf.php
+msgid "Open PDF preview ↗"
+msgstr "PDF-Vorschau öffnen ↗"
+
+#: includes/germanized-pdf.php
+msgid "Try the saved TfWC design"
+msgstr "Gespeicherte TfWC-Gestaltung ausprobieren"
+
+#: includes/germanized-pdf.php
+msgid "Shows how the saved logo, colors and layout above would look on this template. Save changes above first. Nothing is applied to the template."
+msgstr "Zeigt, wie die oben gespeicherten Logo-, Farb- und Layoutwerte auf dieser Vorlage aussehen würden. Änderungen oben zuerst speichern. Die Vorlage wird dabei nicht verändert."
+
+#: includes/germanized-pdf.php
+msgid "Preview with TfWC design ↗"
+msgstr "Vorschau mit TfWC-Gestaltung ↗"
+
+#: includes/germanized-pdf.php
+msgid "Create and edit a template copy"
+msgstr "Vorlagenkopie erstellen und gestalten"
+
+#: includes/germanized-pdf.php
+msgid "Create a new draft copy to make changes. This keeps the selected template and its default assignment unchanged."
+msgstr "Zum Ändern eine neue Entwurfskopie erstellen. Die ausgewählte Vorlage und ihre Standardzuordnung bleiben dabei unverändert."
+
+#: includes/germanized-pdf.php
+msgid "Create new template copy"
+msgstr "Neue Vorlagenkopie erstellen"
+
+#: includes/germanized-pdf.php
+#. translators: %s: Selected draft template title.
+msgid "Replace the logo, colors, font style, page margins and table spacing in the draft \"%s\" with the saved TfWC design? This changes only this draft copy."
+msgstr "Logo, Farben, Schriftstil, Seitenränder und Tabellenabstände im Entwurf „%s“ durch die gespeicherte TfWC-Gestaltung ersetzen? Geändert wird nur diese Entwurfskopie."
+
+#: includes/germanized-pdf.php
+msgid "Apply saves the design values above in this draft copy. It does not publish the copy or select it as the default."
+msgstr "Anwenden speichert die Gestaltungswerte von oben in dieser Entwurfskopie. Die Kopie wird weder veröffentlicht noch als Standard ausgewählt."
+
+#: includes/germanized-pdf.php
+msgid "Apply TfWC design to this draft"
+msgstr "TfWC-Gestaltung auf diesen Entwurf anwenden"
+
+#: includes/germanized-pdf.php
+msgid "To apply TfWC design values, create a draft copy first. Original and published templates are protected here."
+msgstr "Zum Anwenden der TfWC-Gestaltungswerte zuerst eine Entwurfskopie erstellen. Originale und veröffentlichte Vorlagen sind hier geschützt."
+
+#: includes/germanized-pdf.php
+msgid "Open Germanized template editor ↗"
+msgstr "Vorlage im Germanized-Editor öffnen ↗"
+
+#: includes/germanized-pdf.php
+msgid "The editor opens in a new tab. Changes there take effect when you save them. Publish and choose the default there only after reviewing every page. Archived PDFs are not regenerated."
+msgstr "Der Editor öffnet sich in einem neuen Tab. Änderungen dort werden beim Speichern wirksam. Erst nach Prüfung aller Seiten veröffentlichen und als Standard wählen. Archivierte PDFs werden nicht neu erzeugt."
+
+#: includes/germanized-pdf.php
+msgid "Optional: share branding with emails"
+msgstr "Optional: Gestaltungswerte mit E-Mails austauschen"
+
+#: includes/germanized-pdf.php
+msgid "These actions replace saved design values. Email texts, PDF fields and published email designs are not changed."
+msgstr "Diese Aktionen ersetzen gespeicherte Gestaltungswerte. E-Mail-Texte, PDF-Felder und veröffentlichte E-Mail-Gestaltungen bleiben unverändert."
+
+#: includes/germanized-pdf.php
+msgid "Email design → PDF design settings"
+msgstr "E-Mail-Gestaltung → PDF-Einstellungen"
+
+#: includes/germanized-pdf.php
+msgid "Replaces the saved accent color, text color and font style above with the current email design. A locally available PNG/JPEG logo is also copied. No PDF template is changed."
+msgstr "Ersetzt die oben gespeicherte Akzentfarbe, Textfarbe und den Schriftstil durch die aktuelle E-Mail-Gestaltung. Ein lokal verfügbares PNG-/JPEG-Logo wird ebenfalls kopiert. Keine PDF-Vorlage wird geändert."
+
+#: includes/germanized-pdf.php
+msgid "Replace the saved PDF design colors and font style with the current email design? Its logo will also be copied when a local PNG/JPEG is available. Existing PDF templates are not changed."
+msgstr "Die gespeicherten PDF-Farben und den Schriftstil durch die aktuelle E-Mail-Gestaltung ersetzen? Das Logo wird mitkopiert, wenn es lokal als PNG/JPEG verfügbar ist. Bestehende PDF-Vorlagen bleiben unverändert."
+
+#: includes/germanized-pdf.php
+msgid "Copy email branding to PDF settings"
+msgstr "E-Mail-Gestaltung in PDF-Einstellungen kopieren"
+
+#: includes/germanized-pdf.php
+msgid "PDF design settings → email draft"
+msgstr "PDF-Einstellungen → E-Mail-Entwurf"
+
+#: includes/germanized-pdf.php
+msgid "Replaces the email draft’s accent color, text color and font style with the saved values above. The selected logo is also copied. Review the result in the Email Designer before publishing."
+msgstr "Ersetzt Akzentfarbe, Textfarbe und Schriftstil des E-Mail-Entwurfs durch die oben gespeicherten Werte. Das gewählte Logo wird ebenfalls kopiert. Das Ergebnis vor dem Veröffentlichen im E-Mail-Designer prüfen."
+
+#: includes/germanized-pdf.php
+msgid "Replace the email draft’s colors and font style with the saved PDF design values? The selected logo will also be copied. The published email design is unchanged."
+msgstr "Farben und Schriftstil des E-Mail-Entwurfs durch die gespeicherten PDF-Gestaltungswerte ersetzen? Das gewählte Logo wird mitkopiert. Die veröffentlichte E-Mail-Gestaltung bleibt unverändert."
+
+#: includes/germanized-pdf.php
+msgid "Copy PDF branding to email draft"
+msgstr "PDF-Gestaltung in E-Mail-Entwurf kopieren"
+
+#: includes/germanized-pdf.php
+msgid "Enable JavaScript to confirm these changes. Without confirmation, no transfer is performed."
+msgstr "Zum Bestätigen dieser Änderungen JavaScript aktivieren. Ohne Bestätigung erfolgt keine Übertragung."

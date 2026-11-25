@@ -2,26 +2,29 @@
 
 = 1.1.0 — 2026-11-16 =
 
-* Behoben: Lieferschein-Mailgestaltungen beim Wechsel zwischen Germanized Pro 4.x/5.x erhalten und verlegte Versanddokument-Einstellungen über die native Schnittstelle öffnen.
-
 * Neu: Optionale Germanized-PDF-Gestaltung mit gemeinsamem E-Mail-Erscheinungsbild, geschützten nativen Entwurfskopien, PDF-Vorschau und bewusster Übernahme für Rechnungen, Stornierungen und Lieferscheine.
-
-* Behoben: QuickNav und die Shop-Übersicht erhalten beim Lesen von Untermenüs den aktuellen Einstellungsabschnitt; WooCommerce-Einstellungsseiten bleiben vollständig sichtbar.
-
-* Behoben: Die WordPress.com-Verbindungssperre berücksichtigt auch abweichende Groß- und Kleinschreibung von REST-Adressen.
-
 * Neu: Getrennte Optionen für die WordPress.com-Benutzerspalte, Jetpack-Verbindungswerbung und das Sperren neuer Verbindungen. WooCommerce.com-Updates bleiben unberührt.
 
 * Neu: Der E-Mail-Designer zeigt konfigurierte PDF-Anhänge von WP Overnight. Die Shop-Übersicht verlinkt auf die PDF-Dokumenteinstellungen.
+
 * Neu: QuickNav bietet Bestellstatus-Filter und Schnellzugriffe auf Shop-Seiten mit Ansicht und Bearbeitung.
+
 * Neu: QuickNav mit Lucide-Icons, anpassbarem Haupteintrag, wichtigen Produkten und gruppierten Shop- und Erweiterungslinks.
+
 * Neu: WooCommerce QuickNav und persönliche Favoriten pro Shop.
+
 * Neu: Branding und Beispielvorschau für Recovery-Mails.
+
 * Neu: Vorschau nach Zahlungsstatus, Anzeigeoptionen für Bestellpositionen und Bestellnummernsuche.
 * Neu: Decorator-Übernahmehilfe für veröffentlichte Mail-Einstellungen und Import in einen Entwurf.
+* Verbessert: Klare Bereiche für PDF-Vorschau und Bearbeitung, ausdrückliche Bestätigungen beim Ersetzen von Gestaltungswerten, direkte Germanized-Einstellungslinks und PDF-Modul unter dem E-Mail-Designer.
 * Verbessert: QuickNav bietet eine eigene Seite für persönliche Menüfavoriten und kann Produktansicht und Vorschau in einem neuen Tab öffnen.
 * Verbessert: Kompakte, durchsuchbare QuickNav-Favoriten und verschachtelte Einstellungslinks für WooCommerce, Germanized und PDF-Rechnungen.
 * Verbessert: Module und Verwaltung trennen Konfiguration und Einstellungsübertragung.
+* Behoben: Changelog-Einträge folgen einheitlich der Reihenfolge Neu, Verbessert, Behoben, Sonstiges.
+* Behoben: Lieferschein-Mailgestaltungen beim Wechsel zwischen Germanized Pro 4.x/5.x erhalten und verlegte Versanddokument-Einstellungen über die native Schnittstelle öffnen.
+* Behoben: QuickNav und die Shop-Übersicht erhalten beim Lesen von Untermenüs den aktuellen Einstellungsabschnitt; WooCommerce-Einstellungsseiten bleiben vollständig sichtbar.
+* Behoben: Die WordPress.com-Verbindungssperre berücksichtigt auch abweichende Groß- und Kleinschreibung von REST-Adressen.
 * Behoben: QuickNav verwendet native Toolbar-Farben für das Haupt-Icon und dezente, gleichmäßig ausgerichtete Untermenü-Icons.
 
 = 1.0.0 — 2026-11-13 =

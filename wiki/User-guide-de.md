@@ -66,10 +66,11 @@ Module → Germanized-PDF-Gestaltung öffnen. Die optionale Integration benötig
 
 Ein gemeinsames PNG-/JPEG-Logo, Akzent- und Textfarbe sowie einen Schriftstil mit oder ohne Serifen speichern. Dazu ein schlichtes Grundlayout oder eine Akzentlinie, normale oder kompakte Tabellenabstände und 10–30 mm Seitenrand wählen. Die PDF-Schriften liegen lokal mit ihrer freien Lizenz bei; ein externer Schriftdienst wird nicht verwendet. E-Mails verwenden passende Systemschriften als Rückfall.
 
-1. Das Profil speichern. Eine Entwurfskopie einer Rechnungs-, Storno- oder Lieferscheinvorlage erstellen.
-2. Das gespeicherte Profil mit nativen Beispieldaten als PDF vorschauen. Diese Vorschau zeigt auch Änderungen, die noch nicht auf die Kopie angewendet wurden.
-3. Die Gestaltung auf die ausgewählte Entwurfskopie dieses Moduls anwenden. Alle Seiten und dynamischen Felder im nativen Editor und in der PDF-Vorschau prüfen.
-4. Die Kopie bewusst in Germanized veröffentlichen und als Standard wählen. Das Modul ändert die Standardvorlage niemals automatisch.
+1. Unter **PDF ansehen** eine Dokumentvorlage wählen. Diese Auswahl aktiviert sie nicht. **PDF-Vorschau öffnen** zeigt die gespeicherte Vorlage mit Beispieldaten im neuen Tab; keine Vorlage und kein echter Beleg werden geändert.
+2. **Vorschau mit TfWC-Gestaltung** zeigt getrennt davon, wie die oben gespeicherten Gestaltungswerte aussehen würden. Geänderte Werte vorher speichern. Auch diese Vorschau wendet nichts auf die Vorlage an.
+3. Unter **Vorlagenkopie erstellen und gestalten** eine neue Entwurfskopie erstellen. Darauf die gespeicherte TfWC-Gestaltung erst nach Bestätigung der zu ersetzenden Werte anwenden.
+4. Im Germanized-Editor alle Seiten und Felder prüfen. Erst anschließend bewusst veröffentlichen und als Standard wählen. Die Einstellungslinks oben führen direkt zur Rechnungs-, Storno- und Lieferscheinkonfiguration.
+5. Der optionale E-Mail-Austausch ist zunächst eingeklappt. Jede Übertragung erklärt Richtung, Ziel und ersetzte Werte und verlangt eine Bestätigung. Die veröffentlichte E-Mail-Gestaltung bleibt unverändert.
 
 Originale und veröffentlichte Vorlagen sind geschützt. Dynamische Blöcke bleiben erhalten; nur vorhandene Logoblöcke werden ersetzt. Fehlende Logoblöcke im nativen Editor ergänzen. SVG benötigt eine separate PNG-/JPEG-Kopie. Erste-Seite-Varianten, lange Anschriften, Positionen, Steuern, Rabatte und Versand vor der Verwendung prüfen. Die Schriftansicht im nativen Editor kann von der endgültigen PDF-Vorschau abweichen.
 

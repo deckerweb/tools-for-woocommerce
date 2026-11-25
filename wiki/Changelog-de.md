@@ -4,9 +4,12 @@
 
 ### 1.1.0
 
-- **Behoben:** Lieferschein-Mailgestaltungen beim Wechsel zwischen Germanized Pro 4.x/5.x erhalten und verlegte Versanddokument-Einstellungen über die native Schnittstelle öffnen.
-
 - **Neu:** Optionale Germanized-PDF-Gestaltung mit gemeinsamem E-Mail-Erscheinungsbild, nativen Entwurfskopien, PDF-Vorschau und bewusster Übernahme für Rechnungen, Stornierungen und Lieferscheine.
+- **Verbessert:** Klare PDF-Vorschau- und Bearbeitungsbereiche, ausdrückliche Bestätigungen, native Einstellungslinks und Modul direkt unter dem E-Mail-Designer.
+
+- **Behoben:** Changelog-Kategorien folgen einheitlich der festgelegten Reihenfolge.
+
+- **Behoben:** Lieferschein-Mailgestaltungen beim Wechsel zwischen Germanized Pro 4.x/5.x erhalten und verlegte Versanddokument-Einstellungen über die native Schnittstelle öffnen.
 
 ### 1.0.0 — 2026-11-13
 

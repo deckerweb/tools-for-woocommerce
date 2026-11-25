@@ -20,7 +20,7 @@ final class DDW_TWC_Germanized_PDF {
     public static function assets( string $hook ): void {
         if ( ! str_contains( $hook, 'tools-for-woocommerce' ) || ! isset( $_GET['tab'] ) || 'pdf' !== $_GET['tab'] ) { return; }
         wp_enqueue_media();
-        wp_enqueue_script( 'ddw-twc-pdf-design', plugins_url( 'assets/germanized-pdf.js', DDW_TWC_FILE ), array( 'media-views' ), DDW_TWC_VERSION, true );
+        wp_enqueue_script( 'ddw-twc-pdf-design', plugins_url( 'assets/germanized-pdf.js', DDW_TWC_FILE ), array( 'media-views' ), DDW_TWC_VERSION . '.' . filemtime( dirname( DDW_TWC_FILE ) . '/assets/germanized-pdf.js' ), true );
     }
 
     /** Return conservative, site-local configuration defaults. @return array */
@@ -217,6 +217,32 @@ final class DDW_TWC_Germanized_PDF {
         } );
     }
 
+    /** Prevent native renderer fallback saves from modifying previewed templates. @param object $source Native template. @return object */
+    private static function readonly_template( object $source ): object {
+        return new class( $source ) extends \Vendidero\StoreaBill\Document\DefaultTemplate {
+            private object $ddw_first_page;
+            /** Read the native data without sharing mutable first-page objects. @param object $source Native template. @return void */
+            public function __construct( object $source ) {
+                $this->ddw_first_page = $this;
+                parent::__construct( $source );
+                if ( $source->has_custom_first_page() ) {
+                    $this->ddw_first_page = new class( $source->get_first_page() ) extends \Vendidero\StoreaBill\Document\FirstPageTemplate {
+                        /** Preview objects never persist. @return false */
+                        public function save() { return false; }
+                        /** Preview objects never delete. @param bool $force_delete Native deletion flag. @return false */
+                        public function delete( $force_delete = false ) { return false; }
+                    };
+                }
+            }
+            /** Return the isolated first-page object. @return object */
+            public function get_first_page() { return $this->ddw_first_page; }
+            /** Preview objects never persist. @return false */
+            public function save() { return false; }
+            /** Preview objects never delete. @param bool $force_delete Native deletion flag. @return false */
+            public function delete( $force_delete = false ) { return false; }
+        };
+    }
+
     /** Handle nonce-protected native copy, preview and apply requests. @return void */
     public static function handle(): void {
         try { self::dispatch(); } catch ( Throwable $error ) {
@@ -231,23 +257,28 @@ final class DDW_TWC_Germanized_PDF {
         $operation = isset( $_POST['operation'] ) && is_string( $_POST['operation'] ) ? sanitize_key( wp_unslash( $_POST['operation'] ) ) : '';
         $id = isset( $_POST['template'] ) && is_scalar( $_POST['template'] ) ? absint( $_POST['template'] ) : 0;
         $revision = isset( $_POST['revision'] ) && is_string( $_POST['revision'] ) ? sanitize_text_field( wp_unslash( $_POST['revision'] ) ) : '';
+        if ( in_array( $operation, array( 'mail', 'from-mail', 'apply' ), true ) && ( ! isset( $_POST['confirmed'] ) || '1' !== $_POST['confirmed'] ) ) {
+            wp_die( esc_html__( 'Confirm which values will be replaced before continuing. No changes were made.', 'tools-for-woocommerce' ), '', array( 'response' => 409 ) );
+        }
         if ( 'mail' === $operation ) {
             $result = self::mail_draft( $revision );
         } elseif ( 'from-mail' === $operation ) {
             $result = self::from_mail( $revision );
-        } elseif ( 'preview' === $operation ) {
+        } elseif ( in_array( $operation, array( 'preview', 'preview-template' ), true ) ) {
             $template = self::template( $id );
             $profile = self::profile();
-            $valid = self::valid_logo( $profile );
+            $valid = 'preview' === $operation ? self::valid_logo( $profile ) : true;
             $renderable = ! is_wp_error( $template ) && is_file( sab_locate_template( str_replace( '_', '-', $template->get_document_type() ) . '/page.php' ) ) && ( 'packing_slip' !== $template->get_document_type() || function_exists( 'wc_stc_get_shipment' ) );
             if ( $renderable && ! is_wp_error( $template ) && ! is_wp_error( $valid ) && DDW_TWC_Commerce::enabled( 'pdf_enabled' ) && hash_equals( self::revision( $id ), $revision ) ) {
                 $preview = sab_get_document_preview( $template->get_document_type(), false );
                 if ( $preview && is_callable( array( $preview, 'set_template' ) ) ) {
-                    $template = clone $template;
-                    self::decorate( $template, $profile );
-                    if ( $template->has_custom_first_page() ) { self::decorate( $template->get_first_page(), $profile ); }
+                    $template = self::readonly_template( $template );
+                    if ( 'preview' === $operation ) {
+                        self::decorate( $template, $profile );
+                        if ( $template->has_custom_first_page() ) { self::decorate( $template->get_first_page(), $profile ); }
+                    }
                     $preview->set_template( $template );
-                    self::$preview_profile = $profile;
+                    self::$preview_profile = 'preview' === $operation ? $profile : null;
                     sab_maybe_define_constant( 'SAB_IS_EDITOR_PREVIEW', false );
                     $result = $preview->preview();
                     if ( ! is_wp_error( $result ) ) { exit; }
@@ -256,7 +287,7 @@ final class DDW_TWC_Germanized_PDF {
             $result = new WP_Error( 'tfwc_pdf_preview', __( 'The PDF preview is unavailable. Save the profile and check that the required native document features and, for packing slips, Shiptastic are enabled.', 'tools-for-woocommerce' ) );
         } else { $result = self::change( $operation, $id, $revision ); }
         if ( is_wp_error( $result ) ) { wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => 409 ) ); }
-        wp_safe_redirect( add_query_arg( array( 'pdf-result' => 'saved', 'pdf-template' => is_int( $result ) ? $result : $id ), self::url() ) );
+        wp_safe_redirect( add_query_arg( array( 'pdf-result' => $operation, 'pdf-template' => is_int( $result ) ? $result : $id ), self::url() ) );
         exit;
     }
 
@@ -295,6 +326,7 @@ final class DDW_TWC_Germanized_PDF {
     /** Render editable configuration even while the Pro dependency is unavailable. @param array $options Current settings. @return void */
     public static function fields( array $options ): void {
         echo '<p>' . esc_html__( 'Shared branding, separate layouts: save logo, colors and typography here. Transfer them deliberately to an email draft or to a native PDF template copy.', 'tools-for-woocommerce' ) . '</p>';
+        self::native_links();
         if ( ! self::available() ) {
             echo '<p role="status"><strong>' . esc_html__( 'PDF actions paused: Germanized Pro 4.3.10+ with StoreaBill 3.7.3+ is required. Profile settings remain editable and are kept.', 'tools-for-woocommerce' ) . '</strong></p>';
         }
@@ -315,42 +347,95 @@ final class DDW_TWC_Germanized_PDF {
         echo '<p class="description">' . esc_html__( 'Only existing logo blocks are updated. Dynamic amounts, addresses, taxes and document fields are preserved. SVG needs a separate PNG/JPEG copy for reliable PDF rendering.', 'tools-for-woocommerce' ) . '</p>';
     }
 
-    /** Render standalone forms after the ordinary settings form, never nested. @return void */
+    /** Show native settings links without changing configuration. @return void */
+    private static function native_links(): void {
+        if ( ! defined( 'WC_GERMANIZED_PRO_ABSPATH' ) || ! current_user_can( 'manage_woocommerce' ) ) { return; }
+        $base = admin_url( 'admin.php?page=wc-settings&tab=germanized-storeabill' );
+        $links = array(
+            array( __( 'Invoice settings', 'tools-for-woocommerce' ), $base ),
+            array( __( 'Cancellation settings', 'tools-for-woocommerce' ), add_query_arg( 'section', 'invoice_cancellations', $base ) ),
+            array( __( 'Packing slip settings', 'tools-for-woocommerce' ), self::settings_url( 'packing_slips', add_query_arg( 'section', 'packing_slips', $base ) ) ),
+        );
+        echo '<nav class="ddw-twc-pdf-links" aria-label="' . esc_attr__( 'Germanized document settings', 'tools-for-woocommerce' ) . '"><strong>' . esc_html__( 'Germanized settings:', 'tools-for-woocommerce' ) . '</strong> ';
+        foreach ( $links as [ $label, $url ] ) { echo '<a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>'; }
+        echo '</nav>';
+    }
+
+    /** Render read-only preview separately from template changes and optional email transfer. @return void */
     public static function actions(): void {
-        if ( isset( $_GET['pdf-result'] ) && 'saved' === $_GET['pdf-result'] ) { echo '<div class="notice notice-success inline" role="status"><p>' . esc_html__( 'Changes saved. Review the draft before publishing.', 'tools-for-woocommerce' ) . '</p></div>'; }
-        echo '<h3>' . esc_html__( 'Review and transfer', 'tools-for-woocommerce' ) . '</h3><p>' . esc_html__( 'Save the profile above first. Create a draft copy, preview it, then apply the saved design. Publish and select the default only in the native editor after checking. Archived PDFs are not regenerated.', 'tools-for-woocommerce' ) . '</p>';
-        if ( class_exists( 'DDW_TWC_Email_Designer', false ) && defined( 'WC_VERSION' ) ) {
-            self::form_start();
-            echo '<input type="hidden" name="revision" value="' . esc_attr( hash( 'sha256', serialize( array( DDW_TWC_Email_Designer::export_state(), self::profile() ) ) ) ) . '">';
-            echo '<button class="button" name="operation" value="mail">' . esc_html__( 'Transfer branding to email draft', 'tools-for-woocommerce' ) . '</button> <button class="button" name="operation" value="from-mail">' . esc_html__( 'Use email branding for this profile', 'tools-for-woocommerce' ) . '</button></form><p class="description">' . esc_html__( 'The published email design stays unchanged. Review and publish the draft in the Email Designer.', 'tools-for-woocommerce' ) . '</p>';
-        }
-        if ( ! self::available() || ! DDW_TWC_Commerce::enabled( 'pdf_enabled' ) ) { return; }
+        $messages = array(
+            'copy' => __( 'A new draft copy was created. The default template is unchanged.', 'tools-for-woocommerce' ),
+            'apply' => __( 'Design saved in this draft copy. It was not published or selected as the default.', 'tools-for-woocommerce' ),
+            'mail' => __( 'Branding copied into the email draft. Published emails are unchanged.', 'tools-for-woocommerce' ),
+            'from-mail' => __( 'Email branding copied into the saved PDF design settings. No PDF template was changed.', 'tools-for-woocommerce' ),
+        );
+        $result = isset( $_GET['pdf-result'] ) && is_string( $_GET['pdf-result'] ) ? sanitize_key( wp_unslash( $_GET['pdf-result'] ) ) : '';
+        if ( isset( $messages[$result] ) ) { echo '<div class="notice notice-success inline" role="status"><p>' . esc_html( $messages[$result] ) . '</p></div>'; }
+        if ( self::available() && DDW_TWC_Commerce::enabled( 'pdf_enabled' ) ) { self::template_actions(); }
+        if ( class_exists( 'DDW_TWC_Email_Designer', false ) && defined( 'WC_VERSION' ) ) { self::branding_actions(); }
+    }
+
+    /** Render a native template picker and the safe preview card. @return void */
+    private static function template_actions(): void {
         $templates = sab_get_document_templates( array( 'invoice', 'invoice_cancellation', 'packing_slip' ), true, array( 'posts_per_page' => 100 ) );
         $requested = isset( $_GET['pdf-template'] ) && is_scalar( $_GET['pdf-template'] ) ? absint( $_GET['pdf-template'] ) : 0;
         $selected_template = null;
-        echo '<form method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '"><input type="hidden" name="page" value="tools-for-woocommerce"><input type="hidden" name="tab" value="pdf"><label for="tfwc-pdf-template">' . esc_html__( 'Document template', 'tools-for-woocommerce' ) . '</label> <select id="tfwc-pdf-template" name="pdf-template">';
+        echo '<section class="ddw-twc-pdf-panel" aria-labelledby="ddw-twc-pdf-view"><div class="ddw-twc-pdf-panel-heading"><h3 id="ddw-twc-pdf-view">' . esc_html__( 'View a PDF', 'tools-for-woocommerce' ) . '</h3><span class="ddw-twc-pdf-readonly">' . esc_html__( 'View only · no changes', 'tools-for-woocommerce' ) . '</span></div><p>' . esc_html__( 'Choose a template to view with sample data. This does not change a template or create an invoice.', 'tools-for-woocommerce' ) . '</p>';
+        echo '<form class="ddw-twc-pdf-picker" method="get" action="' . esc_url( admin_url( 'admin.php' ) ) . '"><input type="hidden" name="page" value="tools-for-woocommerce"><input type="hidden" name="tab" value="pdf"><label for="tfwc-pdf-template">' . esc_html__( 'Document template', 'tools-for-woocommerce' ) . '</label><div><select id="tfwc-pdf-template" name="pdf-template">';
         foreach ( $templates as $template ) {
             if ( ! $template || ! current_user_can( 'edit_post', $template->get_id() ) ) { continue; }
             if ( ! $selected_template || $requested === $template->get_id() ) { $selected_template = $template; }
             echo '<option value="' . esc_attr( $template->get_id() ) . '" ' . selected( $requested, $template->get_id(), false ) . '>' . esc_html( $template->get_title() . ' (#' . $template->get_id() . ')' ) . '</option>';
         }
-        echo '</select> <button class="button">' . esc_html__( 'Select template', 'tools-for-woocommerce' ) . '</button></form>';
-        if ( $selected_template ) {
-            $template = $selected_template;
-            $id = $template->get_id();
-            $owned = (bool) get_post_meta( $id, '_ddw_twc_pdf_source', true );
-            echo '<h4>' . esc_html( $template->get_title() ) . ' · ' . esc_html( 'draft' === $template->get_status() ? __( 'Draft', 'tools-for-woocommerce' ) : __( 'Published', 'tools-for-woocommerce' ) ) . '</h4>';
-            self::form_start();
-            echo '<input type="hidden" name="template" value="' . esc_attr( $id ) . '"><input type="hidden" name="revision" value="' . esc_attr( self::revision( $id ) ) . '">';
-            echo '<button class="button" name="operation" value="copy">' . esc_html__( 'Create draft copy', 'tools-for-woocommerce' ) . '</button> <button class="button" name="operation" value="preview" formtarget="_blank">' . esc_html__( 'Preview saved profile as PDF', 'tools-for-woocommerce' ) . '</button> ';
-            if ( $owned && 'draft' === $template->get_status() ) { echo '<button class="button button-secondary" name="operation" value="apply">' . esc_html__( 'Apply to this draft copy', 'tools-for-woocommerce' ) . '</button> '; }
-            echo '<a href="' . esc_url( $template->get_edit_url() ) . '">' . esc_html__( 'Open native editor', 'tools-for-woocommerce' ) . '</a></form>';
+        echo '</select> <button class="button">' . esc_html__( 'Show selection', 'tools-for-woocommerce' ) . '</button></div><p class="description">' . esc_html__( 'Selecting a template does not activate it or change the default.', 'tools-for-woocommerce' ) . '</p></form>';
+        if ( ! $selected_template ) { echo '<p>' . esc_html__( 'No editable document templates are available. Open the Germanized settings to set up a native template first.', 'tools-for-woocommerce' ) . '</p></section>'; return; }
+        $template = $selected_template;
+        $id = $template->get_id();
+        $owned = (bool) get_post_meta( $id, '_ddw_twc_pdf_source', true );
+        $draft = in_array( $template->get_status(), array( 'draft', 'auto-draft' ), true );
+        echo '<div class="ddw-twc-pdf-selection"><strong>' . esc_html( $template->get_title() ) . '</strong> <span class="ddw-twc-pdf-status">' . esc_html( $draft ? __( 'Draft', 'tools-for-woocommerce' ) : __( 'Published', 'tools-for-woocommerce' ) ) . '</span>';
+        if ( function_exists( 'sab_get_default_document_template' ) ) {
+            $default = sab_get_default_document_template( $template->get_document_type() );
+            if ( $default && ! $draft && $default->get_id() === $id ) { echo ' <span class="ddw-twc-pdf-status">' . esc_html__( 'Default for this document type', 'tools-for-woocommerce' ) . '</span>'; }
         }
+        echo '</div><div class="ddw-twc-pdf-preview-grid"><div><h4>' . esc_html__( 'Saved template', 'tools-for-woocommerce' ) . '</h4><p>' . esc_html__( 'Shows the selected template as saved, with sample data. Opens in a new tab.', 'tools-for-woocommerce' ) . '</p>';
+        self::template_form( $id );
+        echo '<button class="button button-primary" name="operation" value="preview-template" formtarget="_blank">' . esc_html__( 'Open PDF preview ↗', 'tools-for-woocommerce' ) . '</button></form></div><div><h4>' . esc_html__( 'Try the saved TfWC design', 'tools-for-woocommerce' ) . '</h4><p>' . esc_html__( 'Shows how the saved logo, colors and layout above would look on this template. Save changes above first. Nothing is applied to the template.', 'tools-for-woocommerce' ) . '</p>';
+        self::template_form( $id );
+        echo '<button class="button" name="operation" value="preview" formtarget="_blank">' . esc_html__( 'Preview with TfWC design ↗', 'tools-for-woocommerce' ) . '</button></form></div></div></section>';
+        echo '<section class="ddw-twc-pdf-panel" aria-labelledby="ddw-twc-pdf-edit"><h3 id="ddw-twc-pdf-edit">' . esc_html__( 'Create and edit a template copy', 'tools-for-woocommerce' ) . '</h3><p>' . esc_html__( 'Create a new draft copy to make changes. This keeps the selected template and its default assignment unchanged.', 'tools-for-woocommerce' ) . '</p>';
+        self::template_form( $id );
+        echo '<button class="button" name="operation" value="copy">' . esc_html__( 'Create new template copy', 'tools-for-woocommerce' ) . '</button></form>';
+        if ( $owned && 'draft' === $template->get_status() ) {
+            self::template_form( $id );
+            /* translators: %s: Selected draft template title. */
+            $confirm = sprintf( __( 'Replace the logo, colors, font style, page margins and table spacing in the draft "%s" with the saved TfWC design? This changes only this draft copy.', 'tools-for-woocommerce' ), $template->get_title() );
+            echo '<p>' . esc_html__( 'Apply saves the design values above in this draft copy. It does not publish the copy or select it as the default.', 'tools-for-woocommerce' ) . '</p><button class="button" name="operation" value="apply" data-confirm="' . esc_attr( $confirm ) . '">' . esc_html__( 'Apply TfWC design to this draft', 'tools-for-woocommerce' ) . '</button></form>';
+        } else {
+            echo '<p class="description">' . esc_html__( 'To apply TfWC design values, create a draft copy first. Original and published templates are protected here.', 'tools-for-woocommerce' ) . '</p>';
+        }
+        echo '<p><a href="' . esc_url( $template->get_edit_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open Germanized template editor ↗', 'tools-for-woocommerce' ) . '</a></p><p class="description">' . esc_html__( 'The editor opens in a new tab. Changes there take effect when you save them. Publish and choose the default there only after reviewing every page. Archived PDFs are not regenerated.', 'tools-for-woocommerce' ) . '</p></section>';
+    }
+
+    /** Render two explicitly confirmed, optional branding transfers. @return void */
+    private static function branding_actions(): void {
+        $revision = hash( 'sha256', serialize( array( DDW_TWC_Email_Designer::export_state(), self::profile() ) ) );
+        echo '<details class="ddw-twc-pdf-panel ddw-twc-pdf-transfer"><summary>' . esc_html__( 'Optional: share branding with emails', 'tools-for-woocommerce' ) . '</summary><p>' . esc_html__( 'These actions replace saved design values. Email texts, PDF fields and published email designs are not changed.', 'tools-for-woocommerce' ) . '</p><div class="ddw-twc-pdf-preview-grid"><div><h4>' . esc_html__( 'Email design → PDF design settings', 'tools-for-woocommerce' ) . '</h4><p>' . esc_html__( 'Replaces the saved accent color, text color and font style above with the current email design. A locally available PNG/JPEG logo is also copied. No PDF template is changed.', 'tools-for-woocommerce' ) . '</p>';
+        self::form_start();
+        echo '<input type="hidden" name="revision" value="' . esc_attr( $revision ) . '"><button class="button" name="operation" value="from-mail" data-confirm="' . esc_attr__( 'Replace the saved PDF design colors and font style with the current email design? Its logo will also be copied when a local PNG/JPEG is available. Existing PDF templates are not changed.', 'tools-for-woocommerce' ) . '">' . esc_html__( 'Copy email branding to PDF settings', 'tools-for-woocommerce' ) . '</button></form></div><div><h4>' . esc_html__( 'PDF design settings → email draft', 'tools-for-woocommerce' ) . '</h4><p>' . esc_html__( 'Replaces the email draft’s accent color, text color and font style with the saved values above. The selected logo is also copied. Review the result in the Email Designer before publishing.', 'tools-for-woocommerce' ) . '</p>';
+        self::form_start();
+        echo '<input type="hidden" name="revision" value="' . esc_attr( $revision ) . '"><button class="button" name="operation" value="mail" data-confirm="' . esc_attr__( 'Replace the email draft’s colors and font style with the saved PDF design values? The selected logo will also be copied. The published email design is unchanged.', 'tools-for-woocommerce' ) . '">' . esc_html__( 'Copy PDF branding to email draft', 'tools-for-woocommerce' ) . '</button></form><p><a href="' . esc_url( DDW_TWC_Email_Designer::url() ) . '">' . esc_html__( 'Open Email Designer', 'tools-for-woocommerce' ) . '</a></p></div></div><noscript><p>' . esc_html__( 'Enable JavaScript to confirm these changes. Without confirmation, no transfer is performed.', 'tools-for-woocommerce' ) . '</p></noscript></details>';
+    }
+
+    /** Open an authenticated form for a selected native template. @param int $id Template ID. @return void */
+    private static function template_form( int $id ): void {
+        self::form_start();
+        echo '<input type="hidden" name="template" value="' . esc_attr( $id ) . '"><input type="hidden" name="revision" value="' . esc_attr( self::revision( $id ) ) . '">';
     }
 
     /** Open a small CSRF-protected action form. @return void */
     private static function form_start(): void {
-        echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="ddw_twc_pdf_design">';
+        echo '<form class="ddw-twc-pdf-action" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="ddw_twc_pdf_design"><input type="hidden" name="confirmed" value="0">';
         wp_nonce_field( 'ddw_twc_pdf_design' );
     }
 }

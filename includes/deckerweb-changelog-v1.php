@@ -17,6 +17,7 @@ if ( ! class_exists( 'Deckerweb_Changelog_Renderer_V1', false ) ) {
 			$html = '';
 			$categories = [ 'New' => 'new', 'Neu' => 'new', 'Improved' => 'improved', 'Verbessert' => 'improved', 'Fixed' => 'fixed', 'Behoben' => 'fixed', 'Misc' => 'misc', 'Sonstiges' => 'misc' ];
 			foreach ( $releases as $release ) {
+				usort( $release['items'], static fn( $a, $b ) => self::rank( $a ) <=> self::rank( $b ) );
 				$parts = array_map( 'trim', explode( '·', $release['heading'], 2 ) );
 				$html .= '<section class="ddw-changelog-release"><header class="ddw-changelog-version"><h3>' . esc_html( $parts[0] ) . '</h3>' . ( isset( $parts[1] ) ? '<span>' . esc_html( $parts[1] ) . '</span>' : '' ) . '</header><ul class="ddw-changelog-entries">';
 				foreach ( $release['items'] as $item ) {
@@ -28,6 +29,11 @@ if ( ! class_exists( 'Deckerweb_Changelog_Renderer_V1', false ) ) {
 			}
 			return $html;
 		}
+        /** Return the fixed category position; unknown prefixes are miscellaneous. @param string $item Changelog entry. @return int */
+        private static function rank( string $item ): int {
+            $prefix = trim( explode( ':', $item, 2 )[0] );
+            return array( 'New' => 0, 'Neu' => 0, 'Improved' => 1, 'Verbessert' => 1, 'Fixed' => 2, 'Behoben' => 2, 'Misc' => 3, 'Sonstiges' => 3 )[$prefix] ?? 3;
+        }
 		private static function inline( string $text ): string {
 			// Escape first; only literal code spans become fixed markup.
 			return preg_replace( '/`([^`]+)`/', '<code>$1</code>', esc_html( $text ) );

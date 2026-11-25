@@ -66,10 +66,11 @@ Open Modules → Germanized PDF design. The optional integration requires German
 
 Save a shared PNG/JPEG logo, accent and text colors, and a sans-serif or serif style. Choose a clean or accent-rule layout, regular or compact item-table spacing, and 10–30 mm page margins. PDF fonts are bundled locally under their included free license; no external font service is used. Email uses appropriate system-font fallbacks.
 
-1. Save the profile. Create a draft copy of an invoice, cancellation or packing-slip template.
-2. Preview the saved profile as a PDF with native sample data. This is a prospective preview, including changes not yet applied to the copy.
-3. Apply the design to the selected module-created draft. Review all pages and dynamic fields in the native editor and PDF preview.
-4. Publish the copy and select it as default deliberately in Germanized. The module never changes the default automatically.
+1. Choose a document template in **View a PDF**. The selection does not activate it. **Open PDF preview** shows the saved template with sample data in a new tab; no template or real document is changed.
+2. **Preview with TfWC design** is a separate, prospective preview using the design values saved above. Save changed values first. This also does not apply anything to the template.
+3. Under **Create and edit a template copy**, create a new draft copy. On that copy, apply the saved TfWC design only after confirming which values will be replaced.
+4. Open the Germanized editor to review all pages and fields. Publish and select a default there deliberately after checking. The native settings links above open invoice, cancellation and packing-slip configuration directly.
+5. The optional email branding section is initially collapsed. Each transfer explains its direction, destination and replaced values, and requires confirmation. The published email design stays unchanged.
 
 Original and published templates are protected. Existing dynamic blocks are retained; only existing logo blocks are replaced. If a template has no logo block, add one in the native editor. SVG requires a separate PNG/JPEG copy. Inspect first-page variants, long addresses, line items, taxes, discounts and shipping before use. Native editor typography may differ from the final PDF preview.
 

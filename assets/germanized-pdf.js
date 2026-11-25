@@ -1,5 +1,14 @@
 /* Native media selection; profile saving remains a standard nonce-protected form. */
 (() => {
+    document.addEventListener('submit', (event) => {
+        if (!event.target.matches('form.ddw-twc-pdf-action') || event.defaultPrevented) return;
+        const message = event.submitter?.dataset.confirm;
+        if (!message) return;
+        const field = event.target.querySelector('[name="confirmed"]');
+        if (field) field.value = '0';
+        if (!window.confirm(message)) { event.preventDefault(); return; }
+        if (field) field.value = '1';
+    });
     const button = document.getElementById('tfwc-pdf-logo-pick');
     const field = document.getElementById('pdf_logo');
     if (!button || !field || !window.wp?.media) return;

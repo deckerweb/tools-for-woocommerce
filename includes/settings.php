@@ -338,12 +338,12 @@ final class DDW_TWC_Settings {
         $tab = self::requested_tab();
         $modules = array(
             'tidy' => array( __( 'Tidy shop', 'tools-for-woocommerce' ), __( 'Shop admin navigation, promotions and order screens.', 'tools-for-woocommerce' ), null ),
-            'pdf' => array( __( 'Germanized PDF design', 'tools-for-woocommerce' ), __( 'Shared branding and native PDF template copies.', 'tools-for-woocommerce' ), $options['pdf_enabled'] ),
             'quicknav' => array( __( 'Toolbar & QuickNav', 'tools-for-woocommerce' ), __( 'Shop shortcuts and important products in the WordPress toolbar.', 'tools-for-woocommerce' ), $options['quicknav_enabled'] ),
             'offers' => array( __( 'Free offers', 'tools-for-woocommerce' ), __( 'Free shipping, downloads and voluntary support.', 'tools-for-woocommerce' ), 'standard' !== $options['operation_mode'] ),
             'catalog' => array( __( 'Catalog', 'tools-for-woocommerce' ), __( 'Present products and receive enquiries.', 'tools-for-woocommerce' ), $options['catalog_enabled'] ),
             'rules' => array( __( 'Cart Rules', 'tools-for-woocommerce' ), __( 'Quantity and order value limits.', 'tools-for-woocommerce' ), $options['rules_enabled'] ),
             'email' => array( __( 'Email Designer', 'tools-for-woocommerce' ), __( 'Preview preferences and recovery email branding.', 'tools-for-woocommerce' ), null ),
+            'pdf' => array( __( 'Germanized PDF design', 'tools-for-woocommerce' ), __( 'Shared branding and native PDF template copies.', 'tools-for-woocommerce' ), $options['pdf_enabled'] ),
         );
         $tabs = array( 'modules' => __( 'Modules', 'tools-for-woocommerce' ), 'management' => __( 'Management', 'tools-for-woocommerce' ) );
         $current = 'management' === $tab ? 'management' : 'modules';

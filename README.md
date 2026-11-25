@@ -55,6 +55,8 @@ When manually switching to the new plugin folder, previous website settings are 
 
 ## Features and usage
 
+Without permission to use real orders, the email preview uses complete sample data. When real order data is enabled, it shows the selected order’s available names, addresses and item details. Missing required address fields are identified outside the email preview. Order data remains unchanged, and these notices are not sent to customers.
+
 ### Tidy shop
 
 Three new, off-by-default switches control the WordPress.com user column, supported Jetpack promotions including the user-list tooltip, and new site registrations, account links and reconnections. Stored connections are neither disconnected nor deleted. Existing services remain connected; this is not a global network blocker. WooPayments and other dependent services may require connection access for setup or reconnection. Security and connection errors remain visible. The separate WooCommerce.com update connection is unaffected.

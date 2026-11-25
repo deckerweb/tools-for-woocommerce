@@ -183,14 +183,12 @@ final class DDW_TWC_Admin_Menu {
     public static function catalog( array $menu, array $submenu ): array {
         $roots = array_column( $menu, null, 2 ); $entries = array();
         foreach ( self::managed_parents( $menu ) as $parent ) {
-            $root_label = $layout[self::entry_id( self::url( $parent, $parent ) )]['label'] ?? '';
-            if ( '' !== $root_label ) { foreach ( $menu as &$top ) { if ( $top[2] === $parent ) { $top[0] = esc_html( $root_label ); } } unset( $top ); }
             if ( ! isset( $roots[$parent] ) || ! current_user_can( $roots[$parent][1] ) ) { continue; }
             $rows = $submenu[$parent] ?? array();
             if ( self::CORE !== $parent && ( ! $rows || ! in_array( $parent, array_column( $rows, 2 ), true ) ) ) { array_unshift( $rows, $roots[$parent] ); }
             foreach ( $rows as $row ) {
                 if ( ! current_user_can( $row[1] ) ) { continue; }
-                $label = wp_strip_all_tags( html_entity_decode( preg_replace( '~<span[^>]+class=[^>]*(?:awaiting-mod|update-plugins|count-)[^>]*>.*?</span>~is', '', $row[0] ), ENT_QUOTES, 'UTF-8' ) );
+                $label = wp_strip_all_tags( html_entity_decode( preg_replace( '~<span[^>]+class=[^>]*(?:awaiting-mod|update-plugins|count-)[^>]*>.*?</span>~is', '', (string) ( $row[0] ?? '' ) ), ENT_QUOTES, 'UTF-8' ) );
                 if ( '' === trim( $label ) ) { continue; }
                 $url = self::url( $row[2], $parent ); $id = self::entry_id( $url );
                 if ( isset( $entries[$id] ) ) { continue; }

@@ -55,6 +55,8 @@ Beim manuellen Wechsel auf den neuen Pluginordner werden vorhandene alte Website
 
 ## Funktionen und Bedienung
 
+Die Mailvorschau verwendet ohne Freigabe vollständige Musterdaten. Mit „Echte Bestelldaten verwenden“ zeigt sie die vorhandenen Namen, Anschriften und Positionsangaben der ausgewählten Bestellung. Fehlende Pflichtangaben zur Anschrift werden außerhalb der Mailvorschau benannt; Bestelldaten bleiben unverändert. Diese Hinweise werden nicht an Kunden versendet.
+
 ### Aufgeräumter Shop
 
 Drei neue, standardmäßig ausgeschaltete Schalter steuern die WordPress.com-Benutzerspalte, unterstützte Jetpack-Werbung samt Tooltip sowie neue Website-Registrierungen, Kontoverknüpfungen und Wiederverbindungen. Gespeicherte Verbindungen werden nicht getrennt oder gelöscht. Bestehende Dienste bleiben verbunden; die Sperre ist kein globaler Netzwerkblocker. WooPayments und andere abhängige Dienste können zur Einrichtung oder Wiederverbindung eine Freigabe benötigen. Sicherheits- und Verbindungsfehler bleiben sichtbar. Die separate WooCommerce.com-Updateverbindung bleibt unberührt.

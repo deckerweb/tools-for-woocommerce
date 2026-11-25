@@ -125,3 +125,7 @@ With split menus, Shop and Management are separate drop areas. Drag a handle acr
 Use Rename to enter a custom label (up to 80 characters). It applies only to the left admin menu; page titles and the toolbar stay unchanged. The original name remains visible inside the rename area. Use original name clears the field. Changes apply only after Save shop menus. Restore standard layout also removes custom labels.
 
 Reports grouped under Analytics follow the main Analytics entry into Shop or Management. Grouping does not change its destination area.
+
+### Order data and address notices in email previews
+
+Without saved permission to use real orders, previews use complete fictional names and addresses. Once enabled, users with the required permissions see the selected order’s available names, addresses and item/variation details. Missing required address fields are listed by name outside the email. These editor notices are not included in customer emails. Missing order values are neither filled in nor changed. Preview links remain inactive; preview requests do not send emails.

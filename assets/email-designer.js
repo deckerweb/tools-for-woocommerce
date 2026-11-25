@@ -278,6 +278,10 @@
     const orderBar = node('div', '', preview);
     orderBar.className = 'ddw-twc-email-bar';
     const context = node('strong', '', orderBar);
+    const addressWarnings = node('div', '', preview);
+    addressWarnings.className = 'notice notice-warning inline hidden';
+    addressWarnings.setAttribute('role', 'status');
+    addressWarnings.hidden = true;
     async function enablePreviewOption(key, trigger, update) {
         trigger.disabled = true;
         try {
@@ -1078,6 +1082,21 @@
         try {
             const result = await api('/preview', payload());
             if (current !== sequence) return;
+            addressWarnings.replaceChildren();
+            const addressLabels = {
+                first_name: t('First name', 'Vorname'), last_name: t('Last name', 'Nachname'),
+                address_1: t('Street and house number', 'Straße und Hausnummer'), city: t('City', 'Ort'),
+                postcode: t('Postcode', 'Postleitzahl'), country: t('Country', 'Land'), state: t('State', 'Bundesland')
+            };
+            for (const [type, fields] of Object.entries(result.addressGaps || {})) {
+                if (!Array.isArray(fields) || !fields.length) continue;
+                const message = type === 'shipping'
+                    ? t('The delivery address is missing or incomplete in this order.', 'Die Lieferanschrift fehlt in dieser Bestellung oder ist unvollständig.')
+                    : t('The billing address is missing or incomplete in this order.', 'Die Rechnungsanschrift fehlt in dieser Bestellung oder ist unvollständig.');
+                node('p', message + ' ' + t('Missing: ', 'Fehlende Angaben: ') + fields.map(key => addressLabels[key] || key).join(', '), addressWarnings);
+            }
+            addressWarnings.hidden = !addressWarnings.childElementCount;
+            addressWarnings.classList.toggle('hidden', addressWarnings.hidden);
             const sample = result.context;
             context.textContent = sample ? [sample.name, '#' + sample.number, sample.position + ' / ' + sample.count].filter(Boolean).join(' · ') : t('Sample data', 'Beispieldaten');
             newer.disabled = !sample || sample.position <= 1;
@@ -1115,6 +1134,9 @@
             }
         } catch (error) {
             if (current !== sequence) return;
+            addressWarnings.replaceChildren();
+            addressWarnings.hidden = true;
+            addressWarnings.classList.add('hidden');
             context.textContent = error.message || t('Preview unavailable.', 'Vorschau nicht verfügbar.');
             senderLine.hidden = true;
             images.hidden = imageNote.hidden = true;

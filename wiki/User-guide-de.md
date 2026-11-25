@@ -125,3 +125,7 @@ Bei aktivierter Menüaufteilung bilden Shop und Verwaltung getrennte Bereiche. A
 Unter Umbenennen einen eigenen Namen (bis 80 Zeichen) eingeben. Er gilt ausschließlich für das linke Admin-Menü, nicht für Seitentitel oder die Toolbar. Der Originalname bleibt im Umbenennungsbereich sichtbar. Originalname verwenden leert das Feld. Alle Änderungen werden erst mit Shop-Menüs speichern wirksam. Standardbelegung wiederherstellen entfernt auch eigene Namen.
 
 Unter Analysen gebündelte Berichte folgen dem Analysen-Haupteintrag in Shop oder Verwaltung. Die Bündelung ändert nicht dessen Bereich.
+
+### Bestelldaten und Adresshinweise in der Mailvorschau
+
+Ohne die gespeicherte Freigabe echter Bestelldaten verwendet die Vorschau vollständige fiktive Musternamen und Musteranschriften. Nach Freigabe zeigt sie bei ausreichender Berechtigung die vorhandenen Namen, Anschriften und Positions-/Variantenangaben der gewählten Bestellung. Fehlende erforderliche Adressfelder werden mit Feldnamen außerhalb der E-Mail angezeigt. Diese Editorhinweise erscheinen nicht in Kundenmails. Fehlende Bestelldaten werden weder ergänzt noch verändert. Die Vorschau-Links bleiben inaktiv; die Vorschau versendet keine E-Mail.

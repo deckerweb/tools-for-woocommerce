@@ -10,6 +10,7 @@ $submenu=['woocommerce'=>[['Orders','edit_shop_orders','edit.php?post_type=shop_
 try{
  $cat=DDW_TWC_Admin_Menu::catalog($menu,$submenu);
  menu_check(count($cat)===7,'Only shop-scoped entries collected');
+ $blank=$submenu;$blank['woocommerce'][]=[null,'manage_woocommerce','blank-fixture'];menu_check(count(DDW_TWC_Admin_Menu::catalog($menu,$blank))===7,'Empty native menu labels ignored without PHP deprecation');
  $status=DDW_TWC_Admin_Menu::entry_id('admin.php?page=wc-status');$orders=DDW_TWC_Admin_Menu::entry_id('edit.php?post_type=shop_order');$extra=DDW_TWC_Admin_Menu::entry_id('admin.php?page=vendor-extra');$settings=DDW_TWC_Admin_Menu::entry_id('admin.php?page=tools-for-woocommerce');
  menu_check(isset($cat[$extra]),'Unknown extension inside WooCommerce included');
  menu_check(DDW_TWC_Admin_Menu::entry_id('admin.php?page=wc-orders')===$orders,'Order placement survives HPOS switch');

@@ -444,10 +444,12 @@ final class DDW_TWC_Email_Designer {
             return $args;
         };
         add_filter( 'woocommerce_email_order_items_args', $items );
+        add_filter( 'woocommerce_gzd_email_title', array( self::class, 'salutation_spacing' ) );
         $buffer_level = ob_get_level();
         try {
             $body = $email->get_content_html();
         } finally {
+            remove_filter( 'woocommerce_gzd_email_title', array( self::class, 'salutation_spacing' ) );
             remove_filter( 'woocommerce_email_order_items_args', $items );
             while ( ob_get_level() > $buffer_level ) { ob_end_clean(); }
             foreach ( $domains as $domain ) { remove_filter( 'gettext_' . $domain, $copy, 20 ); }
@@ -460,6 +462,16 @@ final class DDW_TWC_Email_Designer {
         $extra = self::rich( $fields['extra'] ?? '', $values, $warnings );
         $html = self::layout( $body . $extra, $heading, $design, $values, $warnings );
         return array( 'subject' => sanitize_text_field( $subject ), 'heading' => $heading, 'html' => $html, 'unresolved' => array_values( array_unique( $warnings['missing'] ) ), 'resolved' => $warnings['resolved'] );
+    }
+
+    /**
+     * Remove a dangling space before the salutation comma after an empty name part.
+     *
+     * @param string $title Native Germanized salutation after placeholder replacement.
+     * @return string Salutation with its comma directly after the last populated name.
+     */
+    public static function salutation_spacing( string $title ): string {
+        return preg_replace( '/[\\p{Z}\\t ]+,/u', ',', $title ) ?? $title;
     }
 
     /** Remove a repeated title from an embedded template, preserving unrelated section headings. */
@@ -809,6 +821,47 @@ final class DDW_TWC_Email_Designer {
         return ! str_starts_with( $id, 'WC_Email_TfWC_GZD_' ) && ! in_array( $id, array( 'WC_Email_Customer_New_Account', 'WC_Email_Customer_Reset_Password', 'WC_Email_Admin_Payment_Gateway_Enabled', self::VERIFY_ID ), true );
     }
 
+    /**
+     * Supply complete fictional contact data for native WooCommerce demo previews.
+     *
+     * @param array $address Native sample address, retained for unrecognised fields.
+     * @return array Complete sample address without any customer identity.
+     */
+    public static function sample_address( array $address ): array {
+        $german = str_starts_with( determine_locale(), 'de' );
+        return array_replace( $address, array(
+            'first_name' => $german ? 'Erika' : 'Alex',
+            'last_name' => $german ? 'Musterfrau' : 'Example',
+            'company' => $german ? 'Musterfirma' : 'Example Company',
+            'address_1' => $german ? 'Musterstraße 12' : '123 Example Street',
+            'address_2' => '', 'postcode' => '12345',
+            'city' => $german ? 'Musterstadt' : 'Example City',
+            'country' => $german ? 'DE' : 'US', 'state' => $german ? '' : 'NY',
+            'email' => 'preview@example.invalid', 'phone' => '',
+        ) );
+    }
+
+    /**
+     * Identify missing required address fields without changing order data.
+     *
+     * @param WC_Order $order Explicitly authorised preview order.
+     * @return array Address types mapped to missing native required field names.
+     */
+    private static function preview_address_gaps( WC_Order $order ): array {
+        $gaps = array();
+        $types = array( 'billing' );
+        if ( ! wc_ship_to_billing_address_only() && $order->needs_shipping_address() ) { $types[] = 'shipping'; }
+        foreach ( $types as $type ) {
+            $address = $order->get_address( $type );
+            $country = $address['country'] ?? '';
+            $fields = WC()->countries->get_address_fields( $country ?: WC()->countries->get_base_country(), $type . '_' );
+            foreach ( array( 'first_name', 'last_name', 'address_1', 'city', 'postcode', 'country', 'state' ) as $key ) {
+                if ( ! empty( $fields[$type . '_' . $key]['required'] ) && '' === trim( (string) ( $address[$key] ?? '' ) ) ) { $gaps[$type][] = $key; }
+            }
+        }
+        return $gaps;
+    }
+
     private static function sample( WP_REST_Request $request, bool $demo ): array|WP_Error {
         $id = $request->get_param( 'email' );
         if ( 'tfwc_recovery_sample' === $id && class_exists( 'Cartflows_Ca_Email_Templates', false ) && strlen( (string) $request->get_body() ) <= 524288 ) {
@@ -830,7 +883,7 @@ final class DDW_TWC_Email_Designer {
         $position = min( 99, max( 0, (int) $request->get_param( 'position' ) ) );
         $count = 0;
         $order = null;
-        if ( ! $demo && true === $request->get_param( 'realOrder' ) && self::uses_order( $id ) && current_user_can( 'edit_shop_orders' ) ) {
+        if ( ! $demo && true === $request->get_param( 'realOrder' ) && DDW_TWC_Commerce::enabled( 'preview_real_orders' ) && self::uses_order( $id ) && current_user_can( 'edit_shop_orders' ) ) {
             $number = $request->get_param( 'orderNumber' );
             if ( is_string( $number ) && '' !== trim( $number ) ) {
                 $number = sanitize_text_field( substr( trim( $number ), 0, 80 ) );
@@ -857,23 +910,14 @@ final class DDW_TWC_Email_Designer {
         }
         $preview = \Automattic\WooCommerce\Internal\Admin\EmailPreview\EmailPreview::instance();
         $preview_mode = static fn() => true;
-        $mask_item_meta = static fn( $meta, $item ) => $item instanceof WC_Order_Item_Product ? array() : $meta;
+        if ( ! $order ) { add_filter( 'woocommerce_email_preview_dummy_address', array( self::class, 'sample_address' ) ); }
         try {
             $preview->set_email_type( get_class( $emails[ $id ] ) );
             $email = clone $preview->get_email();
             if ( $order ) {
                 add_filter( 'woocommerce_is_email_preview', $preview_mode );
-                add_filter( 'woocommerce_order_item_get_formatted_meta_data', $mask_item_meta, PHP_INT_MAX, 2 );
-                $masked = clone $order;
-                $masked->set_customer_note( '' );
-                foreach ( array( 'billing', 'shipping' ) as $address_type ) {
-                    $address = $masked->get_address( $address_type );
-                    foreach ( array( 'last_name', 'email', 'phone', 'company', 'address_1', 'address_2', 'postcode', 'city' ) as $field ) {
-                        if ( array_key_exists( $field, $address ) ) { $address[ $field ] = ''; }
-                    }
-                    $masked->set_address( $address, $address_type );
-                }
-                $email->set_object( $masked );
+                // An explicitly authorised preview retains the complete order data on a separate object.
+                $email->set_object( clone $order );
                 $email->placeholders['{order_number}'] = $order->get_order_number();
                 $email->placeholders['{order_date}'] = $order->get_date_created() ? wc_format_datetime( $order->get_date_created() ) : '';
             } else {
@@ -895,8 +939,10 @@ final class DDW_TWC_Email_Designer {
         } finally {
             if ( $order ) {
                 remove_filter( 'woocommerce_is_email_preview', $preview_mode );
-                remove_filter( 'woocommerce_order_item_get_formatted_meta_data', $mask_item_meta, PHP_INT_MAX );
-            } else { $preview->clean_up_filters(); }
+            } else {
+                $preview->clean_up_filters();
+                remove_filter( 'woocommerce_email_preview_dummy_address', array( self::class, 'sample_address' ) );
+            }
         }
         // Previews and test emails have inert links, including download and reset URLs.
         $html = new WP_HTML_Tag_Processor( $out['html'] );
@@ -904,6 +950,7 @@ final class DDW_TWC_Email_Designer {
         $out['html'] = $html->get_updated_html();
         $out['copy'] = array_filter( $strings, static fn( $source ) => ! str_contains( (string) $source, '<' ), ARRAY_FILTER_USE_KEY );
         $out['sender'] = self::sender( $email );
+        $out['addressGaps'] = $order ? self::preview_address_gaps( $order ) : array();
         $out['context'] = $order ? array( 'name' => $order->get_billing_first_name(), 'number' => $order->get_order_number(), 'position' => $position + 1, 'count' => $count ) : null;
         return $out;
     }

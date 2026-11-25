@@ -299,3 +299,14 @@
 #tfwc-menu-preview { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
 #tfwc-menu-preview section { padding:16px; border:1px solid #c3c4c7; border-radius:8px; background:#fff; }#tfwc-menu-preview h3 { margin-top:0; }
 #tfwc-menu-preview li { padding:5px 0; }#tfwc-menu-preview section:last-child { background:#f6f7f7; }.tfwc-grouped-preview { color:#646970; font-size:12px; }
+/* Shop menu editor: explicit destinations and visible ordering feedback. */
+.tfwc-menu-table { overflow:visible; }.tfwc-menu-scroll { overflow-x:auto; }
+.tfwc-menu-zone { margin:24px 0; padding:18px; border:1px solid #b6bec7; border-top:4px solid #64778a; border-radius:8px; background:#fff; }
+.tfwc-menu-zone[data-zone="management"] { border-top-color:#876d4a; }.tfwc-menu-zone[data-zone="hidden"] { border-top-color:#757575; background:#f0f0f1; }
+.tfwc-menu-zone h2 { margin:0 0 8px; }.tfwc-menu-zone > summary { font-size:18px; font-weight:600; cursor:pointer; }
+.tfwc-menu-table tr[data-entry] > td { background:#fff; }.tfwc-menu-table tr.tfwc-menu-stripe > td { background:#e3e9ee; }
+.tfwc-menu-table tr[data-entry]:hover > td,.tfwc-menu-table tr[data-entry]:focus-within > td { background:#cddfeb; }
+.tfwc-drag-handle { display:inline-block; margin-right:10px; padding:8px; font-size:25px; cursor:grab; color:#465668; user-select:none; }
+.tfwc-menu-table tr.is-dragging { opacity:.5; }.tfwc-menu-table tr.is-drop-before > td { border-top:4px solid var(--ddw-twc-accent,#2271b1); }.tfwc-menu-table tr.is-drop-after > td { border-bottom:4px solid var(--ddw-twc-accent,#2271b1); }
+.tfwc-menu-zone.is-drop-zone { outline:3px dashed #2271b1; outline-offset:2px; }.tfwc-menu-empty { padding:22px; border:2px dashed #8c8f94; text-align:center; }
+.tfwc-menu-empty[hidden] { display:none; }.tfwc-menu-rename { margin-top:8px; }.tfwc-menu-rename summary { cursor:pointer; color:#2271b1; }.tfwc-menu-rename label { display:block; margin:10px 0; }.tfwc-menu-rename input { display:block; width:100%; max-width:260px; }.tfwc-menu-table td:first-child { min-width:220px; }

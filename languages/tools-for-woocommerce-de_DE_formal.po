@@ -2268,3 +2268,39 @@ msgstr "Durch Optionen in „Aufgeräumter Shop“ unterdrückt:"
 #: includes/admin-menu.php includes/system-navigation.php includes/settings.php
 msgid "Change those options to include these entries in the menu editor."
 msgstr "Diese Optionen ändern, um die Einträge in die Menüverwaltung aufzunehmen."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Daily shop work. Drag entries here to add them to the Shop menu."
+msgstr "Tägliche Shop-Arbeit. Menüpunkte hierher ziehen, um sie dem Shop-Menü zuzuordnen."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Configuration and administration. Drag entries across the divider to move them here."
+msgstr "Einstellungen und Verwaltung. Menüpunkte über die Trennlinie hierher verschieben."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Not shown in the admin menu. Direct links remain available."
+msgstr "Im Admin-Menü ausgeblendet. Direkte Links bleiben erreichbar."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Drop a menu entry here."
+msgstr "Menüpunkt hier ablegen."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Rename"
+msgstr "Umbenennen"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Name in the left admin menu only"
+msgstr "Name nur im linken Admin-Menü"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Use original name"
+msgstr "Originalname verwenden"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Page titles and toolbar labels stay unchanged. Leave empty to use the original name."
+msgstr "Seitentitel und Toolbar-Beschriftungen bleiben unverändert. Leer lassen, um den Originalnamen zu verwenden."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Drag to move"
+msgstr "Zum Verschieben ziehen"

@@ -2270,3 +2270,39 @@ msgstr ""
 #: includes/admin-menu.php includes/system-navigation.php includes/settings.php
 msgid "Change those options to include these entries in the menu editor."
 msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Daily shop work. Drag entries here to add them to the Shop menu."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Configuration and administration. Drag entries across the divider to move them here."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Not shown in the admin menu. Direct links remain available."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Drop a menu entry here."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Rename"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Name in the left admin menu only"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Use original name"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Page titles and toolbar labels stay unchanged. Leave empty to use the original name."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Drag to move"
+msgstr ""

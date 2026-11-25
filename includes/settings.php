@@ -165,6 +165,7 @@ final class DDW_TWC_Settings {
         foreach ( array_slice( is_array( $value ) ? $value : array(), 0, 500, true ) as $id => $entry ) {
             if ( ! is_string( $id ) || ! preg_match( '/^[a-f0-9]{64}$/D', $id ) || ! is_array( $entry ) || ! in_array( $entry['area'] ?? '', array( 'shop', 'management', 'hidden', 'grouped' ), true ) ) { continue; }
             $out[$id] = array( 'area' => $entry['area'], 'order' => min( 10000, absint( $entry['order'] ?? 0 ) ), 'home' => in_array( $entry['home'] ?? '', array( 'shop', 'management', 'grouped' ), true ) ? $entry['home'] : ( 'hidden' === $entry['area'] ? 'management' : $entry['area'] ) );
+            if ( isset( $entry['label'] ) && is_string( $entry['label'] ) ) { $label = mb_substr( sanitize_text_field( $entry['label'] ), 0, 80 ); if ( '' !== $label ) { $out[$id]['label'] = $label; } }
         }
         return $out;
     }

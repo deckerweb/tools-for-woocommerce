@@ -26,9 +26,9 @@
 #tfwc-customer-detail > a { display:inline-block; margin:6px 0 12px; }
 #tfwc-customer-detail > .tfwc-customer-badge { display:block; width:fit-content; margin:10px 0; }
 /* Consistent alternating rows, focus feedback and non-color type labels. */
-#tfwc-customers table tbody tr:nth-child(odd) { background:#f0f3f5; }
+#tfwc-customers table tbody tr:nth-child(odd) { background:#e3e9ee; }
 #tfwc-customers table tbody tr:nth-child(even) { background:#fff; }
-#tfwc-customers table tbody tr:hover,#tfwc-customers table tbody tr:focus-within { background:#e4edf5; }
+#tfwc-customers table tbody tr:hover,#tfwc-customers table tbody tr:focus-within { background:#cddfeb; }
 #tfwc-customers table tbody tr.is-selected { box-shadow:inset 3px 0 0 var(--wp-admin-theme-color,#2271b1); }
 #tfwc-customers .tfwc-customer-badge.is-account { background:#e5eff8; color:#214d70; }
 #tfwc-customers .tfwc-customer-badge.is-guest { background:#f4ecdc; color:#655025; }
@@ -41,9 +41,9 @@
 .tfwc-customer-contacts { display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 10px; margin:18px 0; }
 .tfwc-customer-contacts dt { font-weight:600; }.tfwc-customer-contacts dd { margin:0; overflow-wrap:anywhere; }
 .tfwc-customer-orders .tfwc-customer-order { padding:12px; }
-.tfwc-customer-orders .tfwc-customer-order:nth-child(odd) { background:#f0f3f5; }
+.tfwc-customer-orders .tfwc-customer-order:nth-child(odd) { background:#e3e9ee; }
 .tfwc-customer-orders .tfwc-customer-order:nth-child(even) { background:#fff; }
-.tfwc-customer-orders .tfwc-customer-order:hover,.tfwc-customer-orders .tfwc-customer-order:focus-within { background:#e4edf5; }
+.tfwc-customer-orders .tfwc-customer-order:hover,.tfwc-customer-orders .tfwc-customer-order:focus-within { background:#cddfeb; }
 #tfwc-customer-detail .tfwc-address-editor fieldset { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 12px; }
 #tfwc-customer-detail .tfwc-address-editor label { grid-column:1/-1; }
 #tfwc-customer-detail .tfwc-address-editor label[data-field=first_name],#tfwc-customer-detail .tfwc-address-editor label[data-field=last_name],#tfwc-customer-detail .tfwc-address-editor label[data-field=postcode],#tfwc-customer-detail .tfwc-address-editor label[data-field=city] { grid-column:auto; }

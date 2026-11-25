@@ -2048,3 +2048,225 @@ msgstr ""
 #: includes/customers.php includes/quicknav.php includes/settings-map.php
 msgid "Symbols identify the source of each settings card. Standard cards may also contain settings added by extensions."
 msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Shop menus"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Arrange or hide WooCommerce menu entries, with or without split menus."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Configure shop menus"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Show System & Diagnostics (administrators only)"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "System & Diagnostics"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "System report, tools, logs and scheduled actions. Administrators only."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Filtered views"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Past-due"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Compact customer details, addresses and order links."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Tools for WooCommerce settings and shop tools."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Settings provided by the Germanized extension."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Shipment management and shipping documents."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "PDF invoice and packing slip settings."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Checkout funnels or cart recovery emails."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "System & Diagnostics: reports, tools, logs and scheduled actions."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Original WooCommerce customer report; registered names link to user profiles."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Native shop administration. Original permissions remain in force."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Extension in a WooCommerce menu"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Registered by an extension. The original destination and permissions are retained."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "You cannot configure shop menus."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Hidden"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Grouped under Analytics"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Show"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Original shop menus"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Restore the standard shop menu layout? Custom assignments, order and hidden entries will be reset."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Menu order updated."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "The shop menu settings changed. Reload before saving again."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "The menu layout could not be saved."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Shop menus saved."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Applies to this site for all users. Original page permissions remain in force. Hidden pages remain reachable by direct links and QuickNav."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Drag entries or use Up and Down. Without split menus, entries stay in their original menus; visibility and order still apply. Assignments are remembered when switching modes."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Menu entry"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Source and purpose"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Placement"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "New entry"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+#. translators: %s: Menu entry name.
+msgid "Move up: %s"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+#. translators: %s: Menu entry name.
+msgid "Move down: %s"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Preview only. The menu changes after saving. New entries use the standard placement; unavailable entries keep their saved preferences."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Save shop menus"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Restore standard layout"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Shop"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "WooCommerce Analytics"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Statistical report, separate from the operational shop screens."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "System status"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Tools"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Logs"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "The submitted menu form is incomplete. Reload and try again."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Preview"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Menu order"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Original menu:"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Marketplace"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Marketing"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Payments"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Suppressed by Tidy shop options:"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Change those options to include these entries in the menu editor."
+msgstr ""

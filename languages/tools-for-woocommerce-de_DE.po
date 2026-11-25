@@ -2046,3 +2046,225 @@ msgstr "Erweiterung / Add-on"
 #: includes/customers.php includes/quicknav.php includes/settings-map.php
 msgid "Symbols identify the source of each settings card. Standard cards may also contain settings added by extensions."
 msgstr "Die Symbole kennzeichnen die Herkunft jeder Einstellungs-Card. Standard-Cards können auch Einstellungen von Erweiterungen enthalten."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Shop menus"
+msgstr "Shop-Menüs"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Arrange or hide WooCommerce menu entries, with or without split menus."
+msgstr "WooCommerce-Menüpunkte anordnen oder ausblenden, mit oder ohne Menüaufteilung."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Configure shop menus"
+msgstr "Shop-Menüs konfigurieren"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Show System & Diagnostics (administrators only)"
+msgstr "System & Diagnose anzeigen (nur Administratoren)"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "System & Diagnostics"
+msgstr "System & Diagnose"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "System report, tools, logs and scheduled actions. Administrators only."
+msgstr "Systembericht, Werkzeuge, Protokolle und geplante Aktionen. Nur für Administratoren."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Filtered views"
+msgstr "Gefilterte Ansichten"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Past-due"
+msgstr "Überfällig"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Compact customer details, addresses and order links."
+msgstr "Kompakte Kundendetails, Adressen und Bestellverknüpfungen."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Tools for WooCommerce settings and shop tools."
+msgstr "Einstellungen und Shop-Werkzeuge von Tools for WooCommerce."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Settings provided by the Germanized extension."
+msgstr "Einstellungen der Erweiterung Germanized."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Shipment management and shipping documents."
+msgstr "Sendungsverwaltung und Versanddokumente."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "PDF invoice and packing slip settings."
+msgstr "Einstellungen für PDF-Rechnungen und Lieferscheine."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Checkout funnels or cart recovery emails."
+msgstr "Checkout-Funnels oder Warenkorb-Erinnerungsmails."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "System & Diagnostics: reports, tools, logs and scheduled actions."
+msgstr "System & Diagnose: Berichte, Werkzeuge, Protokolle und geplante Aktionen."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Original WooCommerce customer report; registered names link to user profiles."
+msgstr "Ursprünglicher WooCommerce-Kundenbericht; registrierte Namen verlinken auf Benutzerprofile."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Native shop administration. Original permissions remain in force."
+msgstr "Native Shop-Verwaltung. Die ursprünglichen Berechtigungen bleiben erhalten."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Extension in a WooCommerce menu"
+msgstr "Erweiterung im WooCommerce-Menü"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Registered by an extension. The original destination and permissions are retained."
+msgstr "Von einer Erweiterung registriert. Das ursprüngliche Ziel und die Berechtigungen bleiben erhalten."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "You cannot configure shop menus."
+msgstr "Kein Zugriff auf die Shop-Menükonfiguration."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Grouped under Analytics"
+msgstr "Unter Analysen gebündelt"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Show"
+msgstr "Anzeigen"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Original shop menus"
+msgstr "Ursprüngliche Shop-Menüs"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Restore the standard shop menu layout? Custom assignments, order and hidden entries will be reset."
+msgstr "Standardbelegung der Shop-Menüs wiederherstellen? Eigene Zuordnungen, Reihenfolge und ausgeblendete Einträge werden zurückgesetzt."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Menu order updated."
+msgstr "Menüreihenfolge aktualisiert."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "The shop menu settings changed. Reload before saving again."
+msgstr "Die Shop-Menüeinstellungen wurden zwischenzeitlich geändert. Vor erneutem Speichern die Seite neu laden."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "The menu layout could not be saved."
+msgstr "Die Menübelegung konnte nicht gespeichert werden."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Shop menus saved."
+msgstr "Shop-Menüs gespeichert."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Applies to this site for all users. Original page permissions remain in force. Hidden pages remain reachable by direct links and QuickNav."
+msgstr "Gilt für alle Benutzer dieser Website. Die ursprünglichen Seitenberechtigungen bleiben erhalten. Ausgeblendete Seiten sind weiterhin über direkte Links und QuickNav erreichbar."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Drag entries or use Up and Down. Without split menus, entries stay in their original menus; visibility and order still apply. Assignments are remembered when switching modes."
+msgstr "Einträge ziehen oder die Pfeiltasten verwenden. Ohne Menüaufteilung bleiben Einträge in ihren ursprünglichen Menüs; Sichtbarkeit und Reihenfolge gelten weiterhin. Zuordnungen bleiben beim Moduswechsel erhalten."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Menu entry"
+msgstr "Menüpunkt"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Source and purpose"
+msgstr "Herkunft und Zweck"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Placement"
+msgstr "Zuordnung"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "New entry"
+msgstr "Neuer Eintrag"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+#. translators: %s: Menu entry name.
+msgid "Move up: %s"
+msgstr "Nach oben: %s"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+#. translators: %s: Menu entry name.
+msgid "Move down: %s"
+msgstr "Nach unten: %s"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Preview only. The menu changes after saving. New entries use the standard placement; unavailable entries keep their saved preferences."
+msgstr "Nur Vorschau. Das Menü ändert sich erst nach dem Speichern. Neue Einträge erhalten die Standardzuordnung; nicht verfügbare Einträge behalten ihre gespeicherten Vorgaben."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Save shop menus"
+msgstr "Shop-Menüs speichern"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Restore standard layout"
+msgstr "Standardbelegung wiederherstellen"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Shop"
+msgstr "Shop"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "WooCommerce Analytics"
+msgstr "WooCommerce · Analysen"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Statistical report, separate from the operational shop screens."
+msgstr "Statistischer Bericht, getrennt von der operativen Shop-Verwaltung."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "System status"
+msgstr "Systemstatus"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Tools"
+msgstr "Werkzeuge"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Logs"
+msgstr "Protokolle"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "The submitted menu form is incomplete. Reload and try again."
+msgstr "Das übermittelte Menüformular ist unvollständig. Die Seite neu laden und erneut versuchen."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Preview"
+msgstr "Vorschau"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Menu order"
+msgstr "Reihenfolge"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Original menu:"
+msgstr "Ursprüngliches Menü:"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Marketplace"
+msgstr "Marktplatz"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Marketing"
+msgstr "Marketing"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Payments"
+msgstr "Zahlungen"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Suppressed by Tidy shop options:"
+msgstr "Durch Optionen in „Aufgeräumter Shop“ unterdrückt:"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Change those options to include these entries in the menu editor."
+msgstr "Diese Optionen ändern, um die Einträge in die Menüverwaltung aufzunehmen."

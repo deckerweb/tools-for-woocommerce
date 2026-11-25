@@ -4,8 +4,12 @@
 
 ### 1.1.0
 
+- **New:** Site-wide shop menu editor with Shop/Management assignment, hiding, ordering, source explanations and preview; also works without split menus.
+- **New:** Administrator-only System & Diagnostics links, including native subpages and scheduled-action filters, with a separate toolbar toggle.
 - **New:** Optional customer overview for accounts and guests, with configurable columns, address details, account address editing and direct order links.
+
 - **New:** Optional Germanized PDF design with shared email branding, native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
+- **Improved:** Stronger alternating and hover backgrounds in customer and order lists.
 
 - **Improved:** Customer overview with sortable column headers, distinct account badges, phone links, copy confirmation and accessible sticky address save actions.
 - **Improved:** Shiptastic subpages in QuickNav and source icons distinguishing standard and extension cards in the shop overview.

@@ -99,3 +99,21 @@ Beim Bearbeiten bleiben Speichern und Abbrechen in einer beim Scrollen sichtbare
 ### Versandnavigation und Herkunft der Einstellungen
 
 QuickNav → Shiptastic (Versand) bietet die tatsächlich verfügbaren nativen Unterseiten und bei überschaubaren Listen deren Abschnitte als dritte Ebene. Fehlende/inaktive Erweiterungen werden nicht als verfügbare Unterseiten angeboten. Die Shop-Einstellungsübersicht kennzeichnet jede Card oben rechts mit Paket (WooCommerce-Standard) oder Puzzle (Erweiterung); Hinweis auch per Tastatur erreichbar. Die Herkunft betrifft die Card, nicht jeden einzelnen darin enthaltenen Link.
+
+## Shop-Menüs verwalten
+
+Unter Tools for WooCommerce → Module → Shop-Menüs → Konfigurieren die zentrale Belegung öffnen. Die Auswahl gilt für diese Website und alle Benutzer; sie wird nicht im Benutzerprofil gepflegt. Erfasst werden WooCommerce-Menüs, ihre eingehängten Unterpunkte und die von TfWC unterstützten Shop-Erweiterungen. Andere WordPress-Menüs bleiben unverändert.
+
+Bei aktivierter Menüaufteilung jeden Punkt Shop, Verwaltung oder Ausgeblendet zuordnen. Analyse-Unteransichten können weiterhin unter Analysen gebündelt bleiben. Ohne Aufteilung bleiben die ursprünglichen Menübereiche erhalten; Anzeigen/Ausblenden und Reihenfolge innerhalb dieser Bereiche funktionieren weiterhin. Die Shop-/Verwaltungszuordnung wird für einen späteren Moduswechsel behalten.
+
+Einträge ziehen oder die Hoch-/Runter-Schaltflächen verwenden. Die Vorschau zeigt vor dem Speichern die entstehende Struktur. Herkunft und Zweck helfen insbesondere beim Unterscheiden von Bestellverwaltung und Analyseberichten sowie ursprünglichem Kundenbericht und TfWC-Kundenübersicht. Der Zugang zu den TfWC-Einstellungen bleibt geschützt. Ausblenden in diesem Editor ändert weder Seitenberechtigungen noch QuickNav oder direkte Links.
+
+Standardbelegung wiederherstellen setzt nur Zuordnungen, Reihenfolge und ausgeblendete Einträge dieser Menüverwaltung zurück. Neue Einträge werden mit Standardzuordnung angezeigt und bei vorhandener eigener Belegung als neu markiert. Vorgaben vorübergehend nicht verfügbarer Erweiterungen bleiben gespeichert. Die Belegung wird mit den übrigen TfWC-Einstellungen als JSON übertragen und folgt deren Deinstallations-Löschoption.
+
+Bereits aktivierte Menü-Unterdrückungen im Modul Aufgeräumter Shop bleiben erhalten. Solche nicht mehr registrierten Einträge werden erst nach Änderung der dortigen Optionen in der Menüverwaltung verfügbar; ein entsprechender Hinweis erscheint bei aktivierten Unterdrückungen. Diese älteren Optionen können zusätzlich Weiterleitungen beeinflussen, während die neue Menüverwaltung ausschließlich die Navigation verändert.
+
+## System & Diagnose
+
+Für Administratoren bietet die Toolbar System & Diagnose die registrierten WooCommerce-Statusseiten: Systemstatus, Werkzeuge, Protokolle und verfügbare Erweiterungsseiten. Geplante Aktionen enthalten eine weitere Ebene mit nativen Filteransichten einschließlich Überfällig. Die Shop-Einstellungsübersicht bietet dieselben Einstiege als eigene Card.
+
+Unter Toolbar & QuickNav lässt sich nur dieser Toolbar-Einstieg separat abschalten; die Card bleibt für Administratoren erreichbar. Die Links öffnen die nativen Ansichten. Sie führen keine Werkzeuge oder geplanten Aktionen unmittelbar aus. Die bestehenden Zugriffsrechte der Zielseiten bleiben unverändert.

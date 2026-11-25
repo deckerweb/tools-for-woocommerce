@@ -11,7 +11,7 @@ final class DDW_TWC_Settings {
      */
     public static function defaults() {
         return array(
-            'quicknav_enabled' => false, 'quicknav_operations' => true, 'quicknav_settings' => true, 'quicknav_extensions' => true,
+            'quicknav_enabled' => false, 'quicknav_operations' => true, 'quicknav_settings' => true, 'quicknav_extensions' => true, 'quicknav_system' => true,
             'recovery_branding' => false, 'customers_enabled' => false,
             'pdf_enabled' => false, 'pdf_logo' => 0, 'pdf_accent' => '#33412a', 'pdf_ink' => '#20221d', 'pdf_font' => 'sans', 'pdf_layout' => 'plain', 'pdf_density' => 'regular', 'pdf_margin' => 15,
             'hide_wpcom_column' => false, 'hide_wpcom_prompts' => false, 'block_wpcom_connections' => false,
@@ -22,7 +22,7 @@ final class DDW_TWC_Settings {
             'hide_footer_prompt' => true,
             'hide_marketplace_menu' => false, 'hide_marketing_menu' => false,
             'hide_payments_menu' => false,
-            'split_admin_menu' => false, 'settings_map_menu' => false, 'settings_map_menu_label' => '', 'rename_menu' => false, 'rename_dashboard' => false, 'rename_admin_texts' => false,
+            'split_admin_menu' => false, 'shop_menu_layout' => array(), 'settings_map_menu' => false, 'settings_map_menu_label' => '', 'rename_menu' => false, 'rename_dashboard' => false, 'rename_admin_texts' => false,
             'admin_label' => 'WooCommerce', 'admin_icon' => '',
             'hide_downloads_box' => false, 'hide_attribution_box' => false,
             'hide_customer_history_box' => false,
@@ -116,7 +116,7 @@ final class DDW_TWC_Settings {
      */
     public static function icons() { return array( '', 'dashicons-cart', 'dashicons-album', 'dashicons-download', 'dashicons-store' ); }
     /**
-     * Normalize known scalar settings and preserve the settings schema.
+     * Normalize known settings and preserve the settings schema.
      * @param array|mixed $input Submitted settings candidate.
      * @return array
      */
@@ -136,6 +136,8 @@ final class DDW_TWC_Settings {
                 $out[$key] = is_string( $value ) ? wp_html_excerpt( sanitize_textarea_field( $value ), 4000, '' ) : '';
             } elseif ( in_array( $key, array( 'catalog_contact_label', 'donation_label' ), true ) ) {
                 $out[$key] = is_string( $value ) ? wp_html_excerpt( sanitize_text_field( $value ), 120, '' ) : '';
+            } elseif ( 'shop_menu_layout' === $key ) {
+                $out[$key] = self::menu_layout( $value );
             } elseif ( str_starts_with( $key, 'pdf_' ) ) {
                 $out[$key] = DDW_TWC_Germanized_PDF::sanitize( $key, $value );
             } elseif ( 'operation_mode' === $key ) {
@@ -154,6 +156,19 @@ final class DDW_TWC_Settings {
         }
         return $out;
     }
+    /** Validate portable shop menu display preferences without storing URLs or capabilities.
+     * @param mixed $value Submitted layout map.
+     * @return array Sanitized layout entries.
+     */
+    public static function menu_layout( $value ): array {
+        $out = array();
+        foreach ( array_slice( is_array( $value ) ? $value : array(), 0, 500, true ) as $id => $entry ) {
+            if ( ! is_string( $id ) || ! preg_match( '/^[a-f0-9]{64}$/D', $id ) || ! is_array( $entry ) || ! in_array( $entry['area'] ?? '', array( 'shop', 'management', 'hidden', 'grouped' ), true ) ) { continue; }
+            $out[$id] = array( 'area' => $entry['area'], 'order' => min( 10000, absint( $entry['order'] ?? 0 ) ), 'home' => in_array( $entry['home'] ?? '', array( 'shop', 'management', 'grouped' ), true ) ? $entry['home'] : ( 'hidden' === $entry['area'] ? 'management' : $entry['area'] ) );
+        }
+        return $out;
+    }
+
     /**
      * Register the native hooks owned by this module.
      * @return void
@@ -338,6 +353,7 @@ final class DDW_TWC_Settings {
         $tab = self::requested_tab();
         $modules = array(
             'tidy' => array( __( 'Tidy shop', 'tools-for-woocommerce' ), __( 'Shop admin navigation, promotions and order screens.', 'tools-for-woocommerce' ), null ),
+            'menus' => array( __( 'Shop menus', 'tools-for-woocommerce' ), __( 'Arrange or hide WooCommerce menu entries, with or without split menus.', 'tools-for-woocommerce' ), null ),
             'quicknav' => array( __( 'Toolbar & QuickNav', 'tools-for-woocommerce' ), __( 'Shop shortcuts and important products in the WordPress toolbar.', 'tools-for-woocommerce' ), $options['quicknav_enabled'] ),
             'offers' => array( __( 'Free offers', 'tools-for-woocommerce' ), __( 'Free shipping, downloads and voluntary support.', 'tools-for-woocommerce' ), 'standard' !== $options['operation_mode'] ),
             'catalog' => array( __( 'Catalog', 'tools-for-woocommerce' ), __( 'Present products and receive enquiries.', 'tools-for-woocommerce' ), $options['catalog_enabled'] ),
@@ -359,7 +375,7 @@ final class DDW_TWC_Settings {
             foreach ( $modules as $id => [ $label, $description, $enabled ] ) {
                 $status = null === $enabled ? __( 'Features can be switched separately', 'tools-for-woocommerce' ) : ( $enabled ? __( 'Active', 'tools-for-woocommerce' ) : __( 'Inactive', 'tools-for-woocommerce' ) );
                 $status_class = null === $enabled ? 'ddw-twc-module-note' : 'ddw-twc-module-badge ' . ( $enabled ? 'is-active' : 'is-inactive' );
-                echo '<section><div><h3>' . esc_html( $label ) . '</h3><p>' . esc_html( $description ) . '</p></div><span class="' . esc_attr( $status_class ) . '">' . esc_html( $status ) . '</span><a class="button" aria-label="' . esc_attr( sprintf( __( 'Configure %s', 'tools-for-woocommerce' ), $label ) ) . '" href="' . esc_url( self::tab_url( $id ) ) . '">' . esc_html__( 'Configure', 'tools-for-woocommerce' ) . '</a></section>';
+                echo '<section><div><h3>' . esc_html( $label ) . '</h3><p>' . esc_html( $description ) . '</p></div><span class="' . esc_attr( $status_class ) . '">' . esc_html( $status ) . '</span><a class="button" aria-label="' . esc_attr( sprintf( __( 'Configure %s', 'tools-for-woocommerce' ), $label ) ) . '" href="' . esc_url( 'menus' === $id ? admin_url( 'admin.php?page=tfwc-shop-menus' ) : self::tab_url( $id ) ) . '">' . esc_html__( 'Configure', 'tools-for-woocommerce' ) . '</a></section>';
             }
             echo '</div>';
             echo '</div></div>';
@@ -530,6 +546,7 @@ final class DDW_TWC_Settings {
                     echo '<p><label for="ddw-twc-map-menu-label">' . esc_html__( 'Overview menu label', 'tools-for-woocommerce' ) . '</label> <input type="text" id="ddw-twc-map-menu-label" name="' . esc_attr( self::OPTION ) . '[settings_map_menu_label]" value="' . esc_attr( $options['settings_map_menu_label'] ) . '" maxlength="60" class="regular-text" placeholder="' . esc_attr__( 'Shop settings overview', 'tools-for-woocommerce' ) . '"></p>';
                 }
                 if ( 'split_admin_menu' === $key ) {
+                    echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=tfwc-shop-menus' ) ) . '">' . esc_html__( 'Configure shop menus', 'tools-for-woocommerce' ) . '</a></p>';
                     echo '<p class="description">' . esc_html__( 'Find orders, customers, products and the analytics overview in the main menu. Settings, tools and other add-ons move to the management menu.', 'tools-for-woocommerce' ) . '</p>';
                 }
                 if ( 'hide_payments_menu' === $key ) {
@@ -619,6 +636,7 @@ final class DDW_TWC_Settings {
             'quicknav_operations' => __( 'Show orders, products, customers and analytics', 'tools-for-woocommerce' ),
             'quicknav_settings' => __( 'Show shop settings and the Email Designer', 'tools-for-woocommerce' ),
             'quicknav_extensions' => __( 'Show links to supported extensions', 'tools-for-woocommerce' ),
+            'quicknav_system' => __( 'Show System & Diagnostics (administrators only)', 'tools-for-woocommerce' ),
         ) as $key => $label ) {
             self::checkbox( $key, $label, $options );
         }

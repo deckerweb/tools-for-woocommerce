@@ -99,3 +99,21 @@ Save and Cancel remain accessible in a sticky action bar. Unsaved changes are in
 ### Shipping navigation and settings sources
 
 QuickNav → Shiptastic (Shipping) lists available native subpages, with bounded section lists at the third level. Missing/inactive extensions are not offered as available subpages. The shop settings overview labels each card with a package (WooCommerce standard) or puzzle (extension) source icon in its top-right corner; the tooltip is keyboard-accessible. Source refers to the card, not every link inside it.
+
+## Manage shop menus
+
+Open Tools for WooCommerce → Modules → Shop menus → Configure. This is a site-wide administrator configuration, not a user-profile setting. Scope covers WooCommerce menus, their registered children and TfWC-supported shop extensions; other WordPress menus are unchanged.
+
+With split menus, assign entries to Shop, Management or Hidden. Analytics subviews may remain grouped under Analytics. Without split menus, the original parents remain; visibility and order within those parents still apply. Shop/Management assignments are remembered for later mode changes.
+
+Drag entries or use Up/Down. Preview the resulting structure before saving. Source and purpose distinguish operational orders from analytics reports, and the original customer report from TfWC Customer overview. The TfWC settings entry remains available for recovery. Hiding here does not change page permissions, QuickNav or direct links.
+
+Restore standard layout resets only this editor’s assignments, ordering and hidden entries. New entries use standard placement and are marked new when a custom layout exists. Unavailable extensions retain their preferences. Layout is included in TfWC settings JSON and follows the existing uninstall deletion preference.
+
+Existing menu suppression in Tidy shop is retained. Suppressed/unregistered entries become available after changing those options, with a contextual notice when suppression is enabled. Those older options may also affect redirects; this new editor changes navigation only.
+
+## System & Diagnostics
+
+For administrators, the toolbar exposes registered WooCommerce status tabs, including System status, Tools, Logs and available extension tabs. Scheduled actions include another level of native filters, including Past-due. The shop overview provides the same destinations in a dedicated card.
+
+The Toolbar & QuickNav module can separately disable this toolbar entry; the card remains available to administrators. Links open native views and never directly execute tools or scheduled actions. Existing target-page permissions are unchanged.

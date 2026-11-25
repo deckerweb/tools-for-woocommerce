@@ -164,7 +164,7 @@ final class DDW_TWC_Settings_Map {
      * @param string $origin core or extension, based on the registered page's defining file.
      * @return void Outputs contextually escaped marker markup.
      */
-    private static function origin_badge( string $origin ): void {
+    public static function origin_badge( string $origin ): void {
         $core = 'core' === $origin;
         $label = $core ? __( 'WooCommerce standard', 'tools-for-woocommerce' ) : __( 'Extension / add-on', 'tools-for-woocommerce' );
         $icon = $core ? 'package' : 'puzzle';
@@ -205,6 +205,7 @@ final class DDW_TWC_Settings_Map {
         if ( $pdf_url ) {
             echo '<section>'; self::origin_badge( 'extension' ); echo '<h2>' . esc_html__( 'PDF Invoices & Packing Slips', 'tools-for-woocommerce' ) . '</h2><p><a href="' . esc_url( $pdf_url ) . '">' . esc_html__( 'Open PDF document settings', 'tools-for-woocommerce' ) . '</a></p></section>';
         }
+        DDW_TWC_System_Navigation::card();
         self::analytics();
         echo '</div>';
         DDW_TWC_Settings::footer();

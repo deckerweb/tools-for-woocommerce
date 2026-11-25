@@ -70,13 +70,14 @@ function ddw_twc_boot(): void {
     DDW_TWC_WPCom_Controls::register();
     require_once __DIR__ . '/includes/customers.php';
     DDW_TWC_Customers::register();
+    require_once __DIR__ . '/includes/system-navigation.php';
     require_once __DIR__ . '/includes/quicknav.php';
     DDW_TWC_QuickNav::register();
     if ( is_admin() ) {
         require_once __DIR__ . '/includes/settings-map.php';
         DDW_TWC_Settings_Map::register();
     }
-    if ( is_admin() && DDW_TWC_Commerce::enabled( 'split_admin_menu' ) ) {
+    if ( is_admin() ) {
         require_once __DIR__ . '/includes/admin-menu.php';
         DDW_TWC_Admin_Menu::register();
     }

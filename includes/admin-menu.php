@@ -10,8 +10,11 @@ final class DDW_TWC_Admin_Menu {
     private const REPORTS = array( 'overview', 'products', 'revenue', 'orders', 'variations', 'categories', 'coupons', 'taxes', 'downloads', 'stock', 'settings' );
     private static array $display = array();
     private static array $reports = array();
+    private static array $catalog = array();
+    private static bool $processed = false;
 
     public static function register(): void {
+        add_action( 'admin_menu', array( self::class, 'editor_menu' ), 40 );
         add_filter( 'parent_file', array( self::class, 'parent' ), PHP_INT_MAX );
         add_action( 'in_admin_header', array( self::class, 'report_navigation' ), 20 );
         add_filter( 'submenu_file', array( self::class, 'child' ), PHP_INT_MAX, 2 );
@@ -19,11 +22,14 @@ final class DDW_TWC_Admin_Menu {
 
     /** Work with actual menu entries and keep their registered destinations intact. */
     public static function split( array $menu, array $submenu ): array {
+        $options = DDW_TWC_Settings::options();
+        $layout = $options['shop_menu_layout'];
+        if ( ! $options['split_admin_menu'] ) { return self::unsplit( $menu, $submenu, $layout ); }
         $parents = array_column( $menu, null, 2 );
         $root = $parents[ self::CORE ] ?? null;
         if ( ! $root || ! current_user_can( $root[1] ) ) { return array( $menu, $submenu, array(), array() ); }
 
-        $managed_parents = array( self::CORE, self::PRODUCTS, self::ANALYTICS, 'woocommerce-marketing', 'wc-reports' );
+        $managed_parents = self::managed_parents( $menu );
         foreach ( $parents as $slug => $row ) {
             if ( self::payment( $slug ) || self::subscription( $slug ) ) { $managed_parents[] = $slug; }
         }
@@ -61,15 +67,20 @@ final class DDW_TWC_Admin_Menu {
         $has_overview = isset( $items[ $overview ] );
         foreach ( $items as $key => $row ) {
             $rank = self::rank( $row[2] );
+            $spec = $layout[ self::entry_id( $row[2] ) ] ?? array();
+            if ( 'hidden' === ( $spec['area'] ?? '' ) && ! self::protected_entry( $row[2] ) ) { continue; }
+            $area = $spec['area'] ?? ( $rank < 100 ? 'shop' : 'management' );
+            if ( 'grouped' === $area && ! self::report_path( $row[2] ) ) { $area = $rank < 100 ? 'shop' : 'management'; }
+            $order = isset( $spec['order'] ) ? $spec['order'] : 1000 + $rank;
             if ( $has_overview && self::report_path( $row[2] ) && 2 === count( self::route( $row[2] )[1] ) ) {
                 if ( $key === $overview ) {
                     $row[0] = $parents[ self::ANALYTICS ][0] ?? esc_html__( 'Analytics', 'woocommerce' );
                 }
                 $reports[] = $row;
-                if ( $key !== $overview ) { continue; }
+                if ( $key !== $overview && ( ! $spec || 'grouped' === $area ) ) { continue; }
             }
-            if ( $rank < 100 ) {
-                $core[] = array( $rank, $row );
+            if ( 'shop' === $area ) {
+                $core[] = array( $order, $row );
                 continue;
             }
             list( , $args ) = self::route( $row[2] );
@@ -81,9 +92,9 @@ final class DDW_TWC_Admin_Menu {
             } elseif ( 'wc-admin' === $page && '/analytics/settings' === ( $args['path'] ?? '' ) ) {
                 $row[0] = esc_html__( 'Analytics settings', 'tools-for-woocommerce' );
             }
-            $management[] = array( $rank, $row );
+            $management[] = array( $order, $row );
         }
-        if ( ! $core ) { return array( $menu, $submenu, array(), array() ); }
+        if ( ! $core && ! $management ) { return array( $menu, $submenu, array(), array() ); }
         $sort = static function ( array $rows ): array {
             usort( $rows, static fn( $a, $b ) => $a[0] <=> $b[0] );
             return array_column( $rows, 1 );
@@ -93,7 +104,7 @@ final class DDW_TWC_Admin_Menu {
         $new_menu = array();
         foreach ( $menu as $row ) {
             if ( in_array( $row[2], $remove, true ) ) { unset( $submenu[ $row[2] ] ); continue; }
-            $new_menu[] = $row;
+            if ( self::CORE !== $row[2] || $core ) { $new_menu[] = $row; }
             if ( self::CORE === $row[2] && $management ) {
                 $name = DDW_TWC_Commerce::enabled( 'rename_menu' ) ? DDW_TWC_Commerce::label() : 'WooCommerce';
                 /* translators: %s: WooCommerce menu name. */
@@ -104,6 +115,215 @@ final class DDW_TWC_Admin_Menu {
             }
         }
         return array( $new_menu, $submenu, $display, $reports );
+    }
+
+    /** Restrict the editor to the supported shop menu roots, never general WP menus.
+     * @param array $menu Registered top-level menu rows.
+     * @return array<string> Managed parent slugs.
+     */
+    private static function managed_parents( array $menu ): array {
+        $parents = array( self::CORE, self::PRODUCTS, self::ANALYTICS, 'woocommerce-marketing', 'wc-reports', 'cartflows', 'woo-cart-abandonment-recovery', 'wpo_wcpdf_options_page' );
+        foreach ( $menu as $row ) {
+            if ( self::payment( $row[2] ) || self::subscription( $row[2] ) ) { $parents[] = $row[2]; }
+        }
+        return array_values( array_unique( $parents ) );
+    }
+
+    /** Give an entry a portable identity, preserving order layout across HPOS switches.
+     * @param string $url Registered menu destination.
+     * @return string Stable opaque identifier; no submitted URL is ever executed.
+     */
+    public static function entry_id( string $url ): string {
+        list( $file, $args ) = self::route( $url );
+        if ( ( 'wc-orders' === ( $args['page'] ?? '' ) && 1 === count( $args ) ) || ( 'shop_order' === ( $args['post_type'] ?? '' ) && 'edit.php' === $file && 1 === count( $args ) ) ) { return hash( 'sha256', 'orders' ); }
+        return hash( 'sha256', self::key( $url ) );
+    }
+
+    /** Always retain a route to this plugin's configuration.
+     * @param string $url Menu URL.
+     * @return bool Whether hiding the entry would obscure recovery.
+     */
+    private static function protected_entry( string $url ): bool {
+        return 'tools-for-woocommerce' === ( self::route( $url )[1]['page'] ?? '' );
+    }
+
+    /** Describe native and supported-extension entries without inventing unknown plugin origins.
+     * @param string $url Native destination.
+     * @return array Origin and short explanation.
+     */
+    private static function explanation( string $url ): array {
+        list( $file, $args ) = self::route( $url );
+        $page = $args['page'] ?? '';
+        $path = $args['path'] ?? '';
+        $tab = $args['tab'] ?? '';
+        if ( str_starts_with( $page, 'tfwc-' ) || 'tools-for-woocommerce' === $page ) {
+            return array( 'Tools for WooCommerce', 'tfwc-customers' === $page ? __( 'Compact customer details, addresses and order links.', 'tools-for-woocommerce' ) : __( 'Tools for WooCommerce settings and shop tools.', 'tools-for-woocommerce' ) );
+        }
+        if ( str_contains( $tab, 'germanized' ) ) { return array( 'Germanized', __( 'Settings provided by the Germanized extension.', 'tools-for-woocommerce' ) ); }
+        if ( str_contains( $tab, 'shiptastic' ) || str_contains( $page, 'shiptastic' ) ) { return array( 'Shiptastic', __( 'Shipment management and shipping documents.', 'tools-for-woocommerce' ) ); }
+        if ( str_contains( $page, 'wpo_wcpdf' ) ) { return array( 'WP Overnight', __( 'PDF invoice and packing slip settings.', 'tools-for-woocommerce' ) ); }
+        if ( str_contains( $page, 'cartflows' ) || str_contains( $page, 'cart-abandonment' ) ) { return array( 'CartFlows', __( 'Checkout funnels or cart recovery emails.', 'tools-for-woocommerce' ) ); }
+        if ( 'wc-admin' === $page && str_starts_with( $path, '/analytics/' ) ) { return array( __( 'WooCommerce Analytics', 'tools-for-woocommerce' ), __( 'Statistical report, separate from the operational shop screens.', 'tools-for-woocommerce' ) ); }
+        if ( 'wc-status' === $page ) { return array( 'WooCommerce', __( 'System & Diagnostics: reports, tools, logs and scheduled actions.', 'tools-for-woocommerce' ) ); }
+        if ( 'wc-admin' === $page && '/customers' === $path ) { return array( 'WooCommerce', __( 'Original WooCommerce customer report; registered names link to user profiles.', 'tools-for-woocommerce' ) ); }
+        if ( str_starts_with( $page, 'wc-' ) || in_array( $page, array( 'woocommerce', 'product_attributes', 'woocommerce-marketing' ), true ) || in_array( $args['post_type'] ?? '', array( 'product', 'shop_order', 'shop_coupon', 'shop_subscription' ), true ) ) {
+            return array( 'WooCommerce', __( 'Native shop administration. Original permissions remain in force.', 'tools-for-woocommerce' ) );
+        }
+        return array( __( 'Extension in a WooCommerce menu', 'tools-for-woocommerce' ), __( 'Registered by an extension. The original destination and permissions are retained.', 'tools-for-woocommerce' ) );
+    }
+
+    /** Collect only current authorized shop entries, retaining original parents and capabilities.
+     * @param array $menu Raw top-level menu rows.
+     * @param array $submenu Raw submenu rows.
+     * @return array Opaque IDs mapped to display metadata.
+     */
+    public static function catalog( array $menu, array $submenu ): array {
+        $roots = array_column( $menu, null, 2 ); $entries = array();
+        foreach ( self::managed_parents( $menu ) as $parent ) {
+            if ( ! isset( $roots[$parent] ) || ! current_user_can( $roots[$parent][1] ) ) { continue; }
+            $rows = $submenu[$parent] ?? array();
+            if ( self::CORE !== $parent && ( ! $rows || ! in_array( $parent, array_column( $rows, 2 ), true ) ) ) { array_unshift( $rows, $roots[$parent] ); }
+            foreach ( $rows as $row ) {
+                if ( ! current_user_can( $row[1] ) ) { continue; }
+                $label = wp_strip_all_tags( html_entity_decode( preg_replace( '~<span[^>]+class=[^>]*(?:awaiting-mod|update-plugins|count-)[^>]*>.*?</span>~is', '', $row[0] ), ENT_QUOTES, 'UTF-8' ) );
+                if ( '' === trim( $label ) ) { continue; }
+                $url = self::url( $row[2], $parent ); $id = self::entry_id( $url );
+                if ( isset( $entries[$id] ) ) { continue; }
+                $rank = self::rank( $url );
+                $grouped = self::report_path( $url ) && '/analytics/overview' !== ( self::route( $url )[1]['path'] ?? '' );
+                list( $origin, $description ) = self::explanation( $url );
+                $entries[$id] = array( 'label' => $label, 'url' => $url, 'parent' => $parent, 'parent_label' => wp_strip_all_tags( $roots[$parent][0] ), 'parent_order' => array_search( $parent, array_column( $menu, 2 ), true ), 'row' => $row, 'area' => $grouped ? 'grouped' : ( $rank < 100 ? 'shop' : 'management' ), 'order' => 1000 + $rank, 'origin' => $origin, 'description' => $description, 'protected' => self::protected_entry( $url ) );
+            }
+        }
+        return $entries;
+    }
+
+    /** Hide/reorder in the native parents when the optional split is disabled.
+     * @param array $menu Native top-level rows.
+     * @param array $submenu Native child rows.
+     * @param array $layout Sanitized site display preferences.
+     * @return array Menu, submenus, selected-route map and report navigation.
+     */
+    private static function unsplit( array $menu, array $submenu, array $layout ): array {
+        if ( ! $layout ) { return array( $menu, $submenu, array(), array() ); }
+        $display = array();
+        $roots = array_column( $menu, null, 2 );
+        foreach ( self::managed_parents( $menu ) as $parent ) {
+            if ( ! isset( $submenu[$parent] ) ) {
+                $url = self::url( $parent, $parent );
+                if ( isset( $roots[$parent] ) && 'hidden' === ( $layout[self::entry_id( $url )]['area'] ?? '' ) && ! self::protected_entry( $url ) ) { $menu = array_filter( $menu, static fn( $row ) => $row[2] !== $parent ); }
+                continue;
+            }
+            $rows = array();
+            foreach ( $submenu[$parent] as $position => $row ) {
+                $url = self::url( $row[2], $parent ); $spec = $layout[self::entry_id( $url )] ?? array();
+                if ( 'hidden' === ( $spec['area'] ?? '' ) && ! self::protected_entry( $url ) ) { continue; }
+                $rows[] = array( $spec['order'] ?? ( 1000 + $position ), $row );
+            }
+            usort( $rows, static fn( $a, $b ) => $a[0] <=> $b[0] );
+            $submenu[$parent] = array_column( $rows, 1 );
+            if ( ! $rows ) { $menu = array_filter( $menu, static fn( $row ) => $row[2] !== $parent ); }
+            $display[$parent] = $submenu[$parent];
+        }
+        return array( $menu, $submenu, $display, array() );
+    }
+
+    /** Register a private editor screen reached from TfWC, not from user profiles. @return void */
+    public static function editor_menu(): void {
+        $hook = add_submenu_page( null, __( 'Shop menus', 'tools-for-woocommerce' ), __( 'Shop menus', 'tools-for-woocommerce' ), 'manage_options', 'tfwc-shop-menus', array( self::class, 'editor_page' ) );
+        add_action( 'load-' . $hook, static function (): void {
+            if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'manage_woocommerce' ) ) { wp_die( esc_html__( 'You cannot configure shop menus.', 'tools-for-woocommerce' ), '', array( 'response' => 403 ) ); }
+            global $menu, $submenu;
+            self::$catalog = self::catalog( (array) $menu, (array) $submenu );
+            $method = isset( $_SERVER['REQUEST_METHOD'] ) && is_string( $_SERVER['REQUEST_METHOD'] ) ? sanitize_key( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+            if ( 'post' === $method ) { self::save_editor(); }
+            add_action( 'admin_enqueue_scripts', static function (): void {
+                DDW_TWC_Settings::chrome_assets();
+                wp_enqueue_script( 'tfwc-shop-menus', plugins_url( 'assets/shop-menus.js', DDW_TWC_FILE ), array(), DDW_TWC_VERSION . '.' . filemtime( dirname( DDW_TWC_FILE ) . '/assets/shop-menus.js' ), true );
+                wp_localize_script( 'tfwc-shop-menus', 'tfwcShopMenus', array( 'shop' => __( 'Shop', 'tools-for-woocommerce' ), 'management' => __( 'Management', 'tools-for-woocommerce' ), 'hidden' => __( 'Hidden', 'tools-for-woocommerce' ), 'grouped' => __( 'Grouped under Analytics', 'tools-for-woocommerce' ), 'show' => __( 'Show', 'tools-for-woocommerce' ), 'native' => __( 'Original shop menus', 'tools-for-woocommerce' ), 'reset' => __( 'Restore the standard shop menu layout? Custom assignments, order and hidden entries will be reset.', 'tools-for-woocommerce' ), 'moved' => __( 'Menu order updated.', 'tools-for-woocommerce' ) ) );
+            } );
+        } );
+    }
+
+    /** Calculate a concurrency token for this display configuration only. @return string */
+    private static function revision(): string {
+        $o = DDW_TWC_Settings::options();
+        return hash( 'sha256', serialize( array( $o['split_admin_menu'], $o['shop_menu_layout'] ) ) );
+    }
+
+    /** Validate and save choices against the currently registered authorized shop inventory. @return void */
+    private static function save_editor(): void {
+        check_admin_referer( 'tfwc_shop_menus' );
+        $revision = isset( $_POST['revision'] ) && is_string( $_POST['revision'] ) ? sanitize_text_field( wp_unslash( $_POST['revision'] ) ) : '';
+        $reset = isset( $_POST['intent'] ) && 'reset' === $_POST['intent'];
+        $submitted = isset( $_POST['placement'] ) && is_array( $_POST['placement'] ) ? map_deep( wp_unslash( $_POST['placement'] ), 'sanitize_key' ) : array();
+        $homes = isset( $_POST['home'] ) && is_array( $_POST['home'] ) ? map_deep( wp_unslash( $_POST['home'] ), 'sanitize_key' ) : array();
+        $order = isset( $_POST['order'] ) && is_array( $_POST['order'] ) ? array_slice( map_deep( wp_unslash( $_POST['order'] ), 'sanitize_key' ), 0, 500 ) : array();
+        $expected = isset( $_POST['entry_count'] ) && is_scalar( $_POST['entry_count'] ) ? absint( $_POST['entry_count'] ) : -1;
+        if ( ! $reset && ( $expected !== count( $order ) || count( $submitted ) !== $expected || count( $homes ) !== $expected ) ) { wp_die( esc_html__( 'The submitted menu form is incomplete. Reload and try again.', 'tools-for-woocommerce' ), '', array( 'response' => 400 ) ); }
+        $split = isset( $_POST['split'] ) && '1' === $_POST['split'];
+        $result = DDW_TWC_Write_Lock::run( static function () use ( $revision, $reset, $submitted, $order, $split, $homes ) {
+            if ( ! hash_equals( self::revision(), $revision ) ) { return new WP_Error( 'tfwc_menus_stale', __( 'The shop menu settings changed. Reload before saving again.', 'tools-for-woocommerce' ) ); }
+            $options = DDW_TWC_Settings::options(); $layout = $options['shop_menu_layout'];
+            if ( $reset ) { $layout = array(); }
+            else {
+                $position = 0;
+                foreach ( array_unique( array_filter( $order, 'is_string' ) ) as $id ) {
+                    if ( ! isset( self::$catalog[$id] ) || ! isset( $submitted[$id] ) || ! is_string( $submitted[$id] ) ) { continue; }
+                    $info = self::$catalog[$id]; $area = sanitize_key( $submitted[$id] );
+                    $previous = $layout[$id]['home'] ?? $layout[$id]['area'] ?? $info['area'];
+                    if ( ! in_array( $previous, array( 'shop', 'management', 'grouped' ), true ) ) { $previous = $info['area']; }
+                    if ( isset( $homes[$id] ) && is_string( $homes[$id] ) && in_array( $homes[$id], array( 'shop', 'management', 'grouped' ), true ) ) { $previous = $homes[$id]; }
+                    if ( 'show' === $area ) { $area = $previous; }
+                    if ( ! in_array( $area, array( 'shop', 'management', 'hidden', 'grouped' ), true ) ) { continue; }
+                    if ( 'grouped' === $area && 'grouped' !== $info['area'] ) { $area = $info['area']; }
+                    if ( $info['protected'] && 'hidden' === $area ) { $area = $info['area']; }
+                    $layout[$id] = array( 'area' => $area, 'order' => $position++, 'home' => 'hidden' === $area ? $previous : $area );
+                }
+            }
+            $options['split_admin_menu'] = $split;
+            $options['shop_menu_layout'] = DDW_TWC_Settings::menu_layout( $layout );
+            update_option( DDW_TWC_Settings::OPTION, $options );
+            return DDW_TWC_Settings::options()['shop_menu_layout'] === $options['shop_menu_layout'] && DDW_TWC_Settings::options()['split_admin_menu'] === $split ? true : new WP_Error( 'tfwc_menus_save', __( 'The menu layout could not be saved.', 'tools-for-woocommerce' ) );
+        } );
+        if ( is_wp_error( $result ) ) { wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => 409 ) ); }
+        wp_safe_redirect( add_query_arg( array( 'page' => 'tfwc-shop-menus', 'updated' => '1' ), admin_url( 'admin.php' ) ) ); exit;
+    }
+
+    /** Render the site-wide editor with preview, explanations and keyboard reordering. @return void */
+    public static function editor_page(): void {
+        if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'manage_woocommerce' ) ) { return; }
+        $options = DDW_TWC_Settings::options(); $layout = $options['shop_menu_layout']; $catalog = self::$catalog;
+        uasort( $catalog, static fn( $a, $b ) => ( $layout[self::entry_id( $a['url'] )]['order'] ?? $a['order'] ) <=> ( $layout[self::entry_id( $b['url'] )]['order'] ?? $b['order'] ) );
+        echo '<div class="wrap ddw-twc-root tfwc-menu-editor">'; DDW_TWC_Settings::header( __( 'Shop menus', 'tools-for-woocommerce' ) );
+        if ( isset( $_GET['updated'] ) && '1' === $_GET['updated'] ) { echo '<div class="notice notice-success"><p>' . esc_html__( 'Shop menus saved.', 'tools-for-woocommerce' ) . '</p></div>'; }
+        $suppressed = array();
+        foreach ( array( 'hide_marketplace_menu' => __( 'Marketplace', 'tools-for-woocommerce' ), 'hide_marketing_menu' => __( 'Marketing', 'tools-for-woocommerce' ), 'hide_payments_menu' => __( 'Payments', 'tools-for-woocommerce' ) ) as $key => $label ) { if ( $options[$key] ) { $suppressed[] = $label; } }
+        if ( $suppressed ) {
+            echo '<p><strong>' . esc_html__( 'Suppressed by Tidy shop options:', 'tools-for-woocommerce' ) . '</strong> ' . esc_html( implode( ', ', $suppressed ) ) . '. <a href="' . esc_url( add_query_arg( 'tab', 'tidy', DDW_TWC_Settings::url() ) ) . '">' . esc_html__( 'Change those options to include these entries in the menu editor.', 'tools-for-woocommerce' ) . '</a></p>';
+        }
+        echo '<p><a href="' . esc_url( DDW_TWC_Settings::url() ) . '">← ' . esc_html__( 'Back to TfWC settings', 'tools-for-woocommerce' ) . '</a></p><p>' . esc_html__( 'Applies to this site for all users. Original page permissions remain in force. Hidden pages remain reachable by direct links and QuickNav.', 'tools-for-woocommerce' ) . '</p><form method="post" id="tfwc-shop-menus-form">';
+        wp_nonce_field( 'tfwc_shop_menus' );
+        echo '<input type="hidden" name="entry_count" value="' . esc_attr( count( $catalog ) ) . '"><input type="hidden" name="revision" value="' . esc_attr( self::revision() ) . '"><p><label><input type="checkbox" id="tfwc-menu-split" name="split" value="1"' . checked( $options['split_admin_menu'], true, false ) . '> ' . esc_html__( 'Split the WooCommerce menu into shop and management', 'tools-for-woocommerce' ) . '</label></p><p>' . esc_html__( 'Drag entries or use Up and Down. Without split menus, entries stay in their original menus; visibility and order still apply. Assignments are remembered when switching modes.', 'tools-for-woocommerce' ) . '</p><div class="tfwc-menu-table"><table class="widefat striped"><thead><tr><th>' . esc_html__( 'Menu entry', 'tools-for-woocommerce' ) . '</th><th>' . esc_html__( 'Source and purpose', 'tools-for-woocommerce' ) . '</th><th>' . esc_html__( 'Placement', 'tools-for-woocommerce' ) . '</th><th>' . esc_html__( 'Menu order', 'tools-for-woocommerce' ) . '</th></tr></thead><tbody>';
+        foreach ( $catalog as $id => $info ) {
+            $area = $layout[$id]['area'] ?? $info['area'];
+            if ( ( $info['protected'] && 'hidden' === $area ) || ( 'grouped' === $area && 'grouped' !== $info['area'] ) ) { $area = $info['area']; }
+            $home = $layout[$id]['home'] ?? ( 'hidden' === $area ? $info['area'] : $area );
+            $choices = $options['split_admin_menu'] ? array( 'shop' => __( 'Shop', 'tools-for-woocommerce' ), 'management' => __( 'Management', 'tools-for-woocommerce' ), 'hidden' => __( 'Hidden', 'tools-for-woocommerce' ) ) : array( 'show' => __( 'Show', 'tools-for-woocommerce' ), 'hidden' => __( 'Hidden', 'tools-for-woocommerce' ) );
+            if ( $options['split_admin_menu'] && 'grouped' === $info['area'] ) { $choices['grouped'] = __( 'Grouped under Analytics', 'tools-for-woocommerce' ); }
+            echo '<tr draggable="true" data-entry="' . esc_attr( $id ) . '" data-parent="' . esc_attr( $info['parent'] ) . '" data-parent-label="' . esc_attr( $info['parent_label'] ) . '" data-parent-order="' . esc_attr( $info['parent_order'] ) . '" data-label="' . esc_attr( $info['label'] ) . '" data-home="' . esc_attr( $home ) . '" data-default="' . esc_attr( $info['area'] ) . '" data-protected="' . ( $info['protected'] ? '1' : '0' ) . '"><td><input type="hidden" name="order[]" value="' . esc_attr( $id ) . '"><input type="hidden" data-home-field name="home[' . esc_attr( $id ) . ']" value="' . esc_attr( $home ) . '"><strong>' . esc_html( $info['label'] ) . '</strong>';
+            if ( $layout && ! isset( $layout[$id] ) ) { echo ' <span class="ddw-twc-module-badge is-active">' . esc_html__( 'New entry', 'tools-for-woocommerce' ) . '</span>'; }
+            echo '</td><td><strong>' . esc_html( $info['origin'] ) . '</strong><br><small>' . esc_html__( 'Original menu:', 'tools-for-woocommerce' ) . ' ' . esc_html( $info['parent_label'] ) . '</small><p>' . esc_html( $info['description'] ) . '</p></td><td><label><span class="screen-reader-text">' . esc_html( $info['label'] ) . '</span><select name="placement[' . esc_attr( $id ) . ']">';
+            foreach ( $choices as $key => $label ) { if ( $info['protected'] && 'hidden' === $key ) { continue; } echo '<option value="' . esc_attr( $key ) . '"' . selected( $options['split_admin_menu'] ? $area : ( 'hidden' === $area ? 'hidden' : 'show' ), $key, false ) . '>' . esc_html( $label ) . '</option>'; }
+            /* translators: %s: Menu entry name. */
+            $up = sprintf( __( 'Move up: %s', 'tools-for-woocommerce' ), $info['label'] );
+            /* translators: %s: Menu entry name. */
+            $down = sprintf( __( 'Move down: %s', 'tools-for-woocommerce' ), $info['label'] );
+            echo '</select></label></td><td><button type="button" class="button" data-move="up" aria-label="' . esc_attr( $up ) . '">↑</button> <button type="button" class="button" data-move="down" aria-label="' . esc_attr( $down ) . '">↓</button></td></tr>';
+        }
+        echo '</tbody></table></div><p id="tfwc-menu-order-status" role="status"></p><h2>' . esc_html__( 'Preview', 'tools-for-woocommerce' ) . '</h2><div id="tfwc-menu-preview" aria-live="polite"></div><p class="description">' . esc_html__( 'Preview only. The menu changes after saving. New entries use the standard placement; unavailable entries keep their saved preferences.', 'tools-for-woocommerce' ) . '</p><p><button type="submit" class="button button-primary">' . esc_html__( 'Save shop menus', 'tools-for-woocommerce' ) . '</button> <button type="submit" name="intent" value="reset" class="button">' . esc_html__( 'Restore standard layout', 'tools-for-woocommerce' ) . '</button></p></form>';
+        DDW_TWC_Settings::footer();
+        echo '</div>';
     }
 
     private static function url( string $slug, string $parent = self::CORE ): string {
@@ -123,6 +343,7 @@ final class DDW_TWC_Admin_Menu {
 
     private static function key( string $url ): string {
         $host = wp_parse_url( $url, PHP_URL_HOST );
+        if ( $host === wp_parse_url( admin_url(), PHP_URL_HOST ) ) { $host = null; }
         return wp_json_encode( array( $host, self::route( $url ) ) );
     }
 
@@ -220,7 +441,9 @@ final class DDW_TWC_Admin_Menu {
 
     public static function parent( $parent ) {
         global $menu, $submenu;
-        if ( ! self::$display && ! is_network_admin() && ! is_user_admin() ) {
+        if ( ! self::$processed && ! is_network_admin() && ! is_user_admin() ) {
+            self::$processed = true;
+            self::$catalog = self::catalog( (array) $menu, (array) $submenu );
             list( $menu, $submenu, self::$display, self::$reports ) = self::split( (array) $menu, (array) $submenu );
         }
         return self::current()[0] ?? $parent;

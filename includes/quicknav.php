@@ -144,11 +144,15 @@ final class DDW_TWC_QuickNav {
         }
 
         $options = DDW_TWC_Settings::options();
+        if ( $options['quicknav_system'] && DDW_TWC_System_Navigation::allowed() ) {
+            $items['system'] = array( __( 'System & Diagnostics', 'tools-for-woocommerce' ), admin_url( 'admin.php?page=wc-status' ) );
+            $items = array_merge( $items, DDW_TWC_System_Navigation::links() );
+        }
         return array_filter( $items, static function ( string $key ) use ( $items, $options ): bool {
             while ( isset( $items[$key][2] ) ) {
                 $key = $items[$key][2];
             }
-            return $options[ 'quicknav_' . self::group( $key ) ];
+            return 'system' === $key ? $options['quicknav_system'] : $options[ 'quicknav_' . self::group( $key ) ];
         }, ARRAY_FILTER_USE_KEY );
     }
 
@@ -375,7 +379,7 @@ final class DDW_TWC_QuickNav {
         }
         $secondary = self::ROOT . '-secondary';
         $bar->add_group( array( 'id' => $secondary, 'parent' => self::ROOT, 'meta' => array( 'class' => 'ab-sub-secondary' ) ) );
-        $icons = array( 'orders' => 'clipboard-list', 'shop-pages' => 'store', 'products' => 'package', 'taxonomies' => 'tags', 'analytics' => 'chart-no-axes-combined', 'shipping' => 'truck', 'shiptastic' => 'truck', 'payments' => 'credit-card', 'designer' => 'mail', 'overview' => 'layers', 'customers' => 'users', 'germanized' => 'store', 'documents' => 'file-text', 'recovery' => 'mail-check', 'cartflows' => 'workflow' );
+        $icons = array( 'orders' => 'clipboard-list', 'shop-pages' => 'store', 'products' => 'package', 'taxonomies' => 'tags', 'analytics' => 'chart-no-axes-combined', 'shipping' => 'truck', 'shiptastic' => 'truck', 'payments' => 'credit-card', 'designer' => 'mail', 'overview' => 'layers', 'system' => 'settings', 'customers' => 'users', 'germanized' => 'store', 'documents' => 'file-text', 'recovery' => 'mail-check', 'cartflows' => 'workflow' );
         foreach ( $items as $key => $item ) {
             if ( 'tfwc-settings' === $key ) { continue; }
             [ $label, $path ] = $item;

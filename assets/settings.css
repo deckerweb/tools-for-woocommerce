@@ -310,3 +310,9 @@
 .tfwc-menu-table tr.is-dragging { opacity:.5; }.tfwc-menu-table tr.is-drop-before > td { border-top:4px solid var(--ddw-twc-accent,#2271b1); }.tfwc-menu-table tr.is-drop-after > td { border-bottom:4px solid var(--ddw-twc-accent,#2271b1); }
 .tfwc-menu-zone.is-drop-zone { outline:3px dashed #2271b1; outline-offset:2px; }.tfwc-menu-empty { padding:22px; border:2px dashed #8c8f94; text-align:center; }
 .tfwc-menu-empty[hidden] { display:none; }.tfwc-menu-rename { margin-top:8px; }.tfwc-menu-rename summary { cursor:pointer; color:#2271b1; }.tfwc-menu-rename label { display:block; margin:10px 0; }.tfwc-menu-rename input { display:block; width:100%; max-width:260px; }.tfwc-menu-table td:first-child { min-width:220px; }
+/* Shared module return heading, with a compact setup block above the wide editor. */
+.tfwc-menu-workspace .tfwc-menu-heading { margin:0; padding:16px; border-bottom:1px solid var(--ddw-twc-border); border-radius:9px 9px 0 0; background:#fff; }
+.tfwc-menu-heading h2 { font-size:1.45em; }.tfwc-menu-heading .ddw-twc-module-back:focus-visible { outline:2px solid #2271b1; outline-offset:2px; }
+.tfwc-menu-config { padding:4px 0 16px; border-bottom:1px solid var(--ddw-twc-border); }.tfwc-menu-split-choice { display:block; font-weight:600; }.tfwc-menu-config > .description { margin:8px 0; }
+.tfwc-menu-help { margin-top:12px; }.tfwc-menu-help > summary { display:list-item; width:fit-content; color:#50575e; cursor:pointer; font-weight:600; }.tfwc-menu-help p { max-width:85ch; margin:10px 0 0; }
+.tfwc-menu-suppressed { margin:0 0 16px; padding:10px 14px; border-left:3px solid #ad8a55; border-radius:3px; background:#f6f0e7; }.tfwc-menu-suppressed p { margin:0; }.tfwc-menu-suppressed a { display:inline-block; margin-left:6px; }

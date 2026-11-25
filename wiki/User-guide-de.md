@@ -129,3 +129,5 @@ Unter Analysen gebündelte Berichte folgen dem Analysen-Haupteintrag in Shop ode
 ### Bestelldaten und Adresshinweise in der Mailvorschau
 
 Ohne die gespeicherte Freigabe echter Bestelldaten verwendet die Vorschau vollständige fiktive Musternamen und Musteranschriften. Nach Freigabe zeigt sie bei ausreichender Berechtigung die vorhandenen Namen, Anschriften und Positions-/Variantenangaben der gewählten Bestellung. Fehlende erforderliche Adressfelder werden mit Feldnamen außerhalb der E-Mail angezeigt. Diese Editorhinweise erscheinen nicht in Kundenmails. Fehlende Bestelldaten werden weder ergänzt noch verändert. Die Vorschau-Links bleiben inaktiv; die Vorschau versendet keine E-Mail.
+
+Die Menüverwaltung führt über den Zurück-Pfeil neben „Shop-Menüs“ zur Modulübersicht. Zusätzliche Erklärungen stehen unter „Hinweise zur Menüverwaltung“. Eine separate Hinweisbox verlinkt bei bereits unterdrückten Bereichen zu den Aufräum-Optionen.

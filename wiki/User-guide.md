@@ -129,3 +129,5 @@ Reports grouped under Analytics follow the main Analytics entry into Shop or Man
 ### Order data and address notices in email previews
 
 Without saved permission to use real orders, previews use complete fictional names and addresses. Once enabled, users with the required permissions see the selected order’s available names, addresses and item/variation details. Missing required address fields are listed by name outside the email. These editor notices are not included in customer emails. Missing order values are neither filled in nor changed. Preview links remain inactive; preview requests do not send emails.
+
+Use the return arrow next to Shop menus to open the module overview. Additional explanations are available under About menu management. When areas are suppressed by existing cleanup settings, a separate note links to those options.

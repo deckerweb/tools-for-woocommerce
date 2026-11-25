@@ -2306,3 +2306,15 @@ msgstr ""
 #: includes/admin-menu.php includes/system-navigation.php includes/settings.php
 msgid "Drag to move"
 msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Open Tidy shop options"
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Drag menu entries or use the arrow buttons."
+msgstr ""
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "About menu management"
+msgstr ""

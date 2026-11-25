@@ -7,9 +7,11 @@
 - **New:** Site-wide shop menu editor with Shop/Management assignment, hiding, ordering, source explanations and preview; also works without split menus.
 
 - **New:** Administrator-only System & Diagnostics links, including native subpages and scheduled-action filters, with a separate toolbar toggle.
-- **New:** Optional customer overview for accounts and guests, with configurable columns, address details, account address editing and direct order links.
 
+- **New:** Optional customer overview for accounts and guests, with configurable columns, address details, account address editing and direct order links.
 - **New:** Optional Germanized PDF design with shared email branding, native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
+
+- **Improved:** Menu editor with a consistent return arrow to the module overview, compact setup area and collapsible explanations.
 
 - **Improved:** Email previews show complete fictional sample data or explicitly authorised order data; missing required address fields are identified only in the editor.
 

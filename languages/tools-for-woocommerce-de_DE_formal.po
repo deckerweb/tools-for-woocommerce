@@ -2304,3 +2304,15 @@ msgstr "Seitentitel und Toolbar-Beschriftungen bleiben unverändert. Leer lassen
 #: includes/admin-menu.php includes/system-navigation.php includes/settings.php
 msgid "Drag to move"
 msgstr "Zum Verschieben ziehen"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Open Tidy shop options"
+msgstr "Aufräum-Optionen öffnen"
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "Drag menu entries or use the arrow buttons."
+msgstr "Menüpunkte ziehen oder mit den Pfeiltasten verschieben."
+
+#: includes/admin-menu.php includes/system-navigation.php includes/settings.php
+msgid "About menu management"
+msgstr "Hinweise zur Menüverwaltung"

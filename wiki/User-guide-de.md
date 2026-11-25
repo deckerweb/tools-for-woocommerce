@@ -62,7 +62,7 @@ Das Add-on bleibt ohne WooCommerce aktivierbar: abhängige Shop-Funktionen pausi
 
 ### Germanized-PDF-Gestaltung
 
-Module → Germanized-PDF-Gestaltung öffnen. Die optionale Integration benötigt Germanized Pro ab 4.3.10 mit StoreaBill ab 3.7.3. Die native Rechnungsfunktion muss aktiv sein; die Lieferscheinvorschau benötigt außerdem die native Shiptastic-Integration. Ohne diese Voraussetzungen pausieren PDF-Aktionen; das gespeicherte Profil bleibt bearbeitbar.
+Module → Germanized-PDF-Gestaltung öffnen. Die optionale Integration benötigt Germanized Pro ab 4.3.10 mit StoreaBill ab 3.7.3. Rechnungsvorschauen benötigen die aktive native Rechnungsfunktion. Lieferscheine hängen in Pro 4.x ebenfalls davon ab; Pro 5.x verwendet ein eigenes Versanddokument-Paket. Die Lieferscheinvorschau benötigt die native Shiptastic-Integration. Ohne diese Voraussetzungen pausieren PDF-Aktionen; das gespeicherte Profil bleibt bearbeitbar.
 
 Ein gemeinsames PNG-/JPEG-Logo, Akzent- und Textfarbe sowie einen Schriftstil mit oder ohne Serifen speichern. Dazu ein schlichtes Grundlayout oder eine Akzentlinie, normale oder kompakte Tabellenabstände und 10–30 mm Seitenrand wählen. Die PDF-Schriften liegen lokal mit ihrer freien Lizenz bei; ein externer Schriftdienst wird nicht verwendet. E-Mails verwenden passende Systemschriften als Rückfall.
 

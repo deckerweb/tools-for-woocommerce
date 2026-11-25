@@ -148,6 +148,11 @@ final class DDW_TWC_Email_Designer {
         $class = get_class( $email );
         if ( self::VERIFY_CLASS === $class ) { return self::VERIFY_ID; }
         if ( self::email_source( $email ) ) {
+            // StoreaBill 4 moves this existing mail to a shared class; retain its 4.x design key.
+            if ( 'sab_packing_slip' === $email->id && 'Vendidero\\StoreaBill\\Emails\\ShipmentDocumentAdmin' === $class ) {
+                $legacy = 'Vendidero\\Germanized\\Pro\\StoreaBill\\PackingSlip\\Email';
+                return 'WC_Email_TfWC_GZD_' . substr( hash( 'sha256', $legacy . ':' . $email->id ), 0, 24 );
+            }
             $key = array_search( $email, WC()->mailer()->get_emails(), true );
             if ( ! $key ) {
                 foreach ( WC()->mailer()->get_emails() as $registered_key => $registered ) {
@@ -211,6 +216,11 @@ final class DDW_TWC_Email_Designer {
 
     private static function clean( $input, bool $branding_only = false ): array {
         $input = is_array( $input ) ? $input : array();
+        $old_key = 'WC_Email_TfWC_GZD_' . substr( hash( 'sha256', 'Vendidero\\Germanized\\Pro\\StoreaBill\\PackingSlip\\Email:sab_packing_slip' ), 0, 24 );
+        $new_key = 'WC_Email_TfWC_GZD_' . substr( hash( 'sha256', 'Vendidero\\StoreaBill\\Emails\\ShipmentDocumentAdmin:sab_packing_slip' ), 0, 24 );
+        if ( is_array( $input['templates'] ?? null ) && ! isset( $input['templates'][$old_key] ) && isset( $input['templates'][$new_key] ) ) {
+            $input['templates'][$old_key] = $input['templates'][$new_key];
+        }
         $style = $input['style'] ?? '';
         $out = array( 'style' => is_string( $style ) && isset( self::styles()[ $style ] ) ? $style : 'studio', 'templates' => array() );
         $out['typeface'] = in_array( $input['typeface'] ?? '', array( 'sans', 'serif' ), true ) ? $input['typeface'] : '';

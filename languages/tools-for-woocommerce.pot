@@ -1413,7 +1413,7 @@ msgid "You cannot manage document designs."
 msgstr ""
 
 #: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
-msgid "The PDF preview is unavailable. Save the profile and check that native Germanized invoicing and, for packing slips, Shiptastic are enabled."
+msgid "The PDF preview is unavailable. Save the profile and check that the required native document features and, for packing slips, Shiptastic are enabled."
 msgstr ""
 
 #: includes/germanized-pdf.php includes/settings.php includes/email-designer.php

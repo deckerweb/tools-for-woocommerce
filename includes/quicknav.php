@@ -221,6 +221,12 @@ final class DDW_TWC_QuickNav {
                     $items[$key] = array( 'storeabill' === $name ? 'Germanized Pro' : wp_strip_all_tags( $module->get_label() ), $module->get_link(), 'germanized' );
                     if ( is_callable( array( $module, 'get_sections' ) ) ) {
                         self::section_links( $items, $key, $module->get_sections(), $module->get_link() );
+                        if ( 'storeabill' === $name ) {
+                            foreach ( array( 'packing_slips', 'commercial_invoices' ) as $section ) {
+                                $node = $key . '-' . $section;
+                                if ( isset( $items[$node] ) ) { $items[$node][1] = DDW_TWC_Germanized_PDF::settings_url( $section, $items[$node][1] ); }
+                            }
+                        }
                     }
                 }
             } elseif ( in_array( $tab, array( 'general', 'products', 'tax', 'account', 'email', 'integration', 'advanced' ), true ) ) {

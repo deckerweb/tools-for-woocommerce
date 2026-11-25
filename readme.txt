@@ -66,6 +66,8 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 
 = 1.1.0 — 2026-11-16 =
 
+* Fixed: Preserve packing-slip email designs across Germanized Pro 4.x/5.x and resolve relocated shipment settings through the native API.
+
 * New: Optional Germanized PDF design with shared email branding, protected native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
 
 * Fixed: QuickNav and the shop overview preserve the active settings section when reading navigation links, keeping WooCommerce settings pages visible.

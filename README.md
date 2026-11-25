@@ -174,7 +174,7 @@ Use `tfwc_quicknav_products_links` or `tfwc_quicknav_taxonomies_links` to add li
 
 ### Germanized PDF design
 
-Open Modules → Germanized PDF design. The optional integration requires Germanized Pro 4.3.10+ with StoreaBill 3.7.3+. Native invoicing must be enabled; packing-slip previews also require the native Shiptastic integration. Without these dependencies, PDF actions pause while the saved profile remains editable.
+Open Modules → Germanized PDF design. The optional integration requires Germanized Pro 4.3.10+ with StoreaBill 3.7.3+. Invoice previews require active native invoicing. Packing slips also depend on invoicing in Pro 4.x; Pro 5.x provides a separate shipment-document package. Packing-slip previews require the native Shiptastic integration. Without these dependencies, PDF actions pause while the saved profile remains editable.
 
 Save a shared PNG/JPEG logo, accent and text colors, and a sans-serif or serif style. Choose a clean or accent-rule layout, regular or compact item-table spacing, and 10–30 mm page margins. PDF fonts are bundled locally under their included free license; no external font service is used. Email uses appropriate system-font fallbacks.
 

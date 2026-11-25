@@ -1411,8 +1411,8 @@ msgid "You cannot manage document designs."
 msgstr "Keine Berechtigung zum Verwalten von Dokumentgestaltungen."
 
 #: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
-msgid "The PDF preview is unavailable. Save the profile and check that native Germanized invoicing and, for packing slips, Shiptastic are enabled."
-msgstr "Die PDF-Vorschau ist nicht verfügbar. Bitte das Profil speichern und prüfen, ob die Germanized-Rechnungsfunktion und für Lieferscheine auch Shiptastic aktiviert sind."
+msgid "The PDF preview is unavailable. Save the profile and check that the required native document features and, for packing slips, Shiptastic are enabled."
+msgstr "Die PDF-Vorschau ist nicht verfügbar. Bitte das Profil speichern und prüfen, ob die benötigten nativen Dokumentfunktionen und für Lieferscheine auch Shiptastic aktiviert sind."
 
 #: includes/germanized-pdf.php includes/settings.php includes/email-designer.php
 msgid "WooCommerce is required for email branding transfer."

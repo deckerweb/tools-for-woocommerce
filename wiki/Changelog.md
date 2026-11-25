@@ -4,6 +4,8 @@
 
 ### 1.1.0
 
+- **Fixed:** Preserve packing-slip email designs across Germanized Pro 4.x/5.x and resolve relocated shipment settings through the native API.
+
 - **New:** Optional Germanized PDF design with shared email branding, native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
 
 ### 1.0.0 — 2026-11-13

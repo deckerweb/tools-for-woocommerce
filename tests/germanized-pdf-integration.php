@@ -45,6 +45,19 @@ wp_set_current_user(1);
             wp_update_post(['ID'=>$copy,'post_status'=>'draft']);
             wp_set_current_user(0);$check(is_wp_error(DDW_TWC_Germanized_PDF::template($copy)),'Anonymous object access denied');wp_set_current_user(1);
         }
+        $mail_key='WC_Email_TfWC_GZD_'.substr(hash('sha256','Vendidero\\Germanized\\Pro\\StoreaBill\\PackingSlip\\Email:sab_packing_slip'),0,24);
+        $emails=(new ReflectionMethod(DDW_TWC_Email_Designer::class,'emails'))->invoke(null);
+        $check(isset($emails[$mail_key])&&$emails[$mail_key]->id==='sab_packing_slip','Stable 4.x/5.x packing mail design ID');
+        $new_key='WC_Email_TfWC_GZD_'.substr(hash('sha256','Vendidero\\StoreaBill\\Emails\\ShipmentDocumentAdmin:sab_packing_slip'),0,24);
+        $design=(new ReflectionMethod(DDW_TWC_Email_Designer::class,'clean'))->invoke(null,['templates'=>[$new_key=>['enabled'=>true,'subject'=>'Preserved']]]);
+        $check($design['templates'][$mail_key]['subject']==='Preserved','Retain intermediate 5.x mail key on both branches');
+        if(version_compare(WC_GERMANIZED_PRO_VERSION,'5.0.0','>=')){
+            $invoice=sab_get_document_templates(['invoice'],false)[0];$cancel=sab_get_document_templates(['invoice_cancellation'],false)[0];
+            $copy=DDW_TWC_Germanized_PDF::change('copy',$cancel->get_id(),DDW_TWC_Germanized_PDF::revision($cancel->get_id()));
+            $native=sab_get_document_template($copy);$native->set_linked_template_id($invoice->get_id());$native->save();
+            $check($copy===DDW_TWC_Germanized_PDF::change('apply',$copy,DDW_TWC_Germanized_PDF::revision($copy)),'Apply linked cancellation copy');
+            $check($invoice->get_id()===sab_get_document_template($copy)->get_linked_template_id(),'Preserve native invoice/cancellation template association');
+        }
         $state=DDW_TWC_Email_Designer::export_state();$fingerprint=hash('sha256',serialize([$state,DDW_TWC_Germanized_PDF::profile()]));
         $check(true===DDW_TWC_Germanized_PDF::mail_draft($fingerprint),'Branding into draft');
         $after=DDW_TWC_Email_Designer::export_state();$check(($state['live']??null)===($after['live']??null),'Published mail unchanged');

@@ -47,6 +47,17 @@ final class DDW_TWC_Germanized_PDF {
             && function_exists( 'sab_document_add_inline_style' );
     }
 
+    /** Resolve relocated shipment settings through the native API, retaining 4.x URLs. @param string $section Native legacy section. @param string $fallback Existing section URL. @return string */
+    public static function settings_url( string $section, string $fallback ): string {
+        $types = array( 'packing_slips' => 'packing_slip', 'commercial_invoices' => 'commercial_invoice' );
+        $api = '\\Vendidero\\StoreaBill\\Shipments\\Settings';
+        if ( isset( $types[$section] ) && is_callable( array( $api, 'get_registered_sections' ) ) && is_callable( array( $api, 'get_settings_url' ) ) ) {
+            $registered = $api::get_registered_sections();
+            if ( isset( $registered[$types[$section]] ) ) { return $api::get_settings_url( $types[$section] ); }
+        }
+        return $fallback;
+    }
+
     /** Return the module URL. @return string */
     public static function url(): string { return add_query_arg( 'tab', 'pdf', DDW_TWC_Settings::url() ); }
 
@@ -242,7 +253,7 @@ final class DDW_TWC_Germanized_PDF {
                     if ( ! is_wp_error( $result ) ) { exit; }
                 }
             }
-            $result = new WP_Error( 'tfwc_pdf_preview', __( 'The PDF preview is unavailable. Save the profile and check that native Germanized invoicing and, for packing slips, Shiptastic are enabled.', 'tools-for-woocommerce' ) );
+            $result = new WP_Error( 'tfwc_pdf_preview', __( 'The PDF preview is unavailable. Save the profile and check that the required native document features and, for packing slips, Shiptastic are enabled.', 'tools-for-woocommerce' ) );
         } else { $result = self::change( $operation, $id, $revision ); }
         if ( is_wp_error( $result ) ) { wp_die( esc_html( $result->get_error_message() ), '', array( 'response' => 409 ) ); }
         wp_safe_redirect( add_query_arg( array( 'pdf-result' => 'saved', 'pdf-template' => is_int( $result ) ? $result : $id ), self::url() ) );

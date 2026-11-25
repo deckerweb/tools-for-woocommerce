@@ -12,7 +12,7 @@ final class DDW_TWC_Settings {
     public static function defaults() {
         return array(
             'quicknav_enabled' => false, 'quicknav_operations' => true, 'quicknav_settings' => true, 'quicknav_extensions' => true,
-            'recovery_branding' => false,
+            'recovery_branding' => false, 'customers_enabled' => false,
             'pdf_enabled' => false, 'pdf_logo' => 0, 'pdf_accent' => '#33412a', 'pdf_ink' => '#20221d', 'pdf_font' => 'sans', 'pdf_layout' => 'plain', 'pdf_density' => 'regular', 'pdf_margin' => 15,
             'hide_wpcom_column' => false, 'hide_wpcom_prompts' => false, 'block_wpcom_connections' => false,
             'quicknav_label' => '', 'quicknav_icon' => 'shopping-cart', 'quicknav_products' => '', 'quicknav_product_new_tab' => false,
@@ -342,6 +342,7 @@ final class DDW_TWC_Settings {
             'offers' => array( __( 'Free offers', 'tools-for-woocommerce' ), __( 'Free shipping, downloads and voluntary support.', 'tools-for-woocommerce' ), 'standard' !== $options['operation_mode'] ),
             'catalog' => array( __( 'Catalog', 'tools-for-woocommerce' ), __( 'Present products and receive enquiries.', 'tools-for-woocommerce' ), $options['catalog_enabled'] ),
             'rules' => array( __( 'Cart Rules', 'tools-for-woocommerce' ), __( 'Quantity and order value limits.', 'tools-for-woocommerce' ), $options['rules_enabled'] ),
+            'customers' => array( __( 'Customer overview', 'tools-for-woocommerce' ), __( 'Customer accounts, guest orders, addresses and order links.', 'tools-for-woocommerce' ), $options['customers_enabled'] ),
             'email' => array( __( 'Email Designer', 'tools-for-woocommerce' ), __( 'Preview preferences and recovery email branding.', 'tools-for-woocommerce' ), null ),
             'pdf' => array( __( 'Germanized PDF design', 'tools-for-woocommerce' ), __( 'Shared branding and native PDF template copies.', 'tools-for-woocommerce' ), $options['pdf_enabled'] ),
         );
@@ -380,6 +381,7 @@ final class DDW_TWC_Settings {
             'tidy' => self::tidy_fields( $options ),
             'quicknav' => self::quicknav_fields( $options ),
             'pdf' => DDW_TWC_Germanized_PDF::fields( $options ),
+            'customers' => self::customer_fields( $options ),
             'email' => self::email_fields( $options ),
             'offers' => self::offer_fields( $options ),
             'catalog' => self::catalog_fields( $options ),
@@ -398,10 +400,22 @@ final class DDW_TWC_Settings {
         echo '</div>';
     }
 
+    /** Render the optional customer module configuration.
+     * @param array $options Current site settings.
+     * @return void
+     */
+    private static function customer_fields( array $options ): void {
+        self::checkbox( 'customers_enabled', __( 'Enable customer overview', 'tools-for-woocommerce' ), $options );
+        echo '<p>' . esc_html__( 'Adds a WooCommerce submenu and a QuickNav entry for administrators and shop managers. Guest addresses come from individual orders; account address changes never update past orders.', 'tools-for-woocommerce' ) . '</p>';
+        if ( $options['customers_enabled'] && current_user_can( 'manage_woocommerce' ) ) {
+            echo '<p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=tfwc-customers' ) ) . '">' . esc_html__( 'Open customer overview', 'tools-for-woocommerce' ) . '</a></p>';
+        }
+    }
+
     /** Resolve a settings page from its allowlisted URL parameter. */
     private static function requested_tab(): string {
         $tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
-        return in_array( $tab, array( 'tidy', 'quicknav', 'pdf', 'email', 'offers', 'catalog', 'rules', 'management' ), true ) ? $tab : 'modules';
+        return in_array( $tab, array( 'tidy', 'quicknav', 'pdf', 'email', 'offers', 'catalog', 'rules', 'customers', 'management' ), true ) ? $tab : 'modules';
     }
 
     /** Return the direct URL of a settings section. */
@@ -420,6 +434,7 @@ final class DDW_TWC_Settings {
                 in_array( $key, array( 'recovery_branding', 'preview_real_orders', 'preview_external_images' ), true ) => 'email',
                 str_starts_with( $key, 'quicknav_' ) => 'quicknav',
                 str_starts_with( $key, 'pdf_' ) => 'pdf',
+                str_starts_with( $key, 'customers_' ) => 'customers',
                 default => 'tidy',
             };
             return $tab === $owner;

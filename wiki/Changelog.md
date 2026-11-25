@@ -4,7 +4,10 @@
 
 ### 1.1.0
 
+- **New:** Optional customer overview for accounts and guests, with configurable columns, address details, account address editing and direct order links.
 - **New:** Optional Germanized PDF design with shared email branding, native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
+
+- **Improved:** QuickNav shows only populated order statuses with native counts and a shorter Shop settings label.
 - **Improved:** Clear PDF preview and editing areas, explicit confirmations, native settings links and module placement below the Email Designer.
 
 - **Fixed:** Changelog categories consistently follow the prescribed order.

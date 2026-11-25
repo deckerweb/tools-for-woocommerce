@@ -1744,3 +1744,259 @@ msgstr ""
 #: includes/germanized-pdf.php
 msgid "Enable JavaScript to confirm these changes. Without confirmation, no transfer is performed."
 msgstr ""
+
+#: includes/customers.php
+msgid "Customer overview"
+msgstr ""
+
+#: includes/customers.php
+msgid "Customer accounts, guest orders, addresses and order links."
+msgstr ""
+
+#: includes/customers.php
+msgid "Enable customer overview"
+msgstr ""
+
+#: includes/customers.php
+msgid "Adds a WooCommerce submenu and a QuickNav entry for administrators and shop managers. Guest addresses come from individual orders; account address changes never update past orders."
+msgstr ""
+
+#: includes/customers.php
+msgid "Open customer overview"
+msgstr ""
+
+#: includes/customers.php
+msgid "Name"
+msgstr ""
+
+#: includes/customers.php
+msgid "Type"
+msgstr ""
+
+#: includes/customers.php
+msgid "Email"
+msgstr ""
+
+#: includes/customers.php
+msgid "City"
+msgstr ""
+
+#: includes/customers.php
+msgid "Orders"
+msgstr ""
+
+#: includes/customers.php
+msgid "Last order"
+msgstr ""
+
+#: includes/customers.php
+msgid "Customer account"
+msgstr ""
+
+#: includes/customers.php
+msgid "Guest"
+msgstr ""
+
+#: includes/customers.php
+msgid "Loading…"
+msgstr ""
+
+#: includes/customers.php
+msgid "No customers found."
+msgstr ""
+
+#: includes/customers.php
+msgid "Previous"
+msgstr ""
+
+#: includes/customers.php
+msgid "Next"
+msgstr ""
+
+#: includes/customers.php
+msgid "Billing address"
+msgstr ""
+
+#: includes/customers.php
+msgid "Shipping address"
+msgstr ""
+
+#: includes/customers.php
+msgid "Edit addresses"
+msgstr ""
+
+#: includes/customers.php
+msgid "Save addresses"
+msgstr ""
+
+#: includes/customers.php
+msgid "Cancel"
+msgstr ""
+
+#: includes/customers.php
+msgid "Address changes apply to the customer account only. Past orders are unchanged."
+msgstr ""
+
+#: includes/customers.php
+msgid "Guest orders are grouped by billing email. This does not confirm a shared identity. Addresses below come from the latest accessible order."
+msgstr ""
+
+#: includes/customers.php
+msgid "Date"
+msgstr ""
+
+#: includes/customers.php
+msgid "Status"
+msgstr ""
+
+#: includes/customers.php
+msgid "Total"
+msgstr ""
+
+#: includes/customers.php
+msgid "Open order"
+msgstr ""
+
+#: includes/customers.php
+msgid "No orders found."
+msgstr ""
+
+#: includes/customers.php
+msgid "Address saved."
+msgstr ""
+
+#: includes/customers.php
+msgid "The request failed. Please try again."
+msgstr ""
+
+#: includes/customers.php
+msgid "Copy link"
+msgstr ""
+
+#: includes/customers.php
+msgid "Customer details"
+msgstr ""
+
+#: includes/customers.php
+msgid "Address source"
+msgstr ""
+
+#: includes/customers.php
+msgid "More orders"
+msgstr ""
+
+#: includes/customers.php
+msgid "First name"
+msgstr ""
+
+#: includes/customers.php
+msgid "Last name"
+msgstr ""
+
+#: includes/customers.php
+msgid "Company"
+msgstr ""
+
+#: includes/customers.php
+msgid "Address line 1"
+msgstr ""
+
+#: includes/customers.php
+msgid "Address line 2"
+msgstr ""
+
+#: includes/customers.php
+msgid "State / region"
+msgstr ""
+
+#: includes/customers.php
+msgid "Page"
+msgstr ""
+
+#: includes/customers.php
+msgid "Search"
+msgstr ""
+
+#: includes/customers.php
+msgid "Refresh"
+msgstr ""
+
+#: includes/customers.php
+msgid "You cannot access this customer overview."
+msgstr ""
+
+#: includes/customers.php
+msgid "Find customer accounts and guests, check addresses and open their orders."
+msgstr ""
+
+#: includes/customers.php
+msgid "Search name, email or city"
+msgstr ""
+
+#: includes/customers.php
+msgid "Customer type"
+msgstr ""
+
+#: includes/customers.php
+msgid "All"
+msgstr ""
+
+#: includes/customers.php
+msgid "Customer accounts"
+msgstr ""
+
+#: includes/customers.php
+msgid "Guests"
+msgstr ""
+
+#: includes/customers.php
+msgid "Sort by"
+msgstr ""
+
+#: includes/customers.php
+msgid "Sort direction"
+msgstr ""
+
+#: includes/customers.php
+msgid "Ascending"
+msgstr ""
+
+#: includes/customers.php
+msgid "Descending"
+msgstr ""
+
+#: includes/customers.php
+msgid "Visible columns"
+msgstr ""
+
+#: includes/customers.php
+msgid "Uses the WooCommerce customer index. Missing customers may require updating the native Analytics customer data."
+msgstr ""
+
+#: includes/customers.php
+msgid "Customer pages"
+msgstr ""
+
+#: includes/customers.php
+msgid "Customer not found."
+msgstr ""
+
+#: includes/customers.php
+msgid "This customer address cannot be edited."
+msgstr ""
+
+#: includes/customers.php
+msgid "The address has changed. Reload the customer before saving again."
+msgstr ""
+
+#: includes/customers.php
+msgid "Choose a valid country."
+msgstr ""
+
+#: includes/customers.php
+msgid "Check the postcode for the selected country."
+msgstr ""
+
+#: includes/customers.php
+msgid "Check the state or region for the selected country."
+msgstr ""

@@ -39,6 +39,8 @@ Version 1.1.0 · WordPress 7.0+ · PHP 8.3+ · WooCommerce 11.1.2+
 
 <a id="section-1"></a>
 
+The optional **Customer overview** module adds a compact WooCommerce customer list with search, filters and selectable columns. Details show contact information, billing/shipping addresses and linked orders. Authorized shop staff can edit account addresses without changing past orders. Guests are grouped by billing email, with addresses attributed to their source order.
+
 ## Installation and first steps
 
 1. Use PHP 8.3+, WordPress 7.0+ and WooCommerce 11.1.2+.

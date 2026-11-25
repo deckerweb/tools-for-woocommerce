@@ -144,7 +144,7 @@ final class DDW_TWC_Admin_Menu {
         $path = $args['path'] ?? '';
         $type = $args['post_type'] ?? '';
         if ( 'wc-orders' === $page || 'shop_order' === $type ) { return 10; }
-        if ( 'wc-admin' === $page && '/customers' === $path ) { return 20; }
+        if ( 'tfwc-customers' === $page || ( 'wc-admin' === $page && '/customers' === $path ) ) { return 20; }
         if ( 'product' === $type && ! $page && 'edit.php' === $file ) { return 30; }
         if ( 'product' === $type && 'post-new.php' === $file ) { return 31; }
         if ( 'product' === $type && ( 'edit-tags.php' === $file || 'product_attributes' === $page ) ) { return 32; }

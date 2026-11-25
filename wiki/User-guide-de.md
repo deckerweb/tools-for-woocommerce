@@ -77,3 +77,13 @@ Originale und veröffentlichte Vorlagen sind geschützt. Dynamische Blöcke blei
 Das Erscheinungsbild lässt sich aus der wirksamen E-Mail-Gestaltung übernehmen oder auf einen E-Mail-Entwurf übertragen. Die veröffentlichte E-Mail-Gestaltung ändert sich erst nach bewusster Veröffentlichung im E-Mail-Designer. Das PDF wird nicht aus dem E-Mail-HTML konvertiert.
 
 Angewendete PDF-Gestaltungen verwenden einen gespeicherten Stand: Spätere Profiländerungen müssen erneut gezielt auf einen Entwurf angewendet werden. Archivierte PDFs werden nicht neu erzeugt. Rechnungsnummern, Berechnung, Festschreibung, Bestellablauf und Versandzeitpunkte bleiben unverändert. Vorlagen und Dokumentdaten einschließlich der erstellten Kopien bleiben bei Deinstallation erhalten. Der Einstellungstransfer enthält weder Dokumentvorlagen noch Medien: Das Logo auf der Zielwebsite nach einem Import erneut auswählen.
+
+## Kundenübersicht
+
+Unter Tools for WooCommerce → Module → Kundenübersicht aktivieren. Anschließend ist die Seite im WooCommerce-Untermenü und über QuickNav → Kunden erreichbar, auch für Shopmanager mit den passenden Bestellberechtigungen.
+
+Nach Name, E-Mail oder Ort suchen und nach Kundenkonten/Gästen filtern. Spalten über „Sichtbare Spalten“ wählen; die Auswahl bleibt für diesen Benutzer in diesem Browser gespeichert. Ein Klick auf den Namen öffnet die direkt verlinkbare Einzelansicht.
+
+Bei Kundenkonten „Adressen bearbeiten“ wählen und ausdrücklich speichern. Das betrifft nur die gespeicherten Kontoadressen, nicht frühere Bestellungen. Bei zwischenzeitlicher Änderung zunächst neu laden. Gastbestellungen werden nach Rechnungs-E-Mail gebündelt; das bestätigt keine gemeinsame Identität. Die gezeigten Gastadressen stammen aus der neuesten zugänglichen Bestellung. Korrekturen erfolgen über deren Bestelllink.
+
+Die Liste verwendet den nativen WooCommerce-Kundenindex, keine zusätzliche Kundendatenbank. Bei fehlenden Einträgen gegebenenfalls die nativen Analytics-Kundendaten aktualisieren. Deaktivieren des Moduls erhält Kunden, Bestellungen und Adressen.

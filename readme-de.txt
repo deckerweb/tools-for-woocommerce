@@ -66,9 +66,10 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 
 = 1.1.0 — 2026-11-16 =
 
+* Neu: Optionale Kundenübersicht für Kundenkonten und Gäste mit wählbaren Spalten, Adressdetails, Bearbeitung von Kontoadressen und direkten Bestellverknüpfungen.
 * Neu: Optionale Germanized-PDF-Gestaltung mit gemeinsamem E-Mail-Erscheinungsbild, geschützten nativen Entwurfskopien, PDF-Vorschau und bewusster Übernahme für Rechnungen, Stornierungen und Lieferscheine.
-* Neu: Getrennte Optionen für die WordPress.com-Benutzerspalte, Jetpack-Verbindungswerbung und das Sperren neuer Verbindungen. WooCommerce.com-Updates bleiben unberührt.
 
+* Neu: Getrennte Optionen für die WordPress.com-Benutzerspalte, Jetpack-Verbindungswerbung und das Sperren neuer Verbindungen. WooCommerce.com-Updates bleiben unberührt.
 * Neu: Der E-Mail-Designer zeigt konfigurierte PDF-Anhänge von WP Overnight. Die Shop-Übersicht verlinkt auf die PDF-Dokumenteinstellungen.
 
 * Neu: QuickNav bietet Bestellstatus-Filter und Schnellzugriffe auf Shop-Seiten mit Ansicht und Bearbeitung.
@@ -80,7 +81,9 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 * Neu: Branding und Beispielvorschau für Recovery-Mails.
 
 * Neu: Vorschau nach Zahlungsstatus, Anzeigeoptionen für Bestellpositionen und Bestellnummernsuche.
+
 * Neu: Decorator-Übernahmehilfe für veröffentlichte Mail-Einstellungen und Import in einen Entwurf.
+* Verbessert: QuickNav zeigt nur belegte Bestellstatus mit nativen Anzahlen und der kürzeren Beschriftung Shop-Einstellungen.
 * Verbessert: Klare Bereiche für PDF-Vorschau und Bearbeitung, ausdrückliche Bestätigungen beim Ersetzen von Gestaltungswerten, direkte Germanized-Einstellungslinks und PDF-Modul unter dem E-Mail-Designer.
 * Verbessert: QuickNav bietet eine eigene Seite für persönliche Menüfavoriten und kann Produktansicht und Vorschau in einem neuen Tab öffnen.
 * Verbessert: Kompakte, durchsuchbare QuickNav-Favoriten und verschachtelte Einstellungslinks für WooCommerce, Germanized und PDF-Rechnungen.

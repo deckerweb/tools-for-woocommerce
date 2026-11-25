@@ -94,3 +94,5 @@
 #wpadminbar .tfwc-icon-tags { --tfwc-icon: url("quicknav/tags.svg"); }
 #wpadminbar .tfwc-icon-truck { --tfwc-icon: url("quicknav/truck.svg"); }
 #wpadminbar .tfwc-icon-workflow { --tfwc-icon: url("quicknav/workflow.svg"); }
+
+#wpadminbar .tfwc-current-order-view > .ab-item { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

@@ -1,0 +1,27 @@
+#tfwc-customers [hidden] { display:none !important; }
+.tfwc-customer-tools { display:flex; gap:14px; align-items:end; flex-wrap:wrap; margin:20px 0; }
+.tfwc-customer-tools label { display:grid; gap:6px; font-weight:600; }
+.tfwc-customer-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:start; }
+.tfwc-customer-layout:has(aside:not([hidden])) { grid-template-columns:minmax(0,1fr) minmax(340px,430px); }
+.tfwc-customer-table { overflow-x:auto; }
+#tfwc-customers table td { vertical-align:middle; padding:14px 10px; overflow-wrap:anywhere; }
+#tfwc-customers table th { padding:12px 10px; }
+#tfwc-customer-detail { background:#fff; border:1px solid #dcdcde; border-radius:10px; padding:20px; position:sticky; top:48px; max-height:calc(100vh - 80px); overflow:auto; box-shadow:0 3px 12px #00000009; }
+.tfwc-customer-panel-header { display:flex; align-items:start; gap:10px; justify-content:space-between; }
+.tfwc-customer-panel-header h2 { margin-top:0; }
+.tfwc-customer-badge { display:inline-block; border-radius:5px; padding:3px 8px; background:#f0f0f1; font-size:12px; }
+.tfwc-customer-addresses address { font-style:normal; line-height:1.6; }
+.tfwc-customer-order { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:12px 0; border-top:1px solid #dcdcde; }
+#tfwc-customer-pagination { display:flex; gap:12px; align-items:center; margin:18px 0; }
+#tfwc-customer-columns label { display:inline-flex; gap:5px; margin:12px 16px 8px 0; align-items:center; }
+#tfwc-customer-detail fieldset { border:1px solid #dcdcde; padding:12px; margin:14px 0; }
+#tfwc-customer-detail legend { font-weight:600; }
+#tfwc-customer-detail form label { display:grid; gap:4px; margin:10px 0; }
+#tfwc-customer-detail form input,#tfwc-customer-detail form select { width:100%; max-width:100%; }
+#tfwc-customer-detail nav { display:flex; gap:10px; margin-top:15px; }
+@media(max-width:1100px) { .tfwc-customer-layout:has(aside:not([hidden])) { grid-template-columns:minmax(0,1fr); } #tfwc-customer-detail { position:static; max-height:none; } }
+
+.ddw-twc-root:has(#tfwc-customers) { max-width:1600px; }
+#tfwc-customers table { min-width:760px; }
+#tfwc-customer-detail > a { display:inline-block; margin:6px 0 12px; }
+#tfwc-customer-detail > .tfwc-customer-badge { display:block; width:fit-content; margin:10px 0; }

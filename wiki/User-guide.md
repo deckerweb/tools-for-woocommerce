@@ -77,3 +77,13 @@ Original and published templates are protected. Existing dynamic blocks are reta
 Branding can be imported from the effective email design or transferred to an email draft. The published email design is unchanged until deliberately published in the Email Designer. The PDF is not a conversion of email HTML.
 
 Applied PDF designs use a saved snapshot: later profile changes need another deliberate application to a draft. Archived PDFs are not regenerated. Invoice numbering, calculation, finalization, order processing and delivery timing are unchanged. Existing document/template data, including module-created copies, remain on uninstall. Settings transfer does not include document templates or media: select the destination site's logo again after import.
+
+## Customer overview
+
+Enable Tools for WooCommerce → Modules → Customer overview. The workspace then appears in the WooCommerce submenu and QuickNav → Customers, including for shop managers with the required order permissions.
+
+Search by name, email or city and filter accounts/guests. Choose visible columns; preferences stay in this browser for the current user. Click a name to open directly linkable details.
+
+For accounts, choose Edit addresses and explicitly save. This changes saved account addresses only, never past orders. Reload if another edit has occurred. Guest orders are grouped by billing email; this does not prove a shared identity. Guest addresses come from the latest accessible order, linked as their source. Correct an individual order using its order link.
+
+The list uses WooCommerce’s native customer index, not a separate customer database. Missing entries may require updating native Analytics customer data. Disabling the module preserves customers, orders and addresses.

@@ -21,15 +21,32 @@ final class DDW_TWC_QuickNav {
         }
     }
 
+    /** Count registered order statuses using WooCommerce's active datastore/cache.
+     * @return array<string,int> Nonempty status counts, excluding internal drafts.
+     */
+    public static function order_counts(): array {
+        $counts = array();
+        $native = \Automattic\WooCommerce\Utilities\OrderUtil::get_count_for_type( 'shop_order' );
+        foreach ( wc_get_order_statuses() as $status => $label ) {
+            $object = get_post_status_object( $status );
+            if ( ! $object || ! $object->show_in_admin_status_list ) { continue; }
+            $count = (int) apply_filters( 'woocommerce_shop_order_list_table_order_count', (int) ( $native[$status] ?? 0 ), array( $status ) );
+            if ( $count > 0 ) { $counts[$status] = $count; }
+        }
+        return $counts;
+    }
+
     private static function items(): array {
         $items = array();
         if ( current_user_can( 'edit_shop_orders' ) ) {
             $hpos = wc_get_container()->get( Automattic\WooCommerce\Internal\DataStores\Orders\CustomOrdersTableController::class )->custom_orders_table_usage_is_enabled();
             $orders_url = admin_url( $hpos ? 'admin.php?page=wc-orders' : 'edit.php?post_type=shop_order' );
             $items['orders'] = array( __( 'Orders', 'woocommerce' ), $orders_url );
-            $items['order-list'] = array( __( 'All orders', 'tools-for-woocommerce' ), $orders_url, 'orders' );
+            $counts = self::order_counts();
+            $items['order-list'] = array( __( 'All orders', 'tools-for-woocommerce' ) . ' (' . number_format_i18n( array_sum( array_filter( $counts, static fn( $status ) => (bool) get_post_status_object( $status )->show_in_admin_all_list, ARRAY_FILTER_USE_KEY ) ) ) . ')', $orders_url, 'orders' );
             foreach ( wc_get_order_statuses() as $status => $label ) {
-                $items[ 'order-status-' . sanitize_key( $status ) ] = array( $label, add_query_arg( $hpos ? 'status' : 'post_status', $status, $orders_url ), 'orders' );
+                if ( empty( $counts[$status] ) ) { continue; }
+                $items[ 'order-status-' . sanitize_key( $status ) ] = array( $label . ' (' . number_format_i18n( $counts[$status] ) . ')', add_query_arg( $hpos ? 'status' : 'post_status', $status, $orders_url ), 'orders' );
             }
         }
         if ( current_user_can( 'edit_shop_orders' ) || current_user_can( 'edit_products' ) || current_user_can( 'manage_woocommerce' ) ) {
@@ -80,12 +97,12 @@ final class DDW_TWC_QuickNav {
             }
         }
         if ( current_user_can( 'manage_woocommerce' ) ) {
-            $items['overview'] = array( __( 'Shop settings overview', 'tools-for-woocommerce' ), 'admin.php?page=tfwc-settings-map' );
+            $items['overview'] = array( __( 'Shop settings', 'tools-for-woocommerce' ), 'admin.php?page=tfwc-settings-map' );
             if ( current_user_can( 'manage_options' ) ) {
                 $items['tfwc-settings'] = array( __( 'TfWC settings', 'tools-for-woocommerce' ), DDW_TWC_Settings::url() );
                 $items['designer'] = array( __( 'Email Designer', 'tools-for-woocommerce' ), 'admin.php?page=tfwc-email-designer' );
             }
-            $items['customers'] = array( __( 'Customers', 'woocommerce' ), 'admin.php?page=wc-admin&path=/customers' );
+            $items['customers'] = array( __( 'Customers', 'woocommerce' ), DDW_TWC_Commerce::enabled( 'customers_enabled' ) ? 'admin.php?page=tfwc-customers' : 'admin.php?page=wc-admin&path=/customers' );
             $items['shipping'] = array( __( 'Shipping', 'woocommerce' ), 'admin.php?page=wc-settings&tab=shipping' );
             if ( ! DDW_TWC_Commerce::enabled( 'hide_payments_menu' ) ) {
                 $items['payments'] = array( __( 'Payments', 'woocommerce' ), 'admin.php?page=wc-settings&tab=checkout' );
@@ -338,7 +355,7 @@ final class DDW_TWC_QuickNav {
             [ $label, $path ] = $item;
             $parent = $item[2] ?? '';
             $bar->add_node( array(
-                'meta'   => isset( $item[3] ) ? self::product_action( $item[3], $label, $options['quicknav_product_new_tab'] ) : array(),
+                'meta'   => isset( $item[3] ) ? self::product_action( $item[3], $label, $options['quicknav_product_new_tab'] ) : self::order_meta( $key ),
                 'id'     => self::ROOT . '-' . $key,
                 'parent' => self::ROOT . '-' . ( $parent ?: self::group( $key ) ),
                 'title'  => ( isset( $icons[$key] ) ? self::icon( $icons[$key] ) : '' ) . esc_html( $label ),
@@ -356,6 +373,21 @@ final class DDW_TWC_QuickNav {
         if ( isset( $items['tfwc-settings'] ) ) {
             $bar->add_node( array( 'id' => self::ROOT . '-tfwc-settings', 'parent' => $secondary, 'title' => self::icon( 'settings' ) . esc_html__( 'TfWC settings', 'tools-for-woocommerce' ), 'href' => esc_url( DDW_TWC_Settings::url() ) ) );
         }
+    }
+
+    /** Mark the selected native order view without changing the request.
+     * @param string $key Navigation entry identifier.
+     * @return array Toolbar metadata.
+     */
+    private static function order_meta( string $key ): array {
+        global $pagenow;
+        $page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+        $type = isset( $_GET['post_type'] ) && is_string( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : '';
+        if ( 'wc-orders' !== $page && ! ( 'edit.php' === $pagenow && 'shop_order' === $type ) ) { return array(); }
+        $status = isset( $_GET['status'] ) && is_string( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
+        if ( ! $status ) { $status = isset( $_GET['post_status'] ) && is_string( $_GET['post_status'] ) ? sanitize_key( wp_unslash( $_GET['post_status'] ) ) : ''; }
+        $selected = $status && 'all' !== $status ? 'order-status-' . $status : 'order-list';
+        return $key === $selected ? array( 'class' => 'tfwc-current-order-view' ) : array();
     }
 
     private static function product_action( int $id, string $title, bool $new_tab ): array {

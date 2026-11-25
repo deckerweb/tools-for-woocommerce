@@ -39,6 +39,8 @@ Version 1.1.0 · WordPress ab 7.0 · PHP ab 8.3 · WooCommerce ab 11.1.2
 
 <a id="section-1"></a>
 
+Das optionale Modul **Kundenübersicht** ergänzt unter WooCommerce eine kompakte Kundenliste mit Suche, Filtern und wählbaren Spalten. Die Einzelansicht zeigt Kontaktdaten, Rechnungs-/Lieferadressen und verlinkte Bestellungen. Kundenkontoadressen lassen sich mit Shop-Berechtigungen bearbeiten; frühere Bestellungen bleiben unverändert. Gäste werden nach Rechnungs-E-Mail zusammengefasst und ihre Adressen mit Herkunft aus einer Bestellung angezeigt.
+
 ## Installation und erste Schritte
 
 1. PHP ab 8.3, WordPress ab 7.0 und WooCommerce ab 11.1.2 verwenden.

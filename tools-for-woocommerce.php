@@ -68,6 +68,8 @@ function ddw_twc_boot(): void {
     DDW_TWC_Commerce::register();
     require_once __DIR__ . "/includes/wpcom-controls.php";
     DDW_TWC_WPCom_Controls::register();
+    require_once __DIR__ . '/includes/customers.php';
+    DDW_TWC_Customers::register();
     require_once __DIR__ . '/includes/quicknav.php';
     DDW_TWC_QuickNav::register();
     if ( is_admin() ) {

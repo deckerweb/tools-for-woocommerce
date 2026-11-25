@@ -1,5 +1,6 @@
 <?php
 /** Bootstrap and module registration tests; no WordPress integration claims. */
+class WP_REST_Controller {}
 define( 'ABSPATH', __DIR__ );
 function absint($value){return abs((int)$value);}
 function sanitize_hex_color($value){return preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/iD',$value)?$value:null;}

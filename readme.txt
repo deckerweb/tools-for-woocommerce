@@ -66,9 +66,10 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 
 = 1.1.0 — 2026-11-16 =
 
+* New: Optional customer overview for accounts and guests, with configurable columns, address details, account address editing and direct order links.
 * New: Optional Germanized PDF design with shared email branding, protected native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
-* New: Separate controls for the WordPress.com user column, Jetpack connection promotions and preventing new connections, while preserving WooCommerce.com updates.
 
+* New: Separate controls for the WordPress.com user column, Jetpack connection promotions and preventing new connections, while preserving WooCommerce.com updates.
 * New: See configured WP Overnight PDF attachments in the Email Designer and open PDF document settings from the shop overview.
 
 * New: QuickNav provides order status filters and shortcuts for viewing and editing shop pages.
@@ -80,7 +81,9 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 * New: Recovery email branding and sample preview.
 
 * New: Payment-state previews, order item display options and order number lookup.
+
 * New: Decorator migration report for published mail settings and draft import.
+* Improved: QuickNav shows only populated order statuses with native counts and a shorter Shop settings label.
 * Improved: Clear PDF preview and editing areas, explicit confirmations for design replacement, native Germanized settings links and PDF module placement below the Email Designer.
 * Improved: QuickNav has a dedicated page for personal menu favorites and can open product pages and previews in a new tab.
 * Improved: Compact, searchable QuickNav favorites and nested settings links for WooCommerce, Germanized, and PDF invoices.

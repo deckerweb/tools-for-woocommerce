@@ -29,3 +29,14 @@
 .tfwc-notices-preview>.tfwc-notices-fields{margin-bottom:20px}
 .tfwc-notices-preview>p:empty,.tfwc-notices-preview>div:empty{display:none}
 @media(max-width:600px){.tfwc-notices-fields{gap:20px}.tfwc-notices-preview{padding:16px}}
+
+.tfwc-notices-badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tfwc-notices-badges .tfwc-notices-badge{line-height:1.5;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+.tfwc-notices-appearance.is-info{background:#e5eef7;color:#244b70}
+.tfwc-notices-appearance.is-offer{background:#e5f1e8;color:#285d39}
+.tfwc-notices-appearance.is-warning{background:#f8ecd5;color:#755014}
+.tfwc-notices-type{background:#fff;border:1px solid #c5cdd5;color:#3c434a}
+.tfwc-notices-actions .button{min-width:110px;min-height:40px;padding:4px 16px;display:inline-flex;align-items:center;justify-content:center;line-height:1.5}
+.tfwc-notices-actions .tfwc-notices-delete{border-color:#b32d2e;color:#a52627;background:#fff}
+.tfwc-notices-actions .tfwc-notices-delete:hover{border-color:#8a2424;color:#8a2424;background:#fcf0f0}
+.tfwc-notices-actions .tfwc-notices-delete:focus-visible{outline:2px solid #b32d2e;outline-offset:3px}

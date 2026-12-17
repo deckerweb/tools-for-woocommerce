@@ -2316,3 +2316,68 @@ msgstr "Menüpunkte ziehen oder mit den Pfeiltasten verschieben."
 #: includes/admin-menu.php includes/system-navigation.php includes/settings.php
 msgid "About menu management"
 msgstr "Hinweise zur Menüverwaltung"
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Cart notices"
+msgstr "Warenkorb-Hinweise"
+
+#: includes/cart-notices.php includes/settings.php
+msgid "General information"
+msgstr "Allgemeiner Hinweis"
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Cart amount"
+msgstr "Warenkorbwert"
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Products in cart"
+msgstr "Produkte im Warenkorb"
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Categories in cart"
+msgstr "Kategorien im Warenkorb"
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Daily deadline"
+msgstr "Tägliche Frist"
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Referring website"
+msgstr "Herkunftsseite"
+
+#: includes/cart-notices.php includes/settings.php
+#. translators: %d: Minutes remaining until the daily deadline.
+msgid "%d minutes"
+msgstr "%d Minuten"
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Invalid notice configuration."
+msgstr "Ungültige Hinweiskonfiguration."
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Notices changed elsewhere. Reload before saving."
+msgstr "Die Hinweise wurden zwischenzeitlich geändert. Vor dem Speichern neu laden."
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Check the schedule dates."
+msgstr "Bitte die Datumsangaben prüfen."
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Check the notice name, message and conditions."
+msgstr "Bitte Name, Text, Platzierung und Bedingungen des Hinweises prüfen."
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Notices could not be saved. Try again."
+msgstr "Die Hinweise konnten nicht gespeichert werden. Bitte erneut versuchen."
+
+#: includes/cart-notices.php includes/settings.php
+msgid "WooCommerce is required for the preview."
+msgstr "Für die Vorschau ist WooCommerce erforderlich."
+
+#: includes/cart-notices.php includes/settings.php
+msgid "WooCommerce 11.1.2 or newer is required for shop output. Notice settings remain available."
+msgstr "Für die Shop-Ausgabe ist WooCommerce 11.1.2 oder neuer erforderlich. Die Hinweiseinstellungen bleiben verfügbar."
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Helpful messages with cart conditions, scheduling and preview."
+msgstr "Hilfreiche Meldungen mit Warenkorbbedingungen, Zeitplanung und Vorschau."

@@ -4,6 +4,8 @@
 
 ### 1.1.0
 
+* New: Optional cart notices with templates, conditions, scheduling, sample previews and classic/block Cart and Checkout output.
+
 - **New:** Site-wide shop menu editor with Shop/Management assignment, hiding, ordering, source explanations and preview; also works without split menus.
 
 - **New:** Administrator-only System & Diagnostics links, including native subpages and scheduled-action filters, with a separate toolbar toggle.

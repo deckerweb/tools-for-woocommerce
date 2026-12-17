@@ -27,6 +27,7 @@ class WC_Cart { function __construct(public $products, public $total=0){} functi
 class WC_Order_Item {function __construct(public $product=null,public $total=0,public $tax=0){} function get_product(){return $this->product;} function get_total(){return $this->total;} function get_total_tax(){return $this->tax;}}
 class WC_Order {public $billing=['first_name'=>'Test','last_name'=>'Person','address_1'=>'Street 1','city'=>'Town','country'=>'DE','postcode'=>'12345']; public $shipping=['address_1'=>'Street 1']; public $methods=[1]; public $products=[]; public $fees=[]; function __construct(public $total){} function get_total(){return $this->total;} function get_items($type){if($type==='line_item'){return array_map(fn($p)=>new WC_Order_Item($p),$this->products?:[new WC_Product()]);} if($type==='fee'){return $this->fees;} return array_map(fn($p)=>new WC_Order_Item(null,$p===1?0:$p),$this->methods);} function get_shipping_address_1(){return $this->shipping['address_1']??'';} function needs_shipping_address(){return (bool)$this->methods;} function get_address($type){return $this->$type;} function set_address($data,$type){$this->$type=$data;} function has_status($status){return true;} }
 class WP_Error {public $errors=[]; function add($code,$message){$this->errors[$code]=$message;} }
+require __DIR__.'/../includes/cart-notices.php';
 require __DIR__.'/../includes/settings.php';
 $GLOBALS['test_options']=DDW_TWC_Settings::preset('free','physical');$GLOBALS['test_options']['admin_label']='Audiodienst';
 require __DIR__.'/../includes/commerce.php';

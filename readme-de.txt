@@ -66,6 +66,8 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 
 = 1.1.0 — 2026-11-16 =
 
+* Neu: Optionale Warenkorb-Hinweise mit sechs Vorlagen, Warenkorbbedingungen, Zeitplanung, Mustervorschau und dynamischer Ausgabe in klassischem und Block-Warenkorb sowie Kasse.
+
 * Neu: Zentrale Shop-Menüverwaltung mit Zuordnung zu Shop/Verwaltung, Ausblenden, Reihenfolge, Herkunftserklärungen und Vorschau; auch ohne Menüaufteilung nutzbar.
 
 * Neu: System & Diagnose mit nativen Unterseiten und gefilterten geplanten Aktionen für Administratoren; Toolbar-Einstieg separat abschaltbar.

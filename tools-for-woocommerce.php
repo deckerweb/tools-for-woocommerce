@@ -31,6 +31,8 @@ require_once __DIR__ . '/includes/cart-rules.php';
 require_once __DIR__ . '/includes/catalog.php';
 require_once __DIR__ . '/includes/donations.php';
 require_once __DIR__ . '/includes/integrations.php';
+require_once __DIR__ . '/includes/cart-notices.php';
+DDW_TWC_Cart_Notices::register();
 DDW_TWC_Settings::register();
 if ( is_admin() ) {
     require_once __DIR__ . '/includes/admin-diagnostics.php';
@@ -59,6 +61,7 @@ require_once __DIR__ . '/includes/email-designer.php';
 /** Start supported shop modules while retaining safe settings without WooCommerce. @return void */
 function ddw_twc_boot(): void {
     if ( ! defined( 'WC_VERSION' ) || version_compare( WC_VERSION, '11.1.2', '<' ) || class_exists( 'Deckerweb_Purify_WooCommerce_V1', false ) || class_exists( 'DDW_Purify_WooCommerce', false ) ) {
+        add_shortcode( 'tfwc_cart_notices', '__return_empty_string' );
         add_shortcode( 'twc_catalog_notice', '__return_empty_string' );
         add_shortcode( 'twc_support_notice', '__return_empty_string' );
         return;
@@ -81,6 +84,7 @@ function ddw_twc_boot(): void {
         require_once __DIR__ . '/includes/admin-menu.php';
         DDW_TWC_Admin_Menu::register();
     }
+    DDW_TWC_Cart_Notices::runtime();
     DDW_TWC_Cart_Rules::register();
     DDW_TWC_Catalog::register();
     DDW_TWC_Donations::register();

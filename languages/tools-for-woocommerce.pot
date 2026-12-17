@@ -2318,3 +2318,68 @@ msgstr ""
 #: includes/admin-menu.php includes/system-navigation.php includes/settings.php
 msgid "About menu management"
 msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Cart notices"
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "General information"
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Cart amount"
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Products in cart"
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Categories in cart"
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Daily deadline"
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Referring website"
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+#. translators: %d: Minutes remaining until the daily deadline.
+msgid "%d minutes"
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Invalid notice configuration."
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Notices changed elsewhere. Reload before saving."
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Check the schedule dates."
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Check the notice name, message and conditions."
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Notices could not be saved. Try again."
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "WooCommerce is required for the preview."
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "WooCommerce 11.1.2 or newer is required for shop output. Notice settings remain available."
+msgstr ""
+
+#: includes/cart-notices.php includes/settings.php
+msgid "Helpful messages with cart conditions, scheduling and preview."
+msgstr ""

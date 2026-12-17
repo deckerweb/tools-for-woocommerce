@@ -66,6 +66,8 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 
 = 1.1.0 — 2026-11-16 =
 
+* New: Optional cart notices with six templates, cart conditions, scheduling, sample previews and dynamic classic/block Cart and Checkout output.
+
 * New: Site-wide shop menu editor with Shop/Management assignment, hiding, ordering, source explanations and preview; also works without split menus.
 
 * New: Administrator-only System & Diagnostics links, including native subpages and scheduled-action filters, with a separate toolbar toggle.

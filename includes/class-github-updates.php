@@ -18,8 +18,19 @@ final class GitHubUpdates {
 	public function register(): void {
 		add_action( 'init', array( $this, 'boot' ) );
 		add_filter( 'plugin_row_meta', array( $this, 'details_link' ), 10, 3 );
+        add_filter( 'plugin_row_meta', array( $this, 'newsletter_link' ), 20, 2 );
 		add_filter( 'plugins_api', array( $this, 'details' ), 21, 3 );
 	}
+
+    /** Add the locale-specific project newsletter without replacing native plugin links. */
+    public function newsletter_link( array $links, string $file ): array {
+        if ( plugin_basename( DDW_TWC_FILE ) === $file ) {
+            $lang = str_starts_with( determine_locale(), 'de' ) ? 'de' : 'en';
+            $url = 'https://deckerwebplugins.com/' . $lang . '/newsletter/?source=tools-for-woocommerce&platform=website&lang=' . $lang;
+            $links[] = '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Newsletter', 'tools-for-woocommerce' ) . '</a>';
+        }
+        return $links;
+    }
 
 	/** Use the native WordPress modal for the installed plugin. */
 	public function details_link( array $links, string $file, array $data ): array {

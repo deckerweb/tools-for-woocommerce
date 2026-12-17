@@ -30,6 +30,7 @@ final class DDW_TWC_Settings {
             'trim_checkout' => false, 'shipping_notice' => false,
             'catalog_enabled' => false, 'catalog_hide_prices' => false,
             'catalog_product_context' => false, 'catalog_message' => '', 'catalog_contact_url' => '', 'catalog_contact_label' => '',
+            'cart_notices_enabled' => false, 'cart_notices' => array(),
             'rules_enabled' => false, 'rules_single' => false,
             'rules_min_quantity' => 0, 'rules_max_quantity' => 0,
             'rules_min_line' => 0, 'rules_max_line' => 0, 'rules_step' => 1,
@@ -136,6 +137,8 @@ final class DDW_TWC_Settings {
                 $out[$key] = is_string( $value ) ? wp_html_excerpt( sanitize_textarea_field( $value ), 4000, '' ) : '';
             } elseif ( in_array( $key, array( 'catalog_contact_label', 'donation_label' ), true ) ) {
                 $out[$key] = is_string( $value ) ? wp_html_excerpt( sanitize_text_field( $value ), 120, '' ) : '';
+            } elseif ( 'cart_notices' === $key ) {
+                $out[$key] = DDW_TWC_Cart_Notices::clean( $value );
             } elseif ( 'shop_menu_layout' === $key ) {
                 $out[$key] = self::menu_layout( $value );
             } elseif ( str_starts_with( $key, 'pdf_' ) ) {
@@ -358,6 +361,7 @@ final class DDW_TWC_Settings {
             'quicknav' => array( __( 'Toolbar & QuickNav', 'tools-for-woocommerce' ), __( 'Shop shortcuts and important products in the WordPress toolbar.', 'tools-for-woocommerce' ), $options['quicknav_enabled'] ),
             'offers' => array( __( 'Free offers', 'tools-for-woocommerce' ), __( 'Free shipping, downloads and voluntary support.', 'tools-for-woocommerce' ), 'standard' !== $options['operation_mode'] ),
             'catalog' => array( __( 'Catalog', 'tools-for-woocommerce' ), __( 'Present products and receive enquiries.', 'tools-for-woocommerce' ), $options['catalog_enabled'] ),
+            'notices' => array( __( 'Cart notices', 'tools-for-woocommerce' ), __( 'Helpful messages with cart conditions, scheduling and preview.', 'tools-for-woocommerce' ), $options['cart_notices_enabled'] ),
             'rules' => array( __( 'Cart Rules', 'tools-for-woocommerce' ), __( 'Quantity and order value limits.', 'tools-for-woocommerce' ), $options['rules_enabled'] ),
             'customers' => array( __( 'Customer overview', 'tools-for-woocommerce' ), __( 'Customer accounts, guest orders, addresses and order links.', 'tools-for-woocommerce' ), $options['customers_enabled'] ),
             'email' => array( __( 'Email Designer', 'tools-for-woocommerce' ), __( 'Preview preferences and recovery email branding.', 'tools-for-woocommerce' ), null ),
@@ -376,7 +380,7 @@ final class DDW_TWC_Settings {
             foreach ( $modules as $id => [ $label, $description, $enabled ] ) {
                 $status = null === $enabled ? __( 'Features can be switched separately', 'tools-for-woocommerce' ) : ( $enabled ? __( 'Active', 'tools-for-woocommerce' ) : __( 'Inactive', 'tools-for-woocommerce' ) );
                 $status_class = null === $enabled ? 'ddw-twc-module-note' : 'ddw-twc-module-badge ' . ( $enabled ? 'is-active' : 'is-inactive' );
-                echo '<section><div><h3>' . esc_html( $label ) . '</h3><p>' . esc_html( $description ) . '</p></div><span class="' . esc_attr( $status_class ) . '">' . esc_html( $status ) . '</span><a class="button" aria-label="' . esc_attr( sprintf( __( 'Configure %s', 'tools-for-woocommerce' ), $label ) ) . '" href="' . esc_url( 'menus' === $id ? admin_url( 'admin.php?page=tfwc-shop-menus' ) : self::tab_url( $id ) ) . '">' . esc_html__( 'Configure', 'tools-for-woocommerce' ) . '</a></section>';
+                echo '<section><div><h3>' . esc_html( $label ) . '</h3><p>' . esc_html( $description ) . '</p></div><span class="' . esc_attr( $status_class ) . '">' . esc_html( $status ) . '</span><a class="button" aria-label="' . esc_attr( sprintf( __( 'Configure %s', 'tools-for-woocommerce' ), $label ) ) . '" href="' . esc_url( 'menus' === $id ? admin_url( 'admin.php?page=tfwc-shop-menus' ) : ( 'notices' === $id ? admin_url( 'admin.php?page=tfwc-cart-notices' ) : self::tab_url( $id ) ) ) . '">' . esc_html__( 'Configure', 'tools-for-woocommerce' ) . '</a></section>';
             }
             echo '</div>';
             echo '</div></div>';
@@ -890,7 +894,7 @@ final class DDW_TWC_Settings {
         $file = 'docs/changelog' . ( 'de' === $lang ? '-de' : '' ) . '.txt';
         $url = plugins_url( $file, DDW_TWC_FILE );
         $wiki = 'https://github.com/deckerweb/tools-for-woocommerce/wiki/' . ( 'de' === $lang ? 'Home-de' : 'Home' );
-        echo '<footer class="ddw-twc-footer" aria-label="' . esc_attr__( 'Plugin information', 'tools-for-woocommerce' ) . '"><div><strong>Tools for WooCommerce</strong> <span>' . esc_html__( 'Version', 'tools-for-woocommerce' ) . ' ' . esc_html( DDW_TWC_VERSION ) . '</span> · <a href="' . esc_url( $url ) . '" id="ddw-twc-history" aria-haspopup="dialog" aria-controls="ddw-twc-dialog">' . esc_html__( 'Changelog', 'tools-for-woocommerce' ) . '</a> · <a href="' . esc_url( $wiki ) . '">' . esc_html__( 'Documentation', 'tools-for-woocommerce' ) . '</a><p>' . esc_html__( 'More clarity in your shop.', 'tools-for-woocommerce' ) . '</p></div><div><span>© 2026 <a href="https://deckerwebplugins.com/' . ( 'de' === $lang ? 'de/' : 'en/' ) . '" target="_blank" rel="noopener noreferrer">David Decker – DECKERWEB</a></span><a href="https://deckerwebplugins.com/' . ( 'de' === $lang ? 'de/plugins/tools-for-woocommerce/' : 'en/plugins/tools-for-woocommerce/' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Plugin website', 'tools-for-woocommerce' ) . '</a></div></footer>';
+        echo '<footer class="ddw-twc-footer" aria-label="' . esc_attr__( 'Plugin information', 'tools-for-woocommerce' ) . '"><div><strong>Tools for WooCommerce</strong> <span>' . esc_html__( 'Version', 'tools-for-woocommerce' ) . ' ' . esc_html( DDW_TWC_VERSION ) . '</span> · <a href="' . esc_url( $url ) . '" id="ddw-twc-history" aria-haspopup="dialog" aria-controls="ddw-twc-dialog">' . esc_html__( 'Changelog', 'tools-for-woocommerce' ) . '</a> · <a href="' . esc_url( $wiki ) . '">' . esc_html__( 'Documentation', 'tools-for-woocommerce' ) . '</a><p>' . esc_html__( 'More clarity in your shop.', 'tools-for-woocommerce' ) . '</p></div><div><span>© 2026 <a href="https://deckerwebplugins.com/' . ( 'de' === $lang ? 'de/' : 'en/' ) . '" target="_blank" rel="noopener noreferrer">David Decker – DECKERWEB</a></span><a href="https://deckerwebplugins.com/' . ( 'de' === $lang ? 'de/plugins/tools-for-woocommerce/' : 'en/plugins/tools-for-woocommerce/' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Plugin website', 'tools-for-woocommerce' ) . '</a><a href="https://github.com/deckerweb/tools-for-woocommerce" target="_blank" rel="noopener noreferrer">GitHub</a><a href="' . esc_url( 'https://deckerwebplugins.com/' . $lang . '/newsletter/?source=tools-for-woocommerce&platform=website&lang=' . $lang ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Newsletter', 'tools-for-woocommerce' ) . '</a></div></footer>';
         echo '<dialog hidden id="ddw-twc-dialog" aria-labelledby="ddw-twc-dialog-title"><header><h2 id="ddw-twc-dialog-title">' . esc_html__( 'Changelog', 'tools-for-woocommerce' ) . '</h2><form method="dialog"><button type="submit" class="button" id="ddw-twc-dialog-close" autofocus>' . esc_html__( 'Close', 'tools-for-woocommerce' ) . '</button></form></header>';
         $text = file_get_contents( dirname( __DIR__ ) . '/' . $file );
         echo '<div class="ddw-changelog-content">' . wp_kses_post( Deckerweb_Changelog_Renderer_V1::render( $text ) ) . '</div>';

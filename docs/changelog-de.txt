@@ -2,6 +2,7 @@
 
 = 1.1.0 — 2026-11-16 =
 
+* Neu: Vollständige private XML-Vorschau des aktuellen Google-Feeds vor der öffentlichen Freigabe.
 * Neu: Optionale Prüfliste für ältere ausstehende, zurückgestellte und laufende Bestellungen mit einstellbaren Schwellen und sicheren Prüfschritten.
 * Neu: Google-Produkt-XML mit Kennungsprüfung, Produkt-/Kategoriefiltern, Vorschau, geplanter Erstellung und bewusster Freigabe.
 * Neu: Produkt-Käuferansicht mit REST-gestützten Bestell- und Kundenlinks.

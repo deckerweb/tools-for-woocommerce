@@ -2,6 +2,7 @@
 
 = 1.1.0 — 2026-11-16 =
 
+* New: Complete private XML preview of the current Google feed before public activation.
 * New: Optional review queue for older pending, held and processing orders, with configurable thresholds and safe review steps.
 * New: Google product XML source with identifier checks, product/category filters, preview, scheduled generation and explicit publication.
 * New: Product buyer view with REST-powered order and customer links.

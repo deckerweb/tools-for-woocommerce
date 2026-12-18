@@ -49,6 +49,7 @@ final class DDW_TWC_Google_Feed {
     public static function register(): void {
         add_action( 'admin_menu', array( self::class, 'menu' ), 36 );
         add_action( 'admin_post_ddw_twc_google_feed', array( self::class, 'action' ) );
+        add_action( 'admin_post_ddw_twc_google_feed_preview', array( self::class, 'preview' ) );
         add_action( 'template_redirect', array( self::class, 'serve' ), -100 );
         add_action( 'init', array( self::class, 'schedule' ), 40 );
         add_action( self::CRON, array( self::class, 'cron' ) );
@@ -271,6 +272,14 @@ final class DDW_TWC_Google_Feed {
      */
     public static function output() {
         if ( ! self::runtime() || ! self::config()['enabled'] ) { return new WP_Error( 'tfwc_feed_off', 'Feed unavailable.', array( 'status' => 404 ) ); }
+        return self::snapshot();
+    }
+
+    /** Read a current complete snapshot without changing publication or rebuilding.
+     * @return string|WP_Error
+     */
+    private static function snapshot() {
+        if ( ! self::runtime() ) { return new WP_Error( 'tfwc_feed_off', 'Feed unavailable.', array( 'status' => 404 ) ); }
         $cache = get_option( self::CACHE, array() ); $s = DDW_TWC_Settings::options();
         if ( $s['catalog_enabled'] || $s['operation_mode'] !== 'standard' || ! is_array( $cache ) || empty( $cache['xml'] ) || ( $cache['fingerprint'] ?? '' ) !== self::fingerprint( self::config() ) || time() - ( $cache['time'] ?? 0 ) > 2 * HOUR_IN_SECONDS ) { return new WP_Error( 'tfwc_feed_stale', 'Feed needs refresh.', array( 'status' => 503 ) ); }
         return $cache['xml'];
@@ -283,7 +292,31 @@ final class DDW_TWC_Google_Feed {
         if ( ! isset( $_GET['tfwc_google_feed'] ) ) { return; }
         $xml = self::output(); nocache_headers(); header( 'X-Content-Type-Options: nosniff' ); header( 'X-Robots-Tag: noindex' );
         if ( is_wp_error( $xml ) ) { $status = $xml->get_error_data()['status']; status_header( $status ); if ( $status === 503 ) { header( 'Retry-After: 3600' ); } header( 'Content-Type: text/plain; charset=UTF-8' ); echo esc_html( $xml->get_error_message() ); exit; }
-        status_header( 200 ); header( 'Content-Type: application/xml; charset=UTF-8' ); echo $xml; exit;
+        self::send_xml( $xml, false );
+    }
+
+    /** Open the complete saved XML privately, including before public activation.
+     * @return void
+     */
+    public static function preview(): void {
+        if ( ! self::allowed() ) { wp_die( esc_html__( 'Access denied.', 'tools-for-woocommerce' ), '', array( 'response' => 403 ) ); }
+        check_admin_referer( 'ddw_twc_google_feed_preview' );
+        $xml = self::snapshot();
+        if ( is_wp_error( $xml ) ) { wp_die( esc_html__( 'Build a current feed before opening the complete XML preview.', 'tools-for-woocommerce' ), '', array( 'response' => $xml->get_error_data()['status'] ) ); }
+        self::send_xml( $xml, true );
+    }
+
+    /** Send XMLWriter-escaped XML; private previews are inert plain text.
+     * @param string $xml Complete internally generated XML snapshot.
+     * @param bool $private Whether this is an authenticated preview.
+     * @return never
+     */
+    private static function send_xml( string $xml, bool $private ): never {
+        nocache_headers(); header( 'X-Content-Type-Options: nosniff' ); header( 'X-Robots-Tag: noindex' );
+        header( 'Referrer-Policy: no-referrer' ); status_header( 200 );
+        header( 'Content-Type: ' . ( $private ? 'text/plain' : 'application/xml' ) . '; charset=UTF-8' );
+        if ( $private ) { header( 'Content-Disposition: inline; filename=google-product-feed-preview.xml' ); }
+        echo $xml; exit;
     }
 
     /** Register a directly reachable administrator configuration page.
@@ -391,6 +424,9 @@ final class DDW_TWC_Google_Feed {
     private static function status(): void {
         $state = get_option( self::STATE, array() );
         echo '<section class="tfwc-tools-card"><h3>' . esc_html__( 'Feed status and preview', 'tools-for-woocommerce' ) . '</h3><p><code class="tfwc-feed-url">' . esc_html( self::feed_url() ) . '</code></p><p>' . esc_html__( 'Add this URL in Merchant Center under Data sources → Add products from a file → Scheduled fetch. This does not submit products automatically or guarantee Google approval.', 'tools-for-woocommerce' ) . '</p><form id="tfwc-feed-build" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="ddw_twc_google_feed"><input type="hidden" name="intent" value="build">'; wp_nonce_field( 'ddw_twc_google_feed' ); echo '<button class="button">' . esc_html__( 'Check and build saved configuration', 'tools-for-woocommerce' ) . '</button></form>';
+        echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" target="_blank" rel="noopener"><input type="hidden" name="action" value="ddw_twc_google_feed_preview">';
+        wp_nonce_field( 'ddw_twc_google_feed_preview' );
+        echo '<button class="button">' . esc_html__( 'Open complete XML preview', 'tools-for-woocommerce' ) . '</button><p class="description">' . esc_html__( 'Opens the complete current feed as XML text in a new tab, for administrators only. Publication stays unchanged. Save and rebuild after changes; unsaved form values are not included.', 'tools-for-woocommerce' ) . '</p></form>';
         echo '<p class="description">' . esc_html__( 'Maximum 5,000 source products, 20 seconds and 8 MiB XML. A failed build never publishes partial XML. The first 100 issue rows and first three valid product rows are shown. Product changes require refresh; WP-Cron must run reliably.', 'tools-for-woocommerce' ) . '</p>';
         echo '<p><strong>' . esc_html( self::config()['enabled'] ? __( 'Publication enabled', 'tools-for-woocommerce' ) : __( 'Publication disabled', 'tools-for-woocommerce' ) ) . '</strong></p>';
         if ( ! $state ) { echo '<p>' . esc_html__( 'No feed has been built yet.', 'tools-for-woocommerce' ) . '</p></section>'; return; }

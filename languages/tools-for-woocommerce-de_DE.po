@@ -3363,3 +3363,15 @@ msgstr "Freigabe deaktiviert"
 #: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
 msgid "Order review, product buyers, exports and a compact shop summary. Features can be enabled separately."
 msgstr "Bestellprüfung, Produktkäufer, Exporte und kompakte Shop-Zusammenfassung. Funktionen einzeln aktivierbar."
+
+#: includes/google-feed.php
+msgid "Open complete XML preview"
+msgstr "Vollständige XML-Vorschau öffnen"
+
+#: includes/google-feed.php
+msgid "Opens the complete current feed as XML text in a new tab, for administrators only. Publication stays unchanged. Save and rebuild after changes; unsaved form values are not included."
+msgstr "Öffnet den vollständigen aktuellen Feed als XML-Text in einem neuen Tab, ausschließlich für Administratoren. Die öffentliche Freigabe bleibt unverändert. Nach Änderungen speichern und neu erstellen; ungespeicherte Formulareingaben sind nicht enthalten."
+
+#: includes/google-feed.php
+msgid "Build a current feed before opening the complete XML preview."
+msgstr "Vor dem Öffnen der vollständigen XML-Vorschau einen aktuellen Feed erstellen."

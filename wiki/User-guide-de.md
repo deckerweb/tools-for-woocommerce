@@ -131,3 +131,12 @@ Unter Analysen gebündelte Berichte folgen dem Analysen-Haupteintrag in Shop ode
 Ohne die gespeicherte Freigabe echter Bestelldaten verwendet die Vorschau vollständige fiktive Musternamen und Musteranschriften. Nach Freigabe zeigt sie bei ausreichender Berechtigung die vorhandenen Namen, Anschriften und Positions-/Variantenangaben der gewählten Bestellung. Fehlende erforderliche Adressfelder werden mit Feldnamen außerhalb der E-Mail angezeigt. Diese Editorhinweise erscheinen nicht in Kundenmails. Fehlende Bestelldaten werden weder ergänzt noch verändert. Die Vorschau-Links bleiben inaktiv; die Vorschau versendet keine E-Mail.
 
 Die Menüverwaltung führt über den Zurück-Pfeil neben „Shop-Menüs“ zur Modulübersicht. Zusätzliche Erklärungen stehen unter „Hinweise zur Menüverwaltung“. Eine separate Hinweisbox verlinkt bei bereits unterdrückten Bereichen zu den Aufräum-Optionen.
+
+
+### Kunden- und Kaufauswertungen exportieren
+
+**Kunden exportieren** in der Kundenübersicht übernimmt die aktuellen Filter ins Exportformular. **Diesen Kunden exportieren** im Kundendetail beschränkt den Export auf diese Identität. Die Ausgabe enthält Kunden mit passenden Bestellungen, keine Konten ohne passende Käufe. Spalten und Hilfen passen sich der Vorlage an; beim Vorlagenwechsel bleibt deren jeweilige Spaltenauswahl erhalten.
+
+Produkt-/Kundenauswertungen bieten CSV für alle gefilterten Ergebnisgruppen, unabhängig von der sichtbaren Seite. **Drucken / als PDF sichern** öffnet eine private Druckansicht; der Druckdialog des Browsers ermöglicht das Speichern als PDF. Der Bericht ist keine Rechnung und benötigt keine Rechnungserweiterung. Es werden keine Dateien mit Kundendaten auf dem Server gespeichert.
+
+Shop-Werkzeuge trennt Einrichtung und tägliche Nutzung: gewünschte Werkzeuge aktivieren, speichern und anschließend **Werkzeug öffnen** verwenden. Jedes Werkzeug erklärt seinen Nutzen und bietet einen Rückkehrpfeil zur Einrichtung.

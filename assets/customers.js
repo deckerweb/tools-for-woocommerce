@@ -28,7 +28,8 @@
         if (!response.ok) { const error = new Error(result.message || t('The request failed. Please try again.')); error.field = result.data?.field; throw error; }
         return result;
     };
-    if(cfg.export_url){const exportButton=button('CSV',()=>{const url=new URL(cfg.export_url);new URLSearchParams(new FormData(search)).forEach((value,key)=>url.searchParams.set(key==='kind'?'customer_kind':key,value));location.href=url.href;});exportButton.textContent='CSV';exportButton.title='CSV';search.append(exportButton);}
+    if(cfg.export_url){const exportButton=button('Export customers',()=>{const url=new URL(cfg.export_url);new URLSearchParams(new FormData(search)).forEach((value,key)=>url.searchParams.set(key==='kind'?'customer_kind':key,value));location.href=url.href;});search.append(exportButton);}
+    if(cfg.buyers_url){const a=link(t('Find product buyers'),cfg.buyers_url);a.className='button';search.append(a);}
     const fail = error => { message.textContent = error.message || t('The request failed. Please try again.'); };
     const detailLink = id => { const url = new URL(location.href); url.searchParams.set('customer', id); return url.href; };
     const close = () => { if (!discardEdits()) return; detailSequence++; panel.hidden = true; panel.replaceChildren(); selected = null; const url = new URL(location.href); url.searchParams.delete('customer'); history.replaceState(null, '', url); if (opener?.isConnected) opener.focus(); };
@@ -102,6 +103,10 @@
         if (data.source) panel.append(node('p', t('Address source') + ': '), link('#' + data.source.number + ' · ' + data.source.date, data.source.url));
         const addresses = node('div', undefined, 'tfwc-customer-addresses'); addresses.append(address('billing', data), address('shipping', data)); panel.append(addresses);
         if (data.editable) panel.append(button('Edit addresses', () => edit(data)));
+        const actions = node('div', undefined, 'tfwc-customer-copy');
+        if(cfg.export_url){const url=new URL(cfg.export_url);url.searchParams.set('customer',data.id);const a=link(t('Export this customer'),url.href);a.className='button';actions.append(a);}
+        if(cfg.buyers_url){const url=new URL(cfg.buyers_url);url.searchParams.set('customer',data.id);const a=link(t('Purchased products'),url.href);a.className='button';actions.append(a);}
+        panel.append(actions);
         panel.append(node('h3', t('Orders')));
         if (!data.orders.length) panel.append(node('p', t('No orders found.')));
         const orderList = node('div', undefined, 'tfwc-customer-orders');

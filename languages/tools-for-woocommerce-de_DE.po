@@ -2634,3 +2634,147 @@ msgstr "UTF-8 für Excel, geschützte Textzellen, höchstens 5.000 Quellbestellu
 #: includes/shop-tools.php
 msgid "No low-stock products found."
 msgstr "Keine Produkte mit geringem Bestand gefunden."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Back to shop tools"
+msgstr "Zurück zu den Shop-Werkzeugen"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Choose another product"
+msgstr "Anderes Produkt auswählen"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Customer"
+msgstr "Kunde"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Customer / product"
+msgstr "Kunde / Produkt"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Enable and save to open this tool."
+msgstr "Zum Öffnen zuerst aktivieren und speichern."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Enable the tools you need, save the setup, then open a tool to use it."
+msgstr "Die benötigten Werkzeuge aktivieren, die Einrichtung speichern und anschließend das gewünschte Werkzeug öffnen."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Enable this tool in the setup first."
+msgstr "Dieses Werkzeug zuerst in der Einrichtung aktivieren."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Enabled"
+msgstr "Aktiviert"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Enter at least two characters and choose a product or variant below."
+msgstr "Mindestens zwei Zeichen eingeben und anschließend ein Produkt oder eine Variante auswählen."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Exports"
+msgstr "Exporte"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Exports include all results for these filters, not only the current page. PDF is saved using the browser print dialog."
+msgstr "Exporte enthalten alle Ergebnisse dieser Filter, unabhängig von der aktuellen Seite. PDF-Dateien werden über den Druckdialog des Browsers gespeichert."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Find product by name or SKU"
+msgstr "Produkt nach Name oder Artikelnummer suchen"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Find who bought a book or another product. Compare units and orders, or open a customer to see their purchased products."
+msgstr "Käufer eines Buchs oder eines anderen Produkts finden. Stückzahlen und Bestellungen vergleichen oder bei einem Kunden dessen gekaufte Produkte ansehen."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Open tool"
+msgstr "Werkzeug öffnen"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Order numbers"
+msgstr "Bestellnummern"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "PDF is saved using the browser print dialog. This report is not an invoice."
+msgstr "PDF-Dateien werden über den Druckdialog des Browsers gespeichert. Dieser Bericht ist keine Rechnung."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Print / save as PDF"
+msgstr "Drucken / als PDF sichern"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Purchase results"
+msgstr "Kaufergebnisse"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Purchases by product or customer"
+msgstr "Käufe nach Produkt oder Kunde"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Review orders, order totals and low stock at a glance, for example when starting the working day."
+msgstr "Bestellungen, Bestellsummen und knappe Bestände auf einen Blick prüfen, zum Beispiel zum Start in den Arbeitstag."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Rows"
+msgstr "Zeilen"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Select a product or customer first."
+msgstr "Zuerst ein Produkt oder einen Kunden auswählen."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Set up shop tools"
+msgstr "Shop-Werkzeuge einrichten"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Shop report"
+msgstr "Shop-Auswertung"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Show purchases"
+msgstr "Käufe anzeigen"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Take selected order or customer data into a spreadsheet. Use the print view to save a readable report as PDF."
+msgstr "Ausgewählte Bestell- oder Kundendaten in einer Tabelle weiterverarbeiten. Die Druckansicht ermöglicht einen übersichtlichen Bericht als PDF."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Too many indexed orders for this product. Use the customer view or a narrower product variant."
+msgstr "Zu viele indexierte Bestellungen für dieses Produkt. Die Kundenansicht oder eine einzelne Produktvariante verwenden."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "UTF-8 for Excel, protected text cells, maximum 5,000 source orders per export. No orders are changed. Status and period refer to order creation dates."
+msgstr "UTF-8 für Excel, geschützte Textzellen, höchstens 5.000 Quellbestellungen pro Export. Bestellungen bleiben unverändert. Status und Zeitraum beziehen sich auf das Erstelldatum der Bestellung."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Units after quantity refunds"
+msgstr "Stück nach Mengenerstattungen"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Units deduct item quantity refunds. Amount-only refunds do not change units. Accounts and guests remain separate. Product searches use the Analytics order index; missing orders may need its native rebuild. Maximum 5,000 source orders."
+msgstr "Stückzahlen berücksichtigen Mengenerstattungen der Positionen. Reine Betragserstattungen verändern die Stückzahl nicht. Konten und Gäste bleiben getrennt. Produktauswertungen verwenden den Analytics-Bestellindex; fehlende Bestellungen erfordern gegebenenfalls dessen native Aktualisierung. Höchstens 5.000 Quellbestellungen."
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Export customers"
+msgstr "Kunden exportieren"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Export this customer"
+msgstr "Diesen Kunden exportieren"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Find product buyers"
+msgstr "Produktkäufer suchen"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Purchased products"
+msgstr "Gekaufte Produkte"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Selected customer"
+msgstr "Ausgewählter Kunde"
+
+#: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
+msgid "Customers with mixed currencies receive separate rows."
+msgstr "Kunden mit mehreren Währungen erhalten getrennte Zeilen."

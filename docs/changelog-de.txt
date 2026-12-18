@@ -27,6 +27,9 @@
 * Neu: Vorschau nach Zahlungsstatus, Anzeigeoptionen für Bestellpositionen und Bestellnummernsuche.
 * Neu: Decorator-Übernahmehilfe für veröffentlichte Mail-Einstellungen und Import in einen Entwurf.
 
+* Verbessert: Einheitliche Einrichtung der Shop-Werkzeuge, Rückkehrnavigation, Abstände und kompakte Footerlinks.
+* Verbessert: Produktsuche nach Name oder Artikelnummer und Kaufauswertungen in beide Richtungen mit getrennten Stück- und Bestellzahlen.
+* Verbessert: Kunden- und Kaufexporte mit passenden Spalten und Browser-Druckansicht zum Speichern von PDF-Berichten.
 * Verbessert: Warenkorb-Hinweise unterstützen Fortschrittsbalken, Zieltexte und vorsichtige Ermittlung nativer Versandfreiheit.
 * Verbessert: Menüverwaltung mit einheitlichem Zurück-Pfeil zur Modulübersicht, kompaktem Kopfbereich und einklappbaren Erklärungen.
 

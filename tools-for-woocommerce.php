@@ -34,6 +34,8 @@ require_once __DIR__ . '/includes/integrations.php';
 require_once __DIR__ . '/includes/shipping-goal.php';
 require_once __DIR__ . '/includes/cart-notices.php';
 require_once __DIR__ . '/includes/shop-tools.php';
+require_once __DIR__ . '/includes/purchase-reports.php';
+DDW_TWC_Purchase_Reports::register();
 DDW_TWC_Shop_Tools::register();
 DDW_TWC_Cart_Notices::register();
 DDW_TWC_Settings::register();

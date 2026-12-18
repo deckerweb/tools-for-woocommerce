@@ -131,3 +131,12 @@ Reports grouped under Analytics follow the main Analytics entry into Shop or Man
 Without saved permission to use real orders, previews use complete fictional names and addresses. Once enabled, users with the required permissions see the selected order’s available names, addresses and item/variation details. Missing required address fields are listed by name outside the email. These editor notices are not included in customer emails. Missing order values are neither filled in nor changed. Preview links remain inactive; preview requests do not send emails.
 
 Use the return arrow next to Shop menus to open the module overview. Additional explanations are available under About menu management. When areas are suppressed by existing cleanup settings, a separate note links to those options.
+
+
+### Customer and purchase report exports
+
+Use **Export customers** in Customer overview to carry the current filters into the export form. **Export this customer** in a customer detail restricts the export to that identity. These exports contain customers with matching orders, not accounts with no matching purchases. Columns and help adapt to the selected template; each template retains its column selection while switching.
+
+Product/customer purchase reports offer CSV for all filtered result groups, independently of the visible page. **Print / save as PDF** opens a private print view; use the browser print dialog to save a PDF. This is a report, not an invoice, and requires no invoice extension. No files containing customer data are stored on the server.
+
+Shop tools separates setup from daily use: enable the desired tools, save, then use **Open tool**. Each tool explains its use case and has a return arrow to setup.

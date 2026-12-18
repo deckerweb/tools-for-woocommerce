@@ -84,7 +84,8 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
             'Search' => __( 'Search', 'tools-for-woocommerce' ),
             'Refresh' => __( 'Refresh', 'tools-for-woocommerce' ),
         );
-        wp_localize_script( 'tfwc-customers', 'tfwcCustomers', array( 'url' => rest_url( self::NS . '/customers' ), 'nonce' => wp_create_nonce( 'wp_rest' ), 'strings' => $strings, 'user' => get_current_user_id(), 'export_url' => class_exists( 'DDW_TWC_Shop_Tools' ) && DDW_TWC_Shop_Tools::enabled( 'exports_enabled' ) ? DDW_TWC_Shop_Tools::url( array( 'view' => 'export', 'template' => 'customers' ) ) : '', 'countries' => WC()->countries->get_countries(), 'states' => WC()->countries->get_states() ) );
+        $strings += array( 'Export customers' => __( 'Export customers', 'tools-for-woocommerce' ), 'Export this customer' => __( 'Export this customer', 'tools-for-woocommerce' ), 'Find product buyers' => __( 'Find product buyers', 'tools-for-woocommerce' ), 'Purchased products' => __( 'Purchased products', 'tools-for-woocommerce' ) );
+        wp_localize_script( 'tfwc-customers', 'tfwcCustomers', array( 'url' => rest_url( self::NS . '/customers' ), 'nonce' => wp_create_nonce( 'wp_rest' ), 'strings' => $strings, 'user' => get_current_user_id(), 'export_url' => class_exists( 'DDW_TWC_Shop_Tools' ) && DDW_TWC_Shop_Tools::enabled( 'exports_enabled' ) ? DDW_TWC_Shop_Tools::url( array( 'view' => 'export', 'template' => 'customers' ) ) : '', 'buyers_url' => class_exists( 'DDW_TWC_Shop_Tools' ) && DDW_TWC_Shop_Tools::enabled( 'buyers_enabled' ) ? DDW_TWC_Shop_Tools::url( array( 'view' => 'buyers' ) ) : '', 'countries' => WC()->countries->get_countries(), 'states' => WC()->countries->get_states() ) );
     }
 
     /** Render the compact list and accessible nonmodal side panel. @return void */

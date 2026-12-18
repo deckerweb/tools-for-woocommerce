@@ -91,6 +91,9 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 * New: Payment-state previews, order item display options and order number lookup.
 * New: Decorator migration report for published mail settings and draft import.
 
+* Improved: Consistent shop tool setup, return navigation, spacing and compact footer links.
+* Improved: Product search by name or SKU and purchase reports with separate units and order counts in both directions.
+* Improved: Customer and purchase exports with contextual columns and a browser print view for saving PDF reports.
 * Improved: Cart notices support progress bars, target messages and conservative native free-shipping eligibility.
 * Improved: Menu editor with a consistent return arrow to the module overview, compact setup area and collapsible explanations.
 

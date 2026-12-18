@@ -4,6 +4,9 @@
 
 ### 1.1.0
 
+* Neu: Produkt-Käuferansicht mit REST-gestützten Bestell- und Kundenlinks.
+* Neu: Gefilterte Bestell- und Kunden-CSV-Exporte mit Spaltenauswahl und geschützten Textzellen.
+* Neu: Optionale Dashboard-Zusammenfassung und ausdrücklich aktivierte Tages-/Wochenmails.
 * Neu: Optionale Warenkorb-Hinweise mit Vorlagen, Bedingungen, Zeitplanung, Mustervorschau und Ausgabe in klassischem und Block-Warenkorb sowie Kasse.
 
 - **Neu:** Zentrale Shop-Menüverwaltung mit Zuordnung zu Shop/Verwaltung, Ausblenden, Reihenfolge, Herkunftserklärungen und Vorschau; auch ohne Menüaufteilung nutzbar.
@@ -11,7 +14,9 @@
 - **Neu:** System & Diagnose mit nativen Unterseiten und gefilterten geplanten Aktionen für Administratoren; Toolbar-Einstieg separat abschaltbar.
 
 - **Neu:** Optionale Kundenübersicht für Kundenkonten und Gäste mit wählbaren Spalten, Adressdetails, Bearbeitung von Kontoadressen und direkten Bestellverknüpfungen.
+
 - **Neu:** Optionale Germanized-PDF-Gestaltung mit gemeinsamem E-Mail-Erscheinungsbild, nativen Entwurfskopien, PDF-Vorschau und bewusster Übernahme für Rechnungen, Stornierungen und Lieferscheine.
+* Verbessert: Warenkorb-Hinweise unterstützen Fortschrittsbalken, Zieltexte und vorsichtige Ermittlung nativer Versandfreiheit.
 
 - **Verbessert:** Menüverwaltung mit einheitlichem Zurück-Pfeil zur Modulübersicht, kompaktem Kopfbereich und einklappbaren Erklärungen.
 

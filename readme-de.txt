@@ -66,6 +66,9 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 
 = 1.1.0 — 2026-11-16 =
 
+* Neu: Produkt-Käuferansicht mit REST-gestützten Bestell- und Kundenlinks.
+* Neu: Gefilterte Bestell- und Kunden-CSV-Exporte mit Spaltenauswahl und geschützten Textzellen.
+* Neu: Optionale Dashboard-Zusammenfassung und ausdrücklich aktivierte Tages-/Wochenmails.
 * Neu: Optionale Warenkorb-Hinweise mit sechs Vorlagen, Warenkorbbedingungen, Zeitplanung, Mustervorschau und dynamischer Ausgabe in klassischem und Block-Warenkorb sowie Kasse.
 
 * Neu: Zentrale Shop-Menüverwaltung mit Zuordnung zu Shop/Verwaltung, Ausblenden, Reihenfolge, Herkunftserklärungen und Vorschau; auch ohne Menüaufteilung nutzbar.
@@ -73,20 +76,22 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 * Neu: System & Diagnose mit nativen Unterseiten und gefilterten geplanten Aktionen für Administratoren; Toolbar-Einstieg separat abschaltbar.
 
 * Neu: Optionale Kundenübersicht für Kundenkonten und Gäste mit wählbaren Spalten, Adressdetails, Bearbeitung von Kontoadressen und direkten Bestellverknüpfungen.
-* Neu: Optionale Germanized-PDF-Gestaltung mit gemeinsamem E-Mail-Erscheinungsbild, geschützten nativen Entwurfskopien, PDF-Vorschau und bewusster Übernahme für Rechnungen, Stornierungen und Lieferscheine.
 
+* Neu: Optionale Germanized-PDF-Gestaltung mit gemeinsamem E-Mail-Erscheinungsbild, geschützten nativen Entwurfskopien, PDF-Vorschau und bewusster Übernahme für Rechnungen, Stornierungen und Lieferscheine.
 * Neu: Getrennte Optionen für die WordPress.com-Benutzerspalte, Jetpack-Verbindungswerbung und das Sperren neuer Verbindungen. WooCommerce.com-Updates bleiben unberührt.
 
 * Neu: Der E-Mail-Designer zeigt konfigurierte PDF-Anhänge von WP Overnight. Die Shop-Übersicht verlinkt auf die PDF-Dokumenteinstellungen.
 
 * Neu: QuickNav bietet Bestellstatus-Filter und Schnellzugriffe auf Shop-Seiten mit Ansicht und Bearbeitung.
+
 * Neu: QuickNav mit Lucide-Icons, anpassbarem Haupteintrag, wichtigen Produkten und gruppierten Shop- und Erweiterungslinks.
 * Neu: WooCommerce QuickNav und persönliche Favoriten pro Shop.
-
 * Neu: Branding und Beispielvorschau für Recovery-Mails.
-* Neu: Vorschau nach Zahlungsstatus, Anzeigeoptionen für Bestellpositionen und Bestellnummernsuche.
 
+* Neu: Vorschau nach Zahlungsstatus, Anzeigeoptionen für Bestellpositionen und Bestellnummernsuche.
 * Neu: Decorator-Übernahmehilfe für veröffentlichte Mail-Einstellungen und Import in einen Entwurf.
+
+* Verbessert: Warenkorb-Hinweise unterstützen Fortschrittsbalken, Zieltexte und vorsichtige Ermittlung nativer Versandfreiheit.
 * Verbessert: Menüverwaltung mit einheitlichem Zurück-Pfeil zur Modulübersicht, kompaktem Kopfbereich und einklappbaren Erklärungen.
 
 * Verbessert: Vollständige fiktive Musterdaten oder ausdrücklich freigegebene echte Bestelldaten in der Mailvorschau; fehlende Adresspflichtfelder werden ausschließlich im Editor benannt.

@@ -12,7 +12,7 @@ final class DDW_TWC_Settings {
     public static function defaults() {
         return array(
             'quicknav_enabled' => false, 'quicknav_operations' => true, 'quicknav_settings' => true, 'quicknav_extensions' => true, 'quicknav_system' => true,
-            'recovery_branding' => false, 'customers_enabled' => false,
+            'recovery_branding' => false, 'customers_enabled' => false, 'buyers_enabled' => false, 'exports_enabled' => false, 'summary_enabled' => false, 'summary_digest' => array( 'enabled' => false, 'recipient' => '', 'frequency' => 'daily' ),
             'pdf_enabled' => false, 'pdf_logo' => 0, 'pdf_accent' => '#33412a', 'pdf_ink' => '#20221d', 'pdf_font' => 'sans', 'pdf_layout' => 'plain', 'pdf_density' => 'regular', 'pdf_margin' => 15,
             'hide_wpcom_column' => false, 'hide_wpcom_prompts' => false, 'block_wpcom_connections' => false,
             'quicknav_label' => '', 'quicknav_icon' => 'shopping-cart', 'quicknav_products' => '', 'quicknav_product_new_tab' => false,
@@ -137,6 +137,8 @@ final class DDW_TWC_Settings {
                 $out[$key] = is_string( $value ) ? wp_html_excerpt( sanitize_textarea_field( $value ), 4000, '' ) : '';
             } elseif ( in_array( $key, array( 'catalog_contact_label', 'donation_label' ), true ) ) {
                 $out[$key] = is_string( $value ) ? wp_html_excerpt( sanitize_text_field( $value ), 120, '' ) : '';
+            } elseif ( 'summary_digest' === $key ) {
+                $out[$key] = DDW_TWC_Shop_Tools::clean_digest( $value );
             } elseif ( 'cart_notices' === $key ) {
                 $out[$key] = DDW_TWC_Cart_Notices::clean( $value );
             } elseif ( 'shop_menu_layout' === $key ) {
@@ -364,6 +366,7 @@ final class DDW_TWC_Settings {
             'notices' => array( __( 'Cart notices', 'tools-for-woocommerce' ), __( 'Helpful messages with cart conditions, scheduling and preview.', 'tools-for-woocommerce' ), $options['cart_notices_enabled'] ),
             'rules' => array( __( 'Cart Rules', 'tools-for-woocommerce' ), __( 'Quantity and order value limits.', 'tools-for-woocommerce' ), $options['rules_enabled'] ),
             'customers' => array( __( 'Customer overview', 'tools-for-woocommerce' ), __( 'Customer accounts, guest orders, addresses and order links.', 'tools-for-woocommerce' ), $options['customers_enabled'] ),
+            'tools' => array( __( 'Shop tools', 'tools-for-woocommerce' ), __( 'Product buyers, CSV exports and a compact shop summary. Features can be enabled separately.', 'tools-for-woocommerce' ), null ),
             'email' => array( __( 'Email Designer', 'tools-for-woocommerce' ), __( 'Preview preferences and recovery email branding.', 'tools-for-woocommerce' ), null ),
             'pdf' => array( __( 'Germanized PDF design', 'tools-for-woocommerce' ), __( 'Shared branding and native PDF template copies.', 'tools-for-woocommerce' ), $options['pdf_enabled'] ),
         );
@@ -380,7 +383,7 @@ final class DDW_TWC_Settings {
             foreach ( $modules as $id => [ $label, $description, $enabled ] ) {
                 $status = null === $enabled ? __( 'Features can be switched separately', 'tools-for-woocommerce' ) : ( $enabled ? __( 'Active', 'tools-for-woocommerce' ) : __( 'Inactive', 'tools-for-woocommerce' ) );
                 $status_class = null === $enabled ? 'ddw-twc-module-note' : 'ddw-twc-module-badge ' . ( $enabled ? 'is-active' : 'is-inactive' );
-                echo '<section><div><h3>' . esc_html( $label ) . '</h3><p>' . esc_html( $description ) . '</p></div><span class="' . esc_attr( $status_class ) . '">' . esc_html( $status ) . '</span><a class="button" aria-label="' . esc_attr( sprintf( __( 'Configure %s', 'tools-for-woocommerce' ), $label ) ) . '" href="' . esc_url( 'menus' === $id ? admin_url( 'admin.php?page=tfwc-shop-menus' ) : ( 'notices' === $id ? admin_url( 'admin.php?page=tfwc-cart-notices' ) : self::tab_url( $id ) ) ) . '">' . esc_html__( 'Configure', 'tools-for-woocommerce' ) . '</a></section>';
+                echo '<section><div><h3>' . esc_html( $label ) . '</h3><p>' . esc_html( $description ) . '</p></div><span class="' . esc_attr( $status_class ) . '">' . esc_html( $status ) . '</span><a class="button" aria-label="' . esc_attr( sprintf( __( 'Configure %s', 'tools-for-woocommerce' ), $label ) ) . '" href="' . esc_url( 'menus' === $id ? admin_url( 'admin.php?page=tfwc-shop-menus' ) : ( 'notices' === $id ? admin_url( 'admin.php?page=tfwc-cart-notices' ) : ( 'tools' === $id ? DDW_TWC_Shop_Tools::url() : self::tab_url( $id ) ) ) ) . '">' . esc_html__( 'Configure', 'tools-for-woocommerce' ) . '</a></section>';
             }
             echo '</div>';
             echo '</div></div>';
@@ -799,6 +802,7 @@ final class DDW_TWC_Settings {
         }
         $scope = 'file' === $requested ? $scope : $requested;
         $settings = 'email' === $scope ? null : self::normalize( $data['settings'] );
+        if ( is_array( $settings ) ) { $settings['summary_digest']['enabled'] = false; }
         if ( null !== $settings && ( $conflict = self::conflict( $settings ) ) ) { wp_die( esc_html( $conflict ), '', array( 'response' => 400 ) ); }
         if ( ! isset( $_POST['confirm_transfer'] ) ) {
             ob_start();

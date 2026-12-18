@@ -84,7 +84,7 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
             'Search' => __( 'Search', 'tools-for-woocommerce' ),
             'Refresh' => __( 'Refresh', 'tools-for-woocommerce' ),
         );
-        wp_localize_script( 'tfwc-customers', 'tfwcCustomers', array( 'url' => rest_url( self::NS . '/customers' ), 'nonce' => wp_create_nonce( 'wp_rest' ), 'strings' => $strings, 'user' => get_current_user_id(), 'countries' => WC()->countries->get_countries(), 'states' => WC()->countries->get_states() ) );
+        wp_localize_script( 'tfwc-customers', 'tfwcCustomers', array( 'url' => rest_url( self::NS . '/customers' ), 'nonce' => wp_create_nonce( 'wp_rest' ), 'strings' => $strings, 'user' => get_current_user_id(), 'export_url' => class_exists( 'DDW_TWC_Shop_Tools' ) && DDW_TWC_Shop_Tools::enabled( 'exports_enabled' ) ? DDW_TWC_Shop_Tools::url( array( 'view' => 'export', 'template' => 'customers' ) ) : '', 'countries' => WC()->countries->get_countries(), 'states' => WC()->countries->get_states() ) );
     }
 
     /** Render the compact list and accessible nonmodal side panel. @return void */
@@ -125,6 +125,9 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
         global $wpdb;
         return $wpdb->get_row( $wpdb->prepare( "SELECT customer_id, user_id, first_name, last_name, email, city FROM %i WHERE customer_id = %d", $wpdb->prefix . 'wc_customer_lookup', $id ) );
     }
+
+    /** Authorized indexed identity for the bounded customer export. @param int $id Lookup ID. @return object|null */
+    public static function export_identity( int $id ): ?object { return self::allowed() ? self::row( $id ) : null; }
 
     /** Return a private, uncached REST response.
      * @param array $data Authorized response fields.

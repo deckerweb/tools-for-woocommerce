@@ -1,6 +1,7 @@
 <?php
 /** Bootstrap and module registration tests; no WordPress integration claims. */
 class WP_REST_Controller {}
+function sanitize_email($s){return filter_var($s,FILTER_SANITIZE_EMAIL);}
 define( 'ABSPATH', __DIR__ );
 function absint($value){return abs((int)$value);}
 function sanitize_hex_color($value){return preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/iD',$value)?$value:null;}
@@ -47,7 +48,7 @@ check( isset( $GLOBALS['hooks']['woocommerce_store_api_cart_errors'] ) === ( $sh
 check( isset( $GLOBALS['hooks']['woocommerce_order_button_text'] ) === ( $shop && $free ), 'free text module' );
 check( isset( $GLOBALS['hooks']['woocommerce_checkout_fields'] ) === ( $shop && ( $free || 'ui-only' === $mode ) ), 'company removal is independent' );
 check( isset( $GLOBALS['hooks']['woocommerce_allow_marketplace_suggestions'] ) === ( $shop && 'off' !== $mode ), 'advertising module' );
-check( isset( $GLOBALS['hooks']['wp_dashboard_setup'] ) === ( $shop && $free ), 'renaming module' );
+check( (bool) array_filter( $GLOBALS['hooks']['wp_dashboard_setup'] ?? array(), static fn($h) => $h[1] === array('DDW_TWC_Commerce','dashboard_titles') ) === ( $shop && $free ), 'renaming module' );
 check( isset( $GLOBALS['hooks']['woocommerce_settings_tabs_array'] ) === ( $shop && ( $free || 'ui-only' === $mode ) ), 'payment UI separate from gateways' );
 check( isset( $GLOBALS['hooks']['woocommerce_checkout_create_order'] ) === ( $shop && 'physical' === $mode ), 'physical address copy only' );
 $sanitized = DDW_TWC_Settings::sanitize( array( 'hide_marketplace_ads' => 'false', 'admin_label' => '<b>CD Shop</b>', 'operation_mode' => 'free_downloads', 'unknown' => 1 ) );

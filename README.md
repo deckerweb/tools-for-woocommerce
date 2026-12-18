@@ -18,6 +18,10 @@ Version 1.1.0 · WordPress 7.0+ · PHP 8.3+ · WooCommerce 11.1.2+
 
 ## At a glance
 
+- Show target progress and explain native free-shipping eligibility conservatively.
+- Open product buyers, export filtered CSVs and monitor a compact shop summary with optional scheduled emails.
+
+
 - Share email branding with native Germanized PDF template copies, preview and apply it deliberately.
 - Tidy WooCommerce menus and optionally split everyday shop tasks from management.
 - Design WooCommerce core emails with base styles, dynamic tags, live previews and test sends.
@@ -205,3 +209,15 @@ Both classic and block Cart/Checkout are supported. Output refreshes from the cu
 Amounts mean merchandise value after discounts, with tax according to the cart display, excluding shipping and fees. Configure thresholds deliberately: notices do not grant discounts, configure shipping, or guarantee dispatch. Referrer matching uses the current direct page entry, depends on browser referrer policy, and adds no tracking cookie. No messages appear for an empty cart. Rules remain saved while the module or WooCommerce is inactive; JSON settings transfer includes them. Product/category IDs and links must be checked after transfer to another site.
 
 [Newsletter](https://deckerwebplugins.com/newsletter/?source=tools-for-woocommerce&platform=github&lang=en)
+
+## Product buyers, CSV exports and shop summary
+
+Open **Shop tools** from the TfWC module overview. Product buyers, CSV exports and Shop summary have independent switches; all start off. Configuration remains available without the supported WooCommerce version, while shop operations pause.
+
+**Product buyers:** use the product list row action or the product editor side box. The REST-powered view lists one matching order per row, including variations; the default statuses are Processing and Completed, with an explicit status selector. Follow the order or the independently indexed customer to the existing Customer overview. Guest orders never become account orders solely because their email matches. The view relies on the native Analytics index; missing entries may require its native rebuild. A missing independent customer index entry leaves the order link available.
+
+**CSV exports:** select Orders or Customers, date range (inclusive, shop time), status, delimiter and columns. Customer overview's CSV action carries name/email/city search, account/guest selection and sort settings into the export form. The customer export contains customers with matching orders, grouped separately by account or guest email and currency; account contact data uses the current customer index where available, guests use the matching order data. Columns include name/email/city, order count, total and first/last order in the selected period. Orders export includes products and a row per order. Defaults cover Processing and Completed. Totals include tax and shipping minus refunds. Files use UTF-8 BOM and protect formula-looking text. At most 5,000 source orders and 20 seconds per export; narrower filters are required for larger selections. Errors produce no partial CSV file. Exports do not change orders or generate invoices.
+
+**Shop summary:** the dashboard widget and Shop tools page show today's matching orders, order totals separately by currency and a current low-stock list (first 50 products/variations). Statuses are Processing and Completed, based on creation date. Totals include tax/shipping minus refunds; this is an operational summary, not an accounting report. The optional email is off by default and needs a recipient plus deliberate activation. It summarizes the previous complete day or Monday–Sunday week around 08:00 shop time; WP-Cron can delay delivery. It contains aggregate figures and product stock, no customer identities. Previewing/saving never sends an email. Importing settings switches scheduled email off until explicitly enabled again.
+
+**Notice progress:** amount notices can show an accessible progress bar and a separate message at the target. An empty target message preserves the existing behavior (hide at the target). The native free-shipping goal ignores the manually entered threshold and uses a single matching native shipping method and known delivery address. It accounts for native coupon/discount conditions. Unknown addresses, ambiguous methods/packages or unsupported extension filters give a neutral explanation without a shipping promise. The shipping confirmation says a free rate is available; it does not select it or change shipping costs. Native shipping goals cannot be verified with the sample cart alone.

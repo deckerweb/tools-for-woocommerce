@@ -2381,3 +2381,256 @@ msgstr "Für die Shop-Ausgabe ist WooCommerce 11.1.2 oder neuer erforderlich. Di
 #: includes/cart-notices.php includes/settings.php
 msgid "Helpful messages with cart conditions, scheduling and preview."
 msgstr "Hilfreiche Meldungen mit Warenkorbbedingungen, Zeitplanung und Vorschau."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Access denied."
+msgstr "Zugriff verweigert."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "An order is not accessible. Export stopped without a partial file."
+msgstr "Eine Bestellung ist nicht zugänglich. Der Export wurde ohne unvollständige Datei abgebrochen."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "CSV exports"
+msgstr "CSV-Exporte"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Check the date range."
+msgstr "Bitte den Zeitraum prüfen."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Columns"
+msgstr "Spalten"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Creation date; processing and completed; totals include tax/shipping minus refunds. Currencies are not combined. Stock is the current snapshot."
+msgstr "Erstelldatum; in Bearbeitung und abgeschlossen; Beträge inklusive Steuer und Versand abzüglich Erstattungen. Währungen werden getrennt ausgewiesen. Der Bestand ist eine aktuelle Momentaufnahme."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Currency"
+msgstr "Währung"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Customer search and account/guest filters are carried over from the Customer overview. Empty fields use the standard template. For an unrestricted customer list, return here without filters."
+msgstr "Kundensuche und Kontotypfilter werden aus der Kundenübersicht übernommen. Für eine ungefilterte Kundenliste diese Seite ohne Filter öffnen."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Customers"
+msgstr "Kunden"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Daily"
+msgstr "Täglich"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Delimiter"
+msgstr "Trennzeichen"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Download CSV"
+msgstr "CSV herunterladen"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Enable CSV exports"
+msgstr "CSV-Exporte aktivieren"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Enable Customer overview for customer exports."
+msgstr "Für Kundenexporte zuerst die Kundenübersicht aktivieren."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Enable product buyers"
+msgstr "Produkt-Käuferansicht aktivieren"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Enable scheduled summary email"
+msgstr "Geplante Zusammenfassung per E-Mail aktivieren"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Enable shop summary"
+msgstr "Shop-Zusammenfassung aktivieren"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Enable the summary and enter a valid recipient first."
+msgstr "Zuerst die Zusammenfassung aktivieren und einen gültigen Empfänger eintragen."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Enable this module in Options first."
+msgstr "Dieses Modul zuerst unter Optionen aktivieren."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Export template"
+msgstr "Exportvorlage"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "First order in period"
+msgstr "Erste Bestellung im Zeitraum"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Free shipping is available for this delivery address. Select it at checkout."
+msgstr "Für diese Lieferadresse ist kostenloser Versand verfügbar. Die Versandart an der Kasse auswählen."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Frequency"
+msgstr "Häufigkeit"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "From (inclusive)"
+msgstr "Von (einschließlich)"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Includes variants. Uses the WooCommerce Analytics order index."
+msgstr "Einschließlich Varianten. Verwendet den WooCommerce-Analytics-Bestellindex."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Invalid export template."
+msgstr "Ungültige Exportvorlage."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Invalid order status."
+msgstr "Ungültiger Bestellstatus."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Last order in period"
+msgstr "Letzte Bestellung im Zeitraum"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Low stock (first 50 products/variations)"
+msgstr "Geringer Bestand (erste 50 Produkte/Varianten)"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Net order total including tax and shipping"
+msgstr "Bestellsumme inklusive Steuer und Versand abzüglich Erstattungen"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Off by default. Sends the previous complete day or week around 08:00 shop time. No customer addresses are included. Delivery depends on WP-Cron."
+msgstr "Standardmäßig aus. Sendet den vorherigen vollständigen Tag oder die vorherige Woche gegen 08:00 Uhr Shop-Zeit. Keine Kundenanschriften enthalten. Die Zustellung hängt von WP-Cron ab."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "One row per matching order, including variants. Processing and completed by default. Uses the Analytics index; missing orders may need its native rebuild. Customer links require the Customer overview module."
+msgstr "Eine Zeile pro passender Bestellung, einschließlich Varianten. Standardmäßig in Bearbeitung und abgeschlossen. Verwendet den Analytics-Index; fehlende Bestellungen erfordern gegebenenfalls dessen native Aktualisierung. Kundenlinks benötigen das Modul Kundenübersicht."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Open product buyers"
+msgstr "Produktkäufer öffnen"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Optional summary email"
+msgstr "Optionale Zusammenfassung per E-Mail"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Options"
+msgstr "Optionen"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Order status"
+msgstr "Bestellstatus"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Preview summary without sending"
+msgstr "Zusammenfassung ohne Versand ansehen"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Processing and completed"
+msgstr "In Bearbeitung und abgeschlossen"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Product buyers"
+msgstr "Produktkäufer"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Product buyers, CSV exports and a compact shop summary. Features can be enabled separately."
+msgstr "Produktkäufer, CSV-Exporte und kompakte Shop-Zusammenfassung. Funktionen einzeln aktivierbar."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Product or variation ID"
+msgstr "Produkt- oder Varianten-ID"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Product unavailable."
+msgstr "Produkt nicht verfügbar."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Products"
+msgstr "Produkte"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Progress towards the target"
+msgstr "Fortschritt zum Ziel"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Recipient"
+msgstr "Empfänger"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Save changes"
+msgstr "Änderungen speichern"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Select at least one column."
+msgstr "Mindestens eine Spalte auswählen."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Selection too large. Narrow the date range or filters (maximum 5,000 orders/customers and 20 seconds)."
+msgstr "Auswahl zu groß. Zeitraum oder Filter einschränken (höchstens 5.000 Bestellungen/Kunden und 20 Sekunden)."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Settings changed elsewhere. Reload before saving."
+msgstr "Die Einstellungen wurden zwischenzeitlich geändert. Vor dem Speichern neu laden."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Shipping depends on the delivery address and available methods."
+msgstr "Der Versand richtet sich nach Lieferadresse und verfügbaren Versandarten."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Shop summary"
+msgstr "Shop-Zusammenfassung"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Shop tools"
+msgstr "Shop-Werkzeuge"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Show buyers"
+msgstr "Käufer anzeigen"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Through (inclusive)"
+msgstr "Bis (einschließlich)"
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "UTF-8 for Excel, protected text cells, maximum 5,000 orders or indexed customers. No orders are changed. Customers with mixed currencies receive separate rows. Status and period refer to order creation dates."
+msgstr "UTF-8 für Excel, geschützte Textzellen, höchstens 5.000 Bestellungen oder indexierte Kunden. Bestellungen bleiben unverändert. Kunden mit mehreren Währungen erhalten getrennte Zeilen. Status und Zeitraum beziehen sich auf das Erstelldatum der Bestellung."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "Weekly (Monday)"
+msgstr "Wöchentlich (montags)"
+
+#: includes/shop-tools.php includes/cart-notices.php
+#. translators: %s: Remaining merchandise amount.
+msgid "With unchanged delivery conditions, %s remains to the free-shipping threshold."
+msgstr "Bei unveränderten Lieferbedingungen fehlen noch %s bis zur Versandfrei-Grenze."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "WooCommerce 11.1.2 or newer is required. Configuration remains available."
+msgstr "WooCommerce 11.1.2 oder neuer ist erforderlich. Die Konfiguration bleibt verfügbar."
+
+#: includes/shop-tools.php
+msgid "Active customer filters:"
+msgstr "Aktive Kundenfilter:"
+
+#: includes/shop-tools.php
+msgid "Clear filters"
+msgstr "Filter löschen"
+
+#: includes/shop-tools.php
+msgid "Only customers with matching orders are exported; account and guest identities remain separate."
+msgstr "Es werden nur Kunden mit passenden Bestellungen exportiert; Konten und Gäste bleiben getrennte Identitäten."
+
+#: includes/shop-tools.php includes/cart-notices.php
+msgid "UTF-8 for Excel, protected text cells, maximum 5,000 source orders per export. No orders are changed. Customers with mixed currencies receive separate rows. Status and period refer to order creation dates."
+msgstr "UTF-8 für Excel, geschützte Textzellen, höchstens 5.000 Quellbestellungen pro Export. Bestellungen bleiben unverändert. Kunden mit mehreren Währungen erhalten getrennte Zeilen. Status und Zeitraum beziehen sich auf das Erstelldatum der Bestellung."
+
+#: includes/shop-tools.php
+msgid "No low-stock products found."
+msgstr "Keine Produkte mit geringem Bestand gefunden."

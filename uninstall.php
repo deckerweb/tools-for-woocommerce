@@ -7,6 +7,7 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  * @return void Does not delete old plugin settings, orders or products.
  */
 function ddw_twc_uninstall_site(): void {
+    wp_clear_scheduled_hook( 'ddw_twc_summary_digest' );
     $settings = get_option( 'ddw_twc_settings', array() );
     if ( ! is_array( $settings ) || empty( $settings['delete_data'] ) ) { return; }
     delete_option( 'ddw_twc_email_design' );
@@ -14,6 +15,7 @@ function ddw_twc_uninstall_site(): void {
         error_log( 'Tools for WooCommerce: email cleanup incomplete for site ' . get_current_blog_id() );
         return;
     }
+    delete_option( 'ddw_twc_digest_last' );
     delete_option( 'ddw_twc_settings' );
     if ( null !== get_option( 'ddw_twc_settings', null ) ) {
         error_log( 'Tools for WooCommerce: settings cleanup incomplete for site ' . get_current_blog_id() );

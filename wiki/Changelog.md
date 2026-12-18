@@ -4,6 +4,9 @@
 
 ### 1.1.0
 
+* New: Product buyer view with REST-powered order and customer links.
+* New: Filtered order and customer CSV exports with selectable columns and protected text cells.
+* New: Optional dashboard summary and explicitly activated daily/weekly summary emails.
 * New: Optional cart notices with templates, conditions, scheduling, sample previews and classic/block Cart and Checkout output.
 
 - **New:** Site-wide shop menu editor with Shop/Management assignment, hiding, ordering, source explanations and preview; also works without split menus.
@@ -11,7 +14,9 @@
 - **New:** Administrator-only System & Diagnostics links, including native subpages and scheduled-action filters, with a separate toolbar toggle.
 
 - **New:** Optional customer overview for accounts and guests, with configurable columns, address details, account address editing and direct order links.
+
 - **New:** Optional Germanized PDF design with shared email branding, native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
+* Improved: Cart notices support progress bars, target messages and conservative native free-shipping eligibility.
 
 - **Improved:** Menu editor with a consistent return arrow to the module overview, compact setup area and collapsible explanations.
 

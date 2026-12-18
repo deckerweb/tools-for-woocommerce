@@ -1,6 +1,7 @@
 <?php
 namespace Automattic\WooCommerce\StoreApi\Exceptions { class RouteException extends \Exception { public function __construct($code,$message,$status) { parent::__construct($message,$status); } } }
 namespace {
+function sanitize_email($s){return filter_var($s,FILTER_SANITIZE_EMAIL);}
 define('ABSPATH', __DIR__);
 function absint($value){return abs((int)$value);}
 function sanitize_hex_color($value){return preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/iD',$value)?$value:null;}
@@ -28,6 +29,7 @@ class WC_Order_Item {function __construct(public $product=null,public $total=0,p
 class WC_Order {public $billing=['first_name'=>'Test','last_name'=>'Person','address_1'=>'Street 1','city'=>'Town','country'=>'DE','postcode'=>'12345']; public $shipping=['address_1'=>'Street 1']; public $methods=[1]; public $products=[]; public $fees=[]; function __construct(public $total){} function get_total(){return $this->total;} function get_items($type){if($type==='line_item'){return array_map(fn($p)=>new WC_Order_Item($p),$this->products?:[new WC_Product()]);} if($type==='fee'){return $this->fees;} return array_map(fn($p)=>new WC_Order_Item(null,$p===1?0:$p),$this->methods);} function get_shipping_address_1(){return $this->shipping['address_1']??'';} function needs_shipping_address(){return (bool)$this->methods;} function get_address($type){return $this->$type;} function set_address($data,$type){$this->$type=$data;} function has_status($status){return true;} }
 class WP_Error {public $errors=[]; function add($code,$message){$this->errors[$code]=$message;} }
 require __DIR__.'/../includes/cart-notices.php';
+require __DIR__.'/../includes/shop-tools.php';
 require __DIR__.'/../includes/settings.php';
 $GLOBALS['test_options']=DDW_TWC_Settings::preset('free','physical');$GLOBALS['test_options']['admin_label']='Audiodienst';
 require __DIR__.'/../includes/commerce.php';

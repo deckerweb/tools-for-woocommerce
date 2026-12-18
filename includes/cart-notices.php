@@ -15,11 +15,18 @@ final class DDW_TWC_Cart_Notices {
     /** Register frontend placement only after the supported WooCommerce runtime has booted. @return void */
     public static function runtime(): void {
         add_action( 'wp_enqueue_scripts', array( self::class, 'assets' ) );
-        add_action( 'woocommerce_before_cart', static function (): void { echo wp_kses_post( self::container( 'cart' ) ); } );
-        add_action( 'woocommerce_before_checkout_form', static function (): void { echo wp_kses_post( self::container( 'checkout' ) ); } );
+        add_action( 'woocommerce_before_cart', static function (): void { echo wp_kses( self::container( 'cart' ), self::markup() ); } );
+        add_action( 'woocommerce_before_checkout_form', static function (): void { echo wp_kses( self::container( 'checkout' ), self::markup() ); } );
         add_filter( 'render_block', array( self::class, 'block' ), 10, 2 );
         add_action( 'wc_ajax_tfwc_cart_notices', array( self::class, 'view' ) );
         add_shortcode( 'tfwc_cart_notices', array( self::class, 'shortcode' ) );
+    }
+
+    /** Preserve accessible generated progress attributes without allowing scripts. @return array */
+    private static function markup(): array {
+        $allowed = wp_kses_allowed_html( 'post' );
+        foreach ( array( 'aria-valuemin', 'aria-valuemax', 'aria-valuenow' ) as $key ) { $allowed['div'][$key] = true; }
+        return $allowed;
     }
 
     /** Read the module switch. @return bool */
@@ -53,6 +60,9 @@ final class DDW_TWC_Cart_Notices {
             $rule = array( 'id' => $id, 'enabled' => in_array( $r['enabled'] ?? false, array( true, 1, '1' ), true ) );
             foreach ( array( 'name' => 100, 'button' => 80, 'group' => 60 ) as $key => $limit ) { $rule[$key] = is_string( $r[$key] ?? null ) ? wp_html_excerpt( sanitize_text_field( $r[$key] ), $limit, '' ) : ''; }
             $rule['message'] = is_string( $r['message'] ?? null ) ? wp_kses( substr( $r['message'], 0, 6000 ), array( 'strong' => array(), 'em' => array(), 'br' => array(), 'a' => array( 'href' => true, 'title' => true ) ) ) : '';
+            $rule['progress'] = ! empty( $r['progress'] );
+            $rule['goal'] = ( $r['goal'] ?? '' ) === 'shipping' ? 'shipping' : 'amount';
+            $rule['reached'] = is_string( $r['reached'] ?? null ) ? wp_kses_post( substr( $r['reached'], 0, 1000 ) ) : '';
             $rule['url'] = is_string( $r['url'] ?? null ) ? esc_url_raw( $r['url'], array( 'https', 'http' ) ) : '';
             $rule['type'] = in_array( $r['type'] ?? '', array( 'always', 'amount', 'products', 'categories', 'deadline', 'referrer' ), true ) ? $r['type'] : 'always';
             if ( ! in_array( $r['type'] ?? '', array( 'always', 'amount', 'products', 'categories', 'deadline', 'referrer' ), true ) ) { $rule['enabled'] = false; }
@@ -67,7 +77,7 @@ final class DDW_TWC_Cart_Notices {
             $host = is_string( $r['host'] ?? null ) ? strtolower( trim( $r['host'] ) ) : '';
             $rule['host'] = preg_match( '/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}$/D', $host ) ? $host : '';
             foreach ( array( 'start', 'end' ) as $key ) { if ( ! empty( $r[$key] ) && ! $rule[$key] ) { $rule['enabled'] = false; } }
-            if ( $rule['start'] && $rule['end'] && $rule['start'] >= $rule['end'] || 'amount' === $rule['type'] && ! $rule['target'] || 'products' === $rule['type'] && ! $rule['products'] || 'categories' === $rule['type'] && ! $rule['categories'] || 'referrer' === $rule['type'] && ! $rule['host'] || 'deadline' === $rule['type'] && ( ! isset( $r['time'] ) || $r['time'] !== $rule['time'] ) ) { $rule['enabled'] = false; }
+            if ( $rule['start'] && $rule['end'] && $rule['start'] >= $rule['end'] || 'amount' === $rule['type'] && $rule['goal'] !== 'shipping' && ! $rule['target'] || 'products' === $rule['type'] && ! $rule['products'] || 'categories' === $rule['type'] && ! $rule['categories'] || 'referrer' === $rule['type'] && ! $rule['host'] || 'deadline' === $rule['type'] && ( ! isset( $r['time'] ) || $r['time'] !== $rule['time'] ) ) { $rule['enabled'] = false; }
             $out[$id] = $rule;
         }
         return array_values( $out );
@@ -88,7 +98,7 @@ final class DDW_TWC_Cart_Notices {
      */
     public static function context(): array {
         $cart = function_exists( 'WC' ) ? WC()->cart : null;
-        $c = array( 'amount' => 0.0, 'quantity' => 0.0, 'lines' => array(), 'now' => current_datetime()->getTimestamp(), 'referrer' => '' );
+        $c = array( 'amount' => 0.0, 'quantity' => 0.0, 'shipping_goal' => class_exists( 'DDW_TWC_Shipping_Goal' ) ? DDW_TWC_Shipping_Goal::current() : array(), 'lines' => array(), 'now' => current_datetime()->getTimestamp(), 'referrer' => '' );
         $ref = wp_get_raw_referer(); $c['referrer'] = is_string( $ref ) ? strtolower( (string) wp_parse_url( $ref, PHP_URL_HOST ) ) : '';
         if ( isset( $_GET['referrer'] ) && is_string( $_GET['referrer'] ) ) { $host = strtolower( sanitize_text_field( wp_unslash( $_GET['referrer'] ) ) ); if ( preg_match( '/^[a-z0-9.-]{1,253}$/D', $host ) ) { $c['referrer'] = $host; } }
         if ( ! $cart ) { return $c; }
@@ -110,6 +120,10 @@ final class DDW_TWC_Cart_Notices {
      * @return array Match flag and safe substitution values.
      */
     public static function evaluate( array $r, array $c ): array {
+        $shipping = $r['type'] === 'amount' && ( $r['goal'] ?? '' ) === 'shipping';
+        $goal = $c['shipping_goal'] ?? array( 'state' => 'unknown', 'target' => 0, 'amount' => 0 );
+        if ( $shipping ) { $r['target'] = $goal['target']; $c['amount'] = $goal['amount']; }
+        $reached = $r['type'] === 'amount' && $r['target'] > 0 && $c['amount'] >= $r['target'];
         $now = $c['now']; $names = array(); $category_names = array(); $quantity = 0.0; $excluded = false;
         foreach ( $c['lines'] as $line ) {
             if ( array_intersect( $line['ids'], $r['exclude_products'] ) || array_intersect( $line['categories'], $r['exclude_categories'] ) ) { $excluded = true; }
@@ -123,14 +137,14 @@ final class DDW_TWC_Cart_Notices {
         if ( $r['end'] ) { $active = $active && $now < self::date( $r['end'] )->getTimestamp(); }
         $active = $active && $c['amount'] >= $r['minimum'] && $quantity >= $r['min_quantity'] && ( ! $r['max_quantity'] || $quantity <= $r['max_quantity'] );
         $active = $active && match ( $r['type'] ) {
-            'amount' => $r['target'] > 0 && $c['amount'] < $r['target'],
+            'amount' => $shipping || $r['target'] > 0 && ( $c['amount'] < $r['target'] || ! empty( $r['reached'] ) ),
             'products', 'categories' => $quantity > 0,
             'deadline' => $left > 0 && in_array( (int) $deadline->format( 'N' ), $r['days'], true ),
             'referrer' => $r['host'] !== '' && $c['referrer'] === $r['host'],
             default => true,
         };
         /* translators: %d: Minutes remaining until the daily deadline. */
-        return array( 'matches' => $active, 'values' => array( '{remaining_amount}' => function_exists( 'wc_price' ) ? wc_price( max( 0, $r['target'] - $c['amount'] ) ) : '', '{target_amount}' => function_exists( 'wc_price' ) ? wc_price( $r['target'] ) : '', '{categories}' => esc_html( implode( ', ', array_unique( $category_names ) ) ), '{cart_total}' => function_exists( 'wc_price' ) ? wc_price( $c['amount'] ) : '', '{quantity}' => esc_html( (string) $quantity ), '{remaining_quantity}' => esc_html( (string) max( 0, $r['target_quantity'] - $quantity ) ), '{products}' => esc_html( implode( ', ', array_unique( $names ) ) ), '{time_left}' => esc_html( sprintf( __( '%d minutes', 'tools-for-woocommerce' ), $left ) ) ) );
+        return array( 'matches' => $active, 'values' => array( '_progress' => ! empty( $r['progress'] ) && ( $r['target'] > 0 || $shipping && $goal['state'] === 'available' ) && ( ! $shipping || $goal['state'] !== 'unknown' ) ? ( $shipping && $goal['state'] === 'available' ? 100 : min( 100, max( 0, $c['amount'] / $r['target'] * 100 ) ) ) : '', '_reached' => $reached ? '1' : '', '_shipping' => $shipping ? $goal['state'] : '', '{remaining_amount}' => function_exists( 'wc_price' ) ? wc_price( max( 0, $r['target'] - $c['amount'] ) ) : '', '{target_amount}' => function_exists( 'wc_price' ) ? wc_price( $r['target'] ) : '', '{categories}' => esc_html( implode( ', ', array_unique( $category_names ) ) ), '{cart_total}' => function_exists( 'wc_price' ) ? wc_price( $c['amount'] ) : '', '{quantity}' => esc_html( (string) $quantity ), '{remaining_quantity}' => esc_html( (string) max( 0, $r['target_quantity'] - $quantity ) ), '{products}' => esc_html( implode( ', ', array_unique( $names ) ) ), '{time_left}' => esc_html( sprintf( __( '%d minutes', 'tools-for-woocommerce' ), $left ) ) ) );
     }
 
     /** Render one sanitized notice.
@@ -139,9 +153,19 @@ final class DDW_TWC_Cart_Notices {
      * @return string Safe markup.
      */
     private static function notice( array $r, array $values ): string {
-        $text = strtr( $r['message'], $values );
+        $text = strtr( ( $values['_reached'] ?? '' ) && ! empty( $r['reached'] ) ? $r['reached'] : $r['message'], $values );
+        if ( ! empty( $values['_shipping'] ) ) {
+            $text = match ( $values['_shipping'] ) {
+                'available' => esc_html__( 'Free shipping is available for this delivery address. Select it at checkout.', 'tools-for-woocommerce' ),
+                /* translators: %s: Remaining merchandise amount. */
+                'pending' => sprintf( esc_html__( 'With unchanged delivery conditions, %s remains to the free-shipping threshold.', 'tools-for-woocommerce' ), $values['{remaining_amount}'] ),
+                default => esc_html__( 'Shipping depends on the delivery address and available methods.', 'tools-for-woocommerce' ),
+            };
+        }
+        $percent = $values['_progress'] ?? '';
+        $progress = $percent !== '' ? '<div class="tfwc-notice-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' . esc_attr( (string) round( $percent ) ) . '" aria-label="' . esc_attr__( 'Progress towards the target', 'tools-for-woocommerce' ) . '"><span style="width:' . esc_attr( (string) $percent ) . '%"></span></div>' : '';
         $button = $r['button'] && $r['url'] ? '<a class="tfwc-notice-button" href="' . esc_url( $r['url'] ) . '">' . esc_html( $r['button'] ) . '</a>' : '';
-        return '<div class="tfwc-cart-notice is-' . esc_attr( $r['style'] ) . '"><div>' . wp_kses_post( $text ) . '</div>' . $button . '</div>';
+        return '<div class="tfwc-cart-notice is-' . esc_attr( $r['style'] ) . '"><div>' . wp_kses_post( $text ) . $progress . '</div>' . $button . '</div>';
     }
 
     /** Produce at most three matching notices, resolving exclusive groups by priority.
@@ -257,7 +281,7 @@ final class DDW_TWC_Cart_Notices {
                 foreach ( array( 'start', 'end' ) as $key ) { if ( ! empty( $candidate[$key] ) && ( ! is_string( $candidate[$key] ) || ! self::date( $candidate[$key] ) ) ) { return new WP_Error( 'tfwc_notices_input', __( 'Check the schedule dates.', 'tools-for-woocommerce' ), array( 'status' => 400 ) ); } }
             }
             foreach ( $rules as $r ) {
-                if ( ! $r['places'] || ! $r['name'] || ! trim( wp_strip_all_tags( $r['message'] ) ) || $r['start'] && $r['end'] && $r['start'] >= $r['end'] || 'amount' === $r['type'] && $r['target'] <= 0 || 'products' === $r['type'] && ! $r['products'] || 'categories' === $r['type'] && ! $r['categories'] || 'referrer' === $r['type'] && ! $r['host'] ) { return new WP_Error( 'tfwc_notices_input', __( 'Check the notice name, message and conditions.', 'tools-for-woocommerce' ), array( 'status' => 400 ) ); }
+                if ( ! $r['places'] || ! $r['name'] || ! trim( wp_strip_all_tags( $r['message'] ) ) || $r['start'] && $r['end'] && $r['start'] >= $r['end'] || 'amount' === $r['type'] && $r['goal'] !== 'shipping' && $r['target'] <= 0 || 'products' === $r['type'] && ! $r['products'] || 'categories' === $r['type'] && ! $r['categories'] || 'referrer' === $r['type'] && ! $r['host'] ) { return new WP_Error( 'tfwc_notices_input', __( 'Check the notice name, message and conditions.', 'tools-for-woocommerce' ), array( 'status' => 400 ) ); }
             }
             $o = DDW_TWC_Settings::options(); $o['cart_notices_enabled'] = $request['enabled']; $o['cart_notices'] = $rules; update_option( DDW_TWC_Settings::OPTION, $o );
             $saved = self::read();

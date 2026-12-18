@@ -28,6 +28,7 @@
         if (!response.ok) { const error = new Error(result.message || t('The request failed. Please try again.')); error.field = result.data?.field; throw error; }
         return result;
     };
+    if(cfg.export_url){const exportButton=button('CSV',()=>{const url=new URL(cfg.export_url);new URLSearchParams(new FormData(search)).forEach((value,key)=>url.searchParams.set(key==='kind'?'customer_kind':key,value));location.href=url.href;});exportButton.textContent='CSV';exportButton.title='CSV';search.append(exportButton);}
     const fail = error => { message.textContent = error.message || t('The request failed. Please try again.'); };
     const detailLink = id => { const url = new URL(location.href); url.searchParams.set('customer', id); return url.href; };
     const close = () => { if (!discardEdits()) return; detailSequence++; panel.hidden = true; panel.replaceChildren(); selected = null; const url = new URL(location.href); url.searchParams.delete('customer'); history.replaceState(null, '', url); if (opener?.isConnected) opener.focus(); };

@@ -6,6 +6,7 @@ define( 'ABSPATH', __DIR__ );
 function absint($value){return abs((int)$value);}
 function sanitize_hex_color($value){return preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/iD',$value)?$value:null;}
 require_once __DIR__.'/../includes/germanized-pdf.php';
+require_once __DIR__.'/../includes/google-feed.php';
 
 if ( ( $argv[1] ?? '' ) !== 'missing' ) { define( 'WC_VERSION', '11.1.2' ); }
 $GLOBALS['hooks'] = array();

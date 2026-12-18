@@ -32,7 +32,7 @@ final class DDW_TWC_Catalog {
      * @param WC_Product|null $product Optional product context.
      * @return string Effective display price.
      */
-    public static function price_html( $html, $product = null ): string { return is_admin() && ! wp_doing_ajax() ? $html : ''; }
+    public static function price_html( $html, $product = null ): string { return is_admin() && ! wp_doing_ajax() ? $html : esc_html( DDW_TWC_Settings::options()['catalog_price_label'] ); }
     /** Return the current website's catalog state. @return bool */
     public static function enabled(): bool { return DDW_TWC_Settings::options()['catalog_enabled']; }
     /** Provide the public catalog explanation. @return string Plain text. */
@@ -127,7 +127,7 @@ final class DDW_TWC_Catalog {
             $product = $id ? wc_get_product( $id ) : null;
             return $product instanceof WC_Product ? self::notice( $product ) : self::shortcode();
         }
-        if ( DDW_TWC_Settings::options()['catalog_hide_prices'] && 'woocommerce/product-price' === $name ) { return ''; }
+        if ( DDW_TWC_Settings::options()['catalog_hide_prices'] && 'woocommerce/product-price' === $name ) { return esc_html( DDW_TWC_Settings::options()['catalog_price_label'] ); }
         return $content;
     }
 }

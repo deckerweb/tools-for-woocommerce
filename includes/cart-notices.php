@@ -132,19 +132,25 @@ final class DDW_TWC_Cart_Notices {
         }
         $deadline = ( new DateTimeImmutable( '@' . $now ) )->setTimezone( wp_timezone() )->setTime( (int) substr( $r['time'], 0, 2 ), (int) substr( $r['time'], 3, 2 ) );
         $left = max( 0, (int) ceil( ( $deadline->getTimestamp() - $now ) / 60 ) );
-        $active = $r['enabled'] && ! $excluded && $c['quantity'] > 0 && '' !== trim( wp_strip_all_tags( $r['message'] ) );
-        if ( $r['start'] ) { $active = $active && $now >= self::date( $r['start'] )->getTimestamp(); }
-        if ( $r['end'] ) { $active = $active && $now < self::date( $r['end'] )->getTimestamp(); }
-        $active = $active && $c['amount'] >= $r['minimum'] && $quantity >= $r['min_quantity'] && ( ! $r['max_quantity'] || $quantity <= $r['max_quantity'] );
-        $active = $active && match ( $r['type'] ) {
-            'amount' => $shipping || $r['target'] > 0 && ( $c['amount'] < $r['target'] || ! empty( $r['reached'] ) ),
-            'products', 'categories' => $quantity > 0,
-            'deadline' => $left > 0 && in_array( (int) $deadline->format( 'N' ), $r['days'], true ),
-            'referrer' => $r['host'] !== '' && $c['referrer'] === $r['host'],
-            default => true,
-        };
+        $checks = array(
+            array( 'label' => __( 'Notice enabled', 'tools-for-woocommerce' ), 'met' => (bool) $r['enabled'] ),
+            array( 'label' => __( 'No excluded product or category in cart', 'tools-for-woocommerce' ), 'met' => ! $excluded ),
+            array( 'label' => __( 'Cart has items', 'tools-for-woocommerce' ), 'met' => $c['quantity'] > 0 ),
+            array( 'label' => __( 'Message contains text', 'tools-for-woocommerce' ), 'met' => '' !== trim( wp_strip_all_tags( $r['message'] ) ) ),
+            array( 'label' => __( 'Within scheduled period', 'tools-for-woocommerce' ), 'met' => ( ! $r['start'] || $now >= self::date( $r['start'] )->getTimestamp() ) && ( ! $r['end'] || $now < self::date( $r['end'] )->getTimestamp() ) ),
+            array( 'label' => __( 'Minimum cart value reached', 'tools-for-woocommerce' ), 'met' => $c['amount'] >= $r['minimum'] ),
+            array( 'label' => __( 'Matching quantity within limits', 'tools-for-woocommerce' ), 'met' => $quantity >= $r['min_quantity'] && ( ! $r['max_quantity'] || $quantity <= $r['max_quantity'] ) ),
+            array( 'label' => __( 'Selected trigger matches', 'tools-for-woocommerce' ), 'met' => match ( $r['type'] ) {
+                'amount' => $shipping || $r['target'] > 0 && ( $c['amount'] < $r['target'] || ! empty( $r['reached'] ) ),
+                'products', 'categories' => $quantity > 0,
+                'deadline' => $left > 0 && in_array( (int) $deadline->format( 'N' ), $r['days'], true ),
+                'referrer' => $r['host'] !== '' && $c['referrer'] === $r['host'],
+                default => true,
+            } ),
+        );
+        $active = ! in_array( false, array_column( $checks, 'met' ), true );
         /* translators: %d: Minutes remaining until the daily deadline. */
-        return array( 'matches' => $active, 'values' => array( '_progress' => ! empty( $r['progress'] ) && ( $r['target'] > 0 || $shipping && $goal['state'] === 'available' ) && ( ! $shipping || $goal['state'] !== 'unknown' ) ? ( $shipping && $goal['state'] === 'available' ? 100 : min( 100, max( 0, $c['amount'] / $r['target'] * 100 ) ) ) : '', '_reached' => $reached ? '1' : '', '_shipping' => $shipping ? $goal['state'] : '', '{remaining_amount}' => function_exists( 'wc_price' ) ? wc_price( max( 0, $r['target'] - $c['amount'] ) ) : '', '{target_amount}' => function_exists( 'wc_price' ) ? wc_price( $r['target'] ) : '', '{categories}' => esc_html( implode( ', ', array_unique( $category_names ) ) ), '{cart_total}' => function_exists( 'wc_price' ) ? wc_price( $c['amount'] ) : '', '{quantity}' => esc_html( (string) $quantity ), '{remaining_quantity}' => esc_html( (string) max( 0, $r['target_quantity'] - $quantity ) ), '{products}' => esc_html( implode( ', ', array_unique( $names ) ) ), '{time_left}' => esc_html( sprintf( __( '%d minutes', 'tools-for-woocommerce' ), $left ) ) ) );
+        return array( 'matches' => $active, 'checks' => $checks, 'values' => array( '_progress' => ! empty( $r['progress'] ) && ( $r['target'] > 0 || $shipping && $goal['state'] === 'available' ) && ( ! $shipping || $goal['state'] !== 'unknown' ) ? ( $shipping && $goal['state'] === 'available' ? 100 : min( 100, max( 0, $c['amount'] / $r['target'] * 100 ) ) ) : '', '_reached' => $reached ? '1' : '', '_shipping' => $shipping ? $goal['state'] : '', '{remaining_amount}' => function_exists( 'wc_price' ) ? wc_price( max( 0, $r['target'] - $c['amount'] ) ) : '', '{target_amount}' => function_exists( 'wc_price' ) ? wc_price( $r['target'] ) : '', '{categories}' => esc_html( implode( ', ', array_unique( $category_names ) ) ), '{cart_total}' => function_exists( 'wc_price' ) ? wc_price( $c['amount'] ) : '', '{quantity}' => esc_html( (string) $quantity ), '{remaining_quantity}' => esc_html( (string) max( 0, $r['target_quantity'] - $quantity ) ), '{products}' => esc_html( implode( ', ', array_unique( $names ) ) ), '{time_left}' => esc_html( sprintf( __( '%d minutes', 'tools-for-woocommerce' ), $left ) ) ) );
     }
 
     /** Render one sanitized notice.
@@ -300,7 +306,7 @@ final class DDW_TWC_Cart_Notices {
         $r = $rules[0]; $r['enabled'] = true;
         $quantity = min( 1e6, max( 0, (float) ( is_scalar( $request['quantity'] ) ? $request['quantity'] : 1 ) ) );
         $c = array( 'amount' => min( 1e9, max( 0, (float) ( is_scalar( $request['amount'] ) ? $request['amount'] : 0 ) ) ), 'quantity' => $quantity, 'now' => current_datetime()->getTimestamp(), 'referrer' => $r['host'], 'lines' => array( array( 'ids' => $r['products'], 'categories' => $r['categories'], 'name' => __( 'Sample product', 'tools-for-woocommerce' ), 'quantity' => $quantity ) ) );
-        $test = self::evaluate( $r, $c ); return array( 'matches' => $test['matches'], 'html' => self::notice( $r, $test['values'] ) );
+        $test = self::evaluate( $r, $c ); return array( 'matches' => $test['matches'], 'checks' => $test['checks'], 'shipping' => ( $r['goal'] ?? '' ) === 'shipping' ? __( 'Shipping is not confirmed by a sample. A real cart needs a known address, one native package and an unambiguous available free-shipping rate.', 'tools-for-woocommerce' ) : '', 'html' => self::notice( $r, $test['values'] ) );
     }
 
     /** Find published products or categories by name.

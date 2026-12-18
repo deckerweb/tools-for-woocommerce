@@ -2778,3 +2778,588 @@ msgstr "Ausgewählter Kunde"
 #: includes/shop-tools.php includes/purchase-reports.php includes/customers.php
 msgid "Customers with mixed currencies receive separate rows."
 msgstr "Kunden mit mehreren Währungen erhalten getrennte Zeilen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "1. Select products and scope"
+msgstr "1. Produkte und Umfang auswählen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "2. Map existing product data"
+msgstr "2. Vorhandene Produktdaten zuordnen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "3. Save, check and preview"
+msgstr "3. Speichern, prüfen und Vorschau ansehen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "4. Publish for scheduled fetch"
+msgstr "4. Für den geplanten Abruf freigeben"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "A positive public selling price is required."
+msgstr "Ein positiver öffentlicher Verkaufspreis ist erforderlich."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "A real cart and a complete calculated shipping address are required."
+msgstr "Ein echter Warenkorb und eine vollständig berechnete Lieferadresse sind erforderlich."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "A required free-shipping coupon is missing or the condition is unsupported."
+msgstr "Ein erforderlicher Versandfrei-Gutschein fehlt oder die Bedingung wird nicht unterstützt."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "A title, description, public product URL and supported product image are required."
+msgstr "Titel, Beschreibung, öffentliche Produkt-URL und ein unterstütztes Produktbild sind erforderlich."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "A valid GTIN with a correct check digit is required."
+msgstr "Eine gültige GTIN mit korrekter Prüfziffer ist erforderlich."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "A valid ISBN-13 starting with 978 or 979 is required."
+msgstr "Eine gültige ISBN-13 mit 978 oder 979 am Anfang ist erforderlich."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Actual brand fallback (optional)"
+msgstr "Tatsächliche Ersatzmarke (optional)"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Add this URL in Merchant Center under Data sources → Add products from a file → Scheduled fetch. This does not submit products automatically or guarantee Google approval."
+msgstr "Diese URL im Merchant Center unter Datenquellen → Produkte aus einer Datei hinzufügen → Geplanter Abruf hinterlegen. Produkte werden dadurch nicht automatisch eingereicht; eine Google-Freigabe wird nicht garantiert."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Add to cart"
+msgstr "In den Warenkorb"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Backorders require an availability date and are excluded in this feed stage."
+msgstr "Nachbestellungen benötigen ein Verfügbarkeitsdatum und sind in dieser Feed-Ausbaustufe ausgeschlossen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Base country"
+msgstr "Basisland"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Blank keeps the existing text. These captions never change prices, taxes or purchase permissions."
+msgstr "Leer bleibt der bisherige Text erhalten. Diese Beschriftungen verändern weder Preise noch Steuern oder Kaufberechtigungen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Books use the actual ISBN-13 as gtin. Each edition or variant needs its own identifier; parent ISBNs are not inherited. Keep identifier fields as text to preserve leading zeroes. Titles, links, images, stock and prices come from WooCommerce. Texts are not translated automatically."
+msgstr "Bücher verwenden die tatsächliche ISBN-13 als gtin. Jede Ausgabe oder Variante benötigt eine eigene Kennung; ISBNs des Hauptprodukts werden nicht übernommen. Kennungen als Text führen, damit führende Nullen erhalten bleiben. Titel, Links, Bilder, Bestand und Preise kommen aus WooCommerce. Texte werden nicht automatisch übersetzt."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Books: ISBN-13 required"
+msgstr "Bücher: ISBN-13 erforderlich"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Brand / publisher (optional for books)"
+msgstr "Marke / Verlag (bei Büchern optional)"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Cart has items"
+msgstr "Warenkorb enthält Artikel"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Category filters include child categories. Excluding a parent product also excludes its variants. Hidden, password-protected, private, virtual and downloadable products are never included. Set mixed conditions in separate catalogs; this source uses the selected condition for every included item."
+msgstr "Kategoriefilter berücksichtigen Unterkategorien. Ein ausgeschlossenes Hauptprodukt schließt auch seine Varianten aus. Versteckte, passwortgeschützte, private, virtuelle und herunterladbare Produkte sind ausgeschlossen. Unterschiedliche Zustände in getrennten Katalogen führen; diese Quelle verwendet den gewählten Zustand für alle enthaltenen Artikel."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Category overrides: shop category ID = Google category (one per line)"
+msgstr "Kategoriezuordnung: Shop-Kategorie-ID = Google-Kategorie (eine pro Zeile)"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Check and build saved configuration"
+msgstr "Gespeicherte Konfiguration prüfen und Feed erstellen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Check fulfilment and shipment records. Processing alone does not mean an order has not shipped."
+msgstr "Bearbeitung und Versandnachweise prüfen. Der Status „In Bearbeitung“ allein bedeutet nicht, dass die Bestellung noch nicht versendet wurde."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Check results"
+msgstr "Prüfergebnisse"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Check the order notes and the reason for the hold before taking action."
+msgstr "Vor einer Aktion die Bestellnotizen und den Grund für die Zurückstellung prüfen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Check the payment provider and order notes before contacting the customer or changing the status."
+msgstr "Zahlungsanbieter und Bestellnotizen prüfen, bevor der Kunde kontaktiert oder der Status geändert wird."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Check the sample quantities and values."
+msgstr "Mengen und Werte des Beispiels prüfen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Classic checkout button"
+msgstr "Schaltfläche der klassischen Kasse"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Classic free-order button"
+msgstr "Schaltfläche für kostenlose Bestellungen (klassische Kasse)"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Condition for included products"
+msgstr "Zustand der enthaltenen Produkte"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Configure the fields below."
+msgstr "Die nachfolgenden Felder konfigurieren."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Create a Google Merchant Center XML source for your physical products. Configure, check and preview, then publish deliberately. No Google account, ads or tracking is connected."
+msgstr "Eine XML-Datenquelle für physische Produkte im Google Merchant Center erstellen. Zuerst konfigurieren, prüfen und Vorschau ansehen, danach bewusst freigeben. Es werden kein Google-Konto, keine Anzeigen und kein Tracking verbunden."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Custom product captions apply only to zero-price products in a free order mode. The classic checkout button also requires matching checkout texts. Blocks and third-party builders may use their own labels."
+msgstr "Eigene Produktbeschriftungen gelten nur für Produkte zum Nullpreis in einer kostenlosen Betriebsart. Für die Schaltfläche der klassischen Kasse müssen zusätzlich passende Kassentexte aktiviert sein. Blöcke und Builder von Drittanbietern können eigene Beschriftungen verwenden."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Default Google category ID or full path"
+msgstr "Standard-Google-Kategorie: ID oder vollständiger Pfad"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Description source"
+msgstr "Quelle der Beschreibung"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Do not map"
+msgstr "Nicht zuordnen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Duplicate GTIN and condition. Check whether these products represent the same edition."
+msgstr "GTIN und Zustand sind doppelt vorhanden. Prüfen, ob diese Produkte dieselbe Ausgabe darstellen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Enable the module deliberately and save when the result fits."
+msgstr "Wenn das Ergebnis passt, das Modul bewusst aktivieren und speichern."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Exactly one item overrides all other quantity and value limits."
+msgstr "Genau ein Artikel überschreibt alle anderen Mengen- und Wertgrenzen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Exactly one native free-shipping method must apply to the matching zone."
+msgstr "Zur passenden Zone muss genau eine native Versandfrei-Methode gehören."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Exactly one shipping package with country and postcode is required."
+msgstr "Genau ein Versandpaket mit Land und Postleitzahl ist erforderlich."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Exclude categories"
+msgstr "Kategorien ausschließen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Exclude products or variants"
+msgstr "Produkte oder Varianten ausschließen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Feed build failed."
+msgstr "Feed-Erstellung fehlgeschlagen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Feed build limit reached. No partial XML was published."
+msgstr "Die Grenze der Feed-Erstellung wurde erreicht. Es wurde kein unvollständiges XML veröffentlicht."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Feed checked and built. Review the counts and exclusions below."
+msgstr "Feed geprüft und erstellt. Die Anzahl und Ausschlüsse unten prüfen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Feed is too large or products changed while building. No partial XML was published."
+msgstr "Der Feed ist zu groß oder Produkte wurden während der Erstellung geändert. Es wurde kein unvollständiges XML veröffentlicht."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Feed status and preview"
+msgstr "Feed-Status und Vorschau"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "GTIN / EAN / ISBN"
+msgstr "GTIN / EAN / ISBN"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Google Shopping requires regular online sales. Catalog and free-offer modes pause this feed."
+msgstr "Google Shopping erfordert reguläre Online-Verkäufe. Katalogbetrieb und kostenlose Betriebsarten pausieren diesen Feed."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Google product feed"
+msgstr "Google-Produktfeed"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Hidden price replacement"
+msgstr "Ersatz für ausgeblendeten Preis"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Hidden price replacement (optional)"
+msgstr "Ersatz für ausgeblendeten Preis (optional)"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Hours"
+msgstr "Stunden"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Image is smaller than 500 × 500 pixels; Google raises the minimum on January 31, 2027."
+msgstr "Das Bild ist kleiner als 500 × 500 Pixel; Google erhöht die Mindestgröße am 31. Januar 2027."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Include categories (blank = all)"
+msgstr "Kategorien einschließen (leer = alle)"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Included"
+msgstr "Enthalten"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Invalid and excluded"
+msgstr "Ungültig und ausgeschlossen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Last successful build"
+msgstr "Letzte erfolgreiche Erstellung"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Line value after discounts, excluding tax"
+msgstr "Positionswert nach Rabatten, ohne Steuer"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "MPN (optional)"
+msgstr "MPN (optional)"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Make the generated Google XML publicly available"
+msgstr "Das erzeugte Google-XML öffentlich abrufbar machen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Matching quantity within limits"
+msgstr "Passende Menge liegt innerhalb der Grenzen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Maximum 5,000 source products, 20 seconds and 8 MiB XML. A failed build never publishes partial XML. The first 100 issue rows and first three valid product rows are shown. Product changes require refresh; WP-Cron must run reliably."
+msgstr "Höchstens 5.000 Quellprodukte, 20 Sekunden und 8 MiB XML. Eine fehlgeschlagene Erstellung veröffentlicht kein unvollständiges XML. Angezeigt werden die ersten 100 Problemzeilen und drei gültigen Produkte. Nach Produktänderungen ist eine Aktualisierung nötig; WP-Cron muss zuverlässig laufen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Message contains text"
+msgstr "Hinweis enthält Text"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Meta or attribute key (only for that source)"
+msgstr "Meta- oder Attributschlüssel (nur für diese Quelle)"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Minimum cart value reached"
+msgstr "Mindestwert des Warenkorbs erreicht"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "More than 5,000 source products. This feed stage cannot build a complete snapshot of this catalog."
+msgstr "Mehr als 5.000 Quellprodukte. Diese Feed-Ausbaustufe kann keinen vollständigen Stand dieses Katalogs erzeugen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Native WooCommerce GTIN / EAN / ISBN field"
+msgstr "Natives WooCommerce-Feld für GTIN / EAN / ISBN"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Native shop currency"
+msgstr "Native Shop-Währung"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "New"
+msgstr "Neu"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Next review step"
+msgstr "Nächster Prüfschritt"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "No excluded product or category in cart"
+msgstr "Kein ausschließendes Produkt und keine ausschließende Kategorie im Warenkorb"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "No feed has been built yet."
+msgstr "Es wurde noch kein Feed erstellt."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "No matching orders in this bounded scan."
+msgstr "Keine passenden Bestellungen in dieser begrenzten Prüfung."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "No unambiguous free-shipping rate is currently available."
+msgstr "Aktuell ist kein eindeutig zuordenbarer Versandfrei-Tarif verfügbar."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Notice enabled"
+msgstr "Hinweis aktiviert"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Off by default. Importing settings turns publication off. Disabling publication immediately closes the URL. Google fetches on its own schedule; generation uses WP-Cron hourly and after product changes. A stale or invalidated snapshot returns 503 until rebuilt."
+msgstr "Standardmäßig aus. Ein Einstellungsimport deaktiviert die Freigabe. Beim Abschalten wird die URL sofort geschlossen. Google ruft nach eigenem Zeitplan ab; die Erstellung erfolgt per WP-Cron stündlich und nach Produktänderungen. Ein veralteter oder ungültig gewordener Stand liefert bis zur Neuerstellung den Status 503."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "On hold"
+msgstr "Zurückgestellt"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "One native shop currency and product language. Prices use base-store tax rates and must match public product pages. Configure shipping and returns in Merchant Center. Country, currency, multilingual, dynamic pricing and third-party visibility rules need a real storefront check."
+msgstr "Eine native Shop-Währung und Produktsprache. Preise verwenden die Steuersätze des Basisstandorts und müssen den öffentlichen Produktseiten entsprechen. Versand und Rückgaben im Merchant Center konfigurieren. Land, Währung, Mehrsprachigkeit, dynamische Preise und Sichtbarkeitsregeln von Drittanbietern erfordern eine Prüfung im tatsächlichen Shop."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Orders to review"
+msgstr "Bestellungen mit Handlungsbedarf"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Other physical products: GTIN required"
+msgstr "Andere physische Produkte: GTIN erforderlich"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Outside scope / filters"
+msgstr "Außerhalb des Umfangs / der Filter"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Payment is still pending in WooCommerce."
+msgstr "Die Zahlung ist in WooCommerce weiterhin ausstehend."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Pending payment"
+msgstr "Zahlung ausstehend"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Preview current form values"
+msgstr "Aktuelle Eingaben in Vorschau prüfen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Preview the current form values using sample data."
+msgstr "Die aktuellen Eingaben mit Beispieldaten prüfen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Previewing never saves settings, modifies orders or sends emails. Saved settings remain active until you save changes."
+msgstr "Die Vorschau speichert keine Einstellungen, verändert keine Bestellungen und versendet keine E-Mails. Bis zum Speichern bleiben die bisherigen Einstellungen wirksam."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Processing"
+msgstr "In Bearbeitung"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Product and checkout captions"
+msgstr "Produkt- und Kassenbeschriftungen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Product attribute"
+msgstr "Produktattribut"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Product button"
+msgstr "Produktschaltfläche"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Product description"
+msgstr "Produktbeschreibung"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Product language (existing texts)"
+msgstr "Produktsprache (vorhandene Texte)"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Product meta field"
+msgstr "Produkt-Metafeld"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Product profile"
+msgstr "Produktprofil"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Quantities are grouped per product or variant. Values are line totals after discounts, excluding tax, shipping and fees. Zero disables a limit; upper limits and increments also apply when adding items."
+msgstr "Mengen werden je Produkt oder Variante zusammengefasst. Werte sind Positionssummen nach Rabatten, ohne Steuer, Versand und Gebühren. Null deaktiviert eine Grenze; Höchstgrenzen und Mengenschritte gelten auch beim Hinzufügen von Artikeln."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Reason"
+msgstr "Grund"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Refurbished"
+msgstr "Generalüberholt"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Review thresholds in hours"
+msgstr "Prüfschwellen in Stunden"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Sample input is too large."
+msgstr "Die Beispieleingabe ist zu groß."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+#. translators: %d: synthetic product position.
+msgid "Sample product %d"
+msgstr "Beispielprodukt %d"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Sample zero-price product"
+msgstr "Beispielprodukt zum Nullpreis"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Save the mapping, then use Check and build below. Invalid products are excluded with reasons; the XML contains only valid products. Review the preview before enabling publication."
+msgstr "Die Zuordnung speichern und anschließend unten prüfen und erstellen. Ungültige Produkte werden mit Begründung ausgeschlossen; das XML enthält nur gültige Produkte. Vor der Freigabe die Vorschau prüfen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Scans the 200 oldest pending, on-hold and processing orders; shows up to 20 matches. Age uses creation time, or payment time for processing orders. This is a review aid, not a complete fulfilment report."
+msgstr "Prüft die 200 ältesten Bestellungen mit ausstehender Zahlung, Zurückstellung oder laufender Bearbeitung; zeigt bis zu 20 Treffer. Grundlage ist die Erstellung oder bei laufender Bearbeitung der Zahlungszeitpunkt. Dies ist eine Prüfhilfe, kein vollständiger Bearbeitungsbericht."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Search products by name or SKU"
+msgstr "Produkte nach Name oder Artikelnummer suchen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Selected trigger matches"
+msgstr "Gewählter Auslöser passt"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Set a real brand for new non-book products."
+msgstr "Für neue Produkte außerhalb des Buchbereichs eine tatsächliche Marke angeben."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Set up and check"
+msgstr "Einrichten und prüfen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Shipping is not confirmed by a sample. A real cart needs a known address, one native package and an unambiguous available free-shipping rate."
+msgstr "Ein Beispiel bestätigt keine Versandfreiheit. Ein echter Warenkorb benötigt eine bekannte Adresse, ein natives Versandpaket und einen eindeutig verfügbaren Versandfrei-Tarif."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Short description"
+msgstr "Kurzbeschreibung"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Simulation treats the limits as enabled. Nothing is saved or activated."
+msgstr "Die Simulation behandelt die Grenzen als aktiviert. Es wird nichts gespeichert oder eingeschaltet."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Spot older workflow states before starting the working day. Review each order before deciding what to do; no status, payment or stock is changed here."
+msgstr "Länger offene Bestellungen erkennen, zum Beispiel zum Start in den Arbeitstag. Vor jeder Entscheidung die Bestellung prüfen; hier werden weder Status noch Zahlungen oder Bestand verändert."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "The address or package restrictions are incomplete or ambiguous."
+msgstr "Die Adresse oder Einschränkungen des Versandpakets sind unvollständig oder mehrdeutig."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "The order is still on hold."
+msgstr "Die Bestellung ist weiterhin zurückgestellt."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "The order is still processing."
+msgstr "Die Bestellung ist weiterhin in Bearbeitung."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "The sample cart is empty. Add a positive quantity to test checkout limits."
+msgstr "Der Beispielwarenkorb ist leer. Für die Prüfung der Kassengrenzen eine positive Menge eintragen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "The sample meets these checkout limits."
+msgstr "Das Beispiel erfüllt diese Kassengrenzen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "The scan or display limit was reached. Use the native order list for a complete review."
+msgstr "Die Prüf- oder Anzeigegrenze wurde erreicht. Für eine vollständige Prüfung die native Bestellliste verwenden."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "The snapshot needs refresh. The preview below belongs to the last successful build."
+msgstr "Der Stand muss aktualisiert werden. Die Vorschau unten gehört zur letzten erfolgreichen Erstellung."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Third-party shipping rules cannot be predicted safely."
+msgstr "Versandregeln von Drittanbietern lassen sich nicht sicher vorhersagen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "This is a text preview. Contact links are not opened and online orders are not changed."
+msgstr "Dies ist eine Textvorschau. Kontaktlinks werden nicht geöffnet und Online-Bestellungen nicht verändert."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Used"
+msgstr "Gebraucht"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Validate product identifiers and generate a Google Merchant Center XML source."
+msgstr "Produktkennungen prüfen und eine XML-Datenquelle für das Google Merchant Center erzeugen."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Warnings"
+msgstr "Warnungen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Within scheduled period"
+msgstr "Innerhalb des geplanten Zeitraums"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "WooCommerce and the PHP XMLWriter extension are required."
+msgstr "WooCommerce und die PHP-Erweiterung XMLWriter sind erforderlich."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "WooCommerce brand taxonomy"
+msgstr "WooCommerce-Marken-Taxonomie"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Zero-price product button"
+msgstr "Produktschaltfläche bei Nullpreis"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Zero-price product label"
+msgstr "Produktbeschriftung bei Nullpreis"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Product image dimensions do not meet the current Google minimum or maximum."
+msgstr "Die Abmessungen des Produktbilds entsprechen nicht der aktuellen Google-Mindest- oder Höchstgröße."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Open review queue"
+msgstr "Prüfliste öffnen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Place order"
+msgstr "Zahlungspflichtig bestellen"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Category mapping (optional)"
+msgstr "Kategoriezuordnung (optional)"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Blank uses the default category. The most specific matching shop category wins. Up to 200 category overrides can be configured."
+msgstr "Leer gilt die Standardkategorie. Die spezifischste passende Shop-Kategorie hat Vorrang. Bis zu 200 Kategoriezuordnungen sind möglich."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Shop category"
+msgstr "Shop-Kategorie"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Google category ID or full path"
+msgstr "Google-Kategorie: ID oder vollständiger Pfad"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Product title is missing."
+msgstr "Der Produkttitel fehlt."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Product description is missing."
+msgstr "Die Produktbeschreibung fehlt."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "A public product URL is missing."
+msgstr "Eine öffentliche Produkt-URL fehlt."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "A supported product image is missing."
+msgstr "Ein unterstütztes Produktbild fehlt."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Save changes before checking the modified configuration."
+msgstr "Vor der Prüfung der geänderten Konfiguration die Änderungen speichern."
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Publication enabled"
+msgstr "Freigabe aktiviert"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Publication disabled"
+msgstr "Freigabe deaktiviert"
+
+#: includes/google-feed.php includes/guided-tools.php includes/order-attention.php
+msgid "Order review, product buyers, exports and a compact shop summary. Features can be enabled separately."
+msgstr "Bestellprüfung, Produktkäufer, Exporte und kompakte Shop-Zusammenfassung. Funktionen einzeln aktivierbar."

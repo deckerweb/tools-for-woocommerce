@@ -96,6 +96,9 @@ final class DDW_TWC_Commerce {
         add_action( 'add_meta_boxes', array( __CLASS__, 'order_boxes' ), 999, 2 );
         if ( self::enabled( 'shipping_notice' ) && self::physical() ) { add_action( 'woocommerce_admin_order_data_after_order_details', array( __CLASS__, 'shipping_notice' ) ); }
         if ( self::free() ) {
+            add_filter( 'woocommerce_get_price_html', array( __CLASS__, 'free_price_caption' ), 999, 2 );
+            add_filter( 'woocommerce_product_add_to_cart_text', array( __CLASS__, 'free_cart_caption' ), 999, 2 );
+            add_filter( 'woocommerce_product_single_add_to_cart_text', array( __CLASS__, 'free_cart_caption' ), 999, 2 );
             if ( self::physical() ) {
                 add_action( 'woocommerce_checkout_create_order', array( __CLASS__, 'copy_delivery_address' ), 900, 2 );
                 add_action( 'woocommerce_store_api_checkout_update_order_meta', array( __CLASS__, 'copy_delivery_address' ), 900 );
@@ -228,7 +231,27 @@ final class DDW_TWC_Commerce {
      * @return string
      */
     public static function order_button( $text ) {
-        return self::enabled( 'checkout_texts' ) && self::free() ? __( "Order for free", 'tools-for-woocommerce' ) : $text;
+        return self::enabled( 'checkout_texts' ) && self::free() ? ( self::options()['free_order_label'] ?: __( "Order for free", 'tools-for-woocommerce' ) ) : $text;
+    }
+
+    /** Replace a zero-price label only in active free modes, preserving native prices otherwise.
+     * @param string $html Native formatted price.
+     * @param WC_Product $product Current product.
+     * @return string Safe display markup.
+     */
+    public static function free_price_caption( $html, $product ): string {
+        $label = self::options()['free_price_label'];
+        return self::free() && $label !== '' && ! is_admin() && $product->get_price() !== '' && (float) $product->get_price() === 0.0 ? esc_html( $label ) : $html;
+    }
+
+    /** Replace the native product button for zero-price products, without changing purchasing.
+     * @param string $text Native button caption.
+     * @param WC_Product $product Current product.
+     * @return string Plain display caption.
+     */
+    public static function free_cart_caption( $text, $product ): string {
+        $label = self::options()['free_cart_label'];
+        return self::free() && $label !== '' && $product->get_price() !== '' && (float) $product->get_price() === 0.0 ? $label : $text;
     }
 
     /**
@@ -251,7 +274,7 @@ final class DDW_TWC_Commerce {
                 : __( 'Your contact details', 'tools-for-woocommerce' ),
             'Billing address' => __( 'Contact address', 'tools-for-woocommerce' ),
             'Shipping address' => __( 'Delivery address', 'tools-for-woocommerce' ),
-            'Place order' => __( 'Order for free', 'tools-for-woocommerce' ),
+            'Place order' => $options['free_order_label'] ?: __( 'Order for free', 'tools-for-woocommerce' ),
         };
     }
 

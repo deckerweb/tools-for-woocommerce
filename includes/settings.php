@@ -12,6 +12,7 @@ final class DDW_TWC_Settings {
     public static function defaults() {
         return array(
             'quicknav_enabled' => false, 'quicknav_operations' => true, 'quicknav_settings' => true, 'quicknav_extensions' => true, 'quicknav_system' => true,
+            'google_feed' => DDW_TWC_Google_Feed::defaults(), 'attention_enabled' => false, 'attention_payment_hours' => 24, 'attention_hold_hours' => 48, 'attention_processing_hours' => 72, 'free_price_label' => '', 'free_cart_label' => '', 'free_order_label' => '', 'catalog_price_label' => '',
             'recovery_branding' => false, 'customers_enabled' => false, 'buyers_enabled' => false, 'exports_enabled' => false, 'summary_enabled' => false, 'summary_digest' => array( 'enabled' => false, 'recipient' => '', 'frequency' => 'daily' ),
             'pdf_enabled' => false, 'pdf_logo' => 0, 'pdf_accent' => '#33412a', 'pdf_ink' => '#20221d', 'pdf_font' => 'sans', 'pdf_layout' => 'plain', 'pdf_density' => 'regular', 'pdf_margin' => 15,
             'hide_wpcom_column' => false, 'hide_wpcom_prompts' => false, 'block_wpcom_connections' => false,
@@ -125,7 +126,10 @@ final class DDW_TWC_Settings {
         $out = self::defaults();
         foreach ( $out as $key => $default ) {
             $value = $input[$key] ?? $default;
-            if ( in_array( $key, array( 'rules_min_quantity', 'rules_max_quantity', 'rules_min_line', 'rules_max_line', 'rules_step' ), true ) ) {
+            if ( $key === 'google_feed' ) { $out[$key] = DDW_TWC_Google_Feed::clean( $value );
+            } elseif ( str_starts_with( $key, 'attention_' ) && $key !== 'attention_enabled' ) { $out[$key] = is_numeric( $value ) ? min( 8760, max( 1, (int) $value ) ) : $default;
+            } elseif ( in_array( $key, array( 'free_price_label', 'free_cart_label', 'free_order_label', 'catalog_price_label' ), true ) ) { $out[$key] = is_string( $value ) ? mb_substr( sanitize_text_field( $value ), 0, 120 ) : '';
+            } elseif ( in_array( $key, array( 'rules_min_quantity', 'rules_max_quantity', 'rules_min_line', 'rules_max_line', 'rules_step' ), true ) ) {
                 $out[$key] = is_scalar( $value ) && is_numeric( $value ) && (float) $value >= 0 && floor( (float) $value ) === (float) $value ? min( 1000000, (int) $value ) : $default;
                 if ( 'rules_step' === $key ) { $out[$key] = max( 1, $out[$key] ); }
             } elseif ( in_array( $key, array( 'rules_min_amount', 'rules_max_amount' ), true ) ) {
@@ -161,6 +165,12 @@ final class DDW_TWC_Settings {
         }
         return $out;
     }
+    /** Normalize an unsaved preview candidate without persisting or activating it.
+     * @param array $candidate Allowlisted candidate assembled by the preview controller.
+     * @return array Normalized settings.
+     */
+    public static function preview_options( array $candidate ): array { return self::normalize( $candidate ); }
+
     /** Validate portable shop menu display preferences without storing URLs or capabilities.
      * @param mixed $value Submitted layout map.
      * @return array Sanitized layout entries.
@@ -366,7 +376,8 @@ final class DDW_TWC_Settings {
             'notices' => array( __( 'Cart notices', 'tools-for-woocommerce' ), __( 'Helpful messages with cart conditions, scheduling and preview.', 'tools-for-woocommerce' ), $options['cart_notices_enabled'] ),
             'rules' => array( __( 'Cart Rules', 'tools-for-woocommerce' ), __( 'Quantity and order value limits.', 'tools-for-woocommerce' ), $options['rules_enabled'] ),
             'customers' => array( __( 'Customer overview', 'tools-for-woocommerce' ), __( 'Customer accounts, guest orders, addresses and order links.', 'tools-for-woocommerce' ), $options['customers_enabled'] ),
-            'tools' => array( __( 'Shop tools', 'tools-for-woocommerce' ), __( 'Product buyers, CSV exports and a compact shop summary. Features can be enabled separately.', 'tools-for-woocommerce' ), null ),
+            'feed' => array( __( 'Google product feed', 'tools-for-woocommerce' ), __( 'Validate product identifiers and generate a Google Merchant Center XML source.', 'tools-for-woocommerce' ), $options['google_feed']['enabled'] ),
+            'tools' => array( __( 'Shop tools', 'tools-for-woocommerce' ), __( 'Order review, product buyers, exports and a compact shop summary. Features can be enabled separately.', 'tools-for-woocommerce' ), null ),
             'email' => array( __( 'Email Designer', 'tools-for-woocommerce' ), __( 'Preview preferences and recovery email branding.', 'tools-for-woocommerce' ), null ),
             'pdf' => array( __( 'Germanized PDF design', 'tools-for-woocommerce' ), __( 'Shared branding and native PDF template copies.', 'tools-for-woocommerce' ), $options['pdf_enabled'] ),
         );
@@ -383,7 +394,7 @@ final class DDW_TWC_Settings {
             foreach ( $modules as $id => [ $label, $description, $enabled ] ) {
                 $status = null === $enabled ? __( 'Features can be switched separately', 'tools-for-woocommerce' ) : ( $enabled ? __( 'Active', 'tools-for-woocommerce' ) : __( 'Inactive', 'tools-for-woocommerce' ) );
                 $status_class = null === $enabled ? 'ddw-twc-module-note' : 'ddw-twc-module-badge ' . ( $enabled ? 'is-active' : 'is-inactive' );
-                echo '<section><div><h3>' . esc_html( $label ) . '</h3><p>' . esc_html( $description ) . '</p></div><span class="' . esc_attr( $status_class ) . '">' . esc_html( $status ) . '</span><a class="button" aria-label="' . esc_attr( sprintf( __( 'Configure %s', 'tools-for-woocommerce' ), $label ) ) . '" href="' . esc_url( 'menus' === $id ? admin_url( 'admin.php?page=tfwc-shop-menus' ) : ( 'notices' === $id ? admin_url( 'admin.php?page=tfwc-cart-notices' ) : ( 'tools' === $id ? DDW_TWC_Shop_Tools::url() : self::tab_url( $id ) ) ) ) . '">' . esc_html__( 'Configure', 'tools-for-woocommerce' ) . '</a></section>';
+                echo '<section><div><h3>' . esc_html( $label ) . '</h3><p>' . esc_html( $description ) . '</p></div><span class="' . esc_attr( $status_class ) . '">' . esc_html( $status ) . '</span><a class="button" aria-label="' . esc_attr( sprintf( __( 'Configure %s', 'tools-for-woocommerce' ), $label ) ) . '" href="' . esc_url( 'menus' === $id ? admin_url( 'admin.php?page=tfwc-shop-menus' ) : ( 'notices' === $id ? admin_url( 'admin.php?page=tfwc-cart-notices' ) : ( 'feed' === $id ? admin_url( 'admin.php?page=tfwc-google-feed' ) : ( 'tools' === $id ? DDW_TWC_Shop_Tools::url() : self::tab_url( $id ) ) ) ) ) . '">' . esc_html__( 'Configure', 'tools-for-woocommerce' ) . '</a></section>';
             }
             echo '</div>';
             echo '</div></div>';
@@ -451,7 +462,7 @@ final class DDW_TWC_Settings {
     private static function tab_keys( string $tab ): array {
         return array_filter( self::defaults(), static function ( $key ) use ( $tab ) {
             $owner = match ( true ) {
-                str_starts_with( $key, 'donation_' ), in_array( $key, array( 'operation_mode', 'checkout_texts', 'trim_checkout', 'shipping_notice' ), true ) => 'offers',
+                str_starts_with( $key, 'donation_' ), str_starts_with( $key, 'free_' ), in_array( $key, array( 'operation_mode', 'checkout_texts', 'trim_checkout', 'shipping_notice' ), true ) => 'offers',
                 str_starts_with( $key, 'catalog_' ) => 'catalog',
                 str_starts_with( $key, 'rules_' ) => 'rules',
                 'delete_data' === $key => 'management',
@@ -588,20 +599,26 @@ final class DDW_TWC_Settings {
 
     /** Render free order and voluntary support settings. */
     private static function offer_fields( array $options ): void {
+        DDW_TWC_Guided_Tools::guide( 'offers' );
         echo '<fieldset><legend><h2>' . esc_html__( 'Orders and checkout', 'tools-for-woocommerce' ) . '</h2></legend><p><label for="ddw-twc-mode">' . esc_html__( 'Order mode', 'tools-for-woocommerce' ) . '</label> <select id="ddw-twc-mode" name="' . esc_attr( self::OPTION ) . '[operation_mode]">';
         $modes = array( 'standard' => __( 'Regular WooCommerce sales', 'tools-for-woocommerce' ), 'free_physical' => __( 'Free physical products', 'tools-for-woocommerce' ), 'free_downloads' => __( 'Free downloads', 'tools-for-woocommerce' ) );
         foreach ( $modes as $value => $label ) { echo '<option value="' . esc_attr( $value ) . '" ' . selected( $options['operation_mode'], $value, false ) . '>' . esc_html( $label ) . '</option>'; }
         echo '</select></p><p class="description">' . esc_html__( 'Free modes reject nonzero product prices and order totals and offer no payment gateways. Physical mode requires shipping and an address. Download mode requires virtual, downloadable products and keeps download permissions accessible.', 'tools-for-woocommerce' ) . '</p>';
         foreach ( array( 'checkout_texts' => __( 'Use matching free-order texts in the classic checkout', 'tools-for-woocommerce' ), 'trim_checkout' => __( 'Remove company from the classic checkout; keep phone', 'tools-for-woocommerce' ), 'shipping_notice' => __( 'Show shipping checks for free physical orders in admin', 'tools-for-woocommerce' ) ) as $key => $label ) { self::checkbox( $key, $label, $options ); }
         echo '</fieldset><details><summary>' . esc_html__( 'Before the first order', 'tools-for-woocommerce' ) . '</summary><p>' . esc_html__( 'Set product prices to 0. For physical offers, configure a free shipping method. For downloads, mark products as virtual and downloadable and attach the files.', 'tools-for-woocommerce' ) . '</p><p>' . esc_html__( 'WooCommerce controls the fields and labels in block checkout.', 'tools-for-woocommerce' ) . '</p></details>';
+        echo '<fieldset><legend><h2>' . esc_html__( 'Product and checkout captions', 'tools-for-woocommerce' ) . '</h2></legend><p class="description">' . esc_html__( 'Blank keeps the existing text. These captions never change prices, taxes or purchase permissions.', 'tools-for-woocommerce' ) . '</p>';
+        foreach ( array( 'free_price_label' => __( 'Zero-price product label', 'tools-for-woocommerce' ), 'free_cart_label' => __( 'Zero-price product button', 'tools-for-woocommerce' ), 'free_order_label' => __( 'Classic free-order button', 'tools-for-woocommerce' ) ) as $key => $label ) { self::text_field( $key, $label, $options ); }
+        echo '</fieldset>';
         self::support_fields( $options );
     }
 
     /** Render catalog settings. */
     private static function catalog_fields( array $options ): void {
+        DDW_TWC_Guided_Tools::guide( 'catalog' );
         echo '<fieldset><legend><h2>' . esc_html__( 'Catalog mode', 'tools-for-woocommerce' ) . '</h2></legend><p>' . esc_html__( 'Show products without accepting new storefront orders. Existing orders and customer accounts stay accessible. Clear page caches after changing this mode.', 'tools-for-woocommerce' ) . '</p>';
         self::checkbox( 'catalog_enabled', __( 'Use the shop as a presentation catalog', 'tools-for-woocommerce' ), $options );
         self::checkbox( 'catalog_hide_prices', __( 'Hide displayed product prices', 'tools-for-woocommerce' ), $options );
+        self::text_field( 'catalog_price_label', __( 'Hidden price replacement (optional)', 'tools-for-woocommerce' ), $options );
         self::text_field( 'catalog_message', __( 'Catalog explanation (optional)', 'tools-for-woocommerce' ), $options, 'textarea' );
         self::text_field( 'catalog_contact_url', __( 'Inquiry or contact URL (optional)', 'tools-for-woocommerce' ), $options, 'url' );
         self::checkbox( 'catalog_product_context', __( 'Include product details in the inquiry link', 'tools-for-woocommerce' ), $options );
@@ -612,6 +629,7 @@ final class DDW_TWC_Settings {
 
     /** Render cart and order rules. */
     private static function rule_fields( array $options ): void {
+        DDW_TWC_Guided_Tools::guide( 'rules' );
         echo '<fieldset><legend><h2>' . esc_html__( 'Rule activation', 'tools-for-woocommerce' ) . '</h2></legend>';
         self::checkbox( 'rules_enabled', __( 'Enable cart and order limits', 'tools-for-woocommerce' ), $options );
         self::checkbox( 'rules_single', __( 'Exactly one item: one product with quantity one in the entire cart and order', 'tools-for-woocommerce' ), $options );
@@ -802,7 +820,7 @@ final class DDW_TWC_Settings {
         }
         $scope = 'file' === $requested ? $scope : $requested;
         $settings = 'email' === $scope ? null : self::normalize( $data['settings'] );
-        if ( is_array( $settings ) ) { $settings['summary_digest']['enabled'] = false; }
+        if ( is_array( $settings ) ) { $settings['summary_digest']['enabled'] = false; $settings['google_feed']['enabled'] = false; }
         if ( null !== $settings && ( $conflict = self::conflict( $settings ) ) ) { wp_die( esc_html( $conflict ), '', array( 'response' => 400 ) ); }
         if ( ! isset( $_POST['confirm_transfer'] ) ) {
             ob_start();

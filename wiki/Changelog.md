@@ -4,6 +4,8 @@
 
 ### 1.1.0
 
+* New: Optional review queue for older pending, held and processing orders, with configurable thresholds and safe review steps.
+* New: Google product XML source with identifier checks, product/category filters, preview, scheduled generation and explicit publication.
 * New: Product buyer view with REST-powered order and customer links.
 * New: Filtered order and customer CSV exports with selectable columns and protected text cells.
 * New: Optional dashboard summary and explicitly activated daily/weekly summary emails.
@@ -16,6 +18,8 @@
 - **New:** Optional customer overview for accounts and guests, with configurable columns, address details, account address editing and direct order links.
 
 - **New:** Optional Germanized PDF design with shared email branding, native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
+* Improved: Guided sample previews and understandable condition explanations without saving or activating settings.
+* Improved: Optional zero-price product and classic checkout captions and catalog price replacement text.
 * Improved: Consistent shop tool setup, return navigation, spacing and compact footer links.
 * Improved: Product search by name or SKU and purchase reports with separate units and order counts in both directions.
 * Improved: Customer and purchase exports with contextual columns and a browser print view for saving PDF reports.

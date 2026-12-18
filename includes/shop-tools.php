@@ -38,7 +38,7 @@ final class DDW_TWC_Shop_Tools {
     /** @return void */
     public static function menu(): void {
         $o = DDW_TWC_Settings::options();
-        $hook = add_submenu_page( $o['buyers_enabled'] || $o['exports_enabled'] || $o['summary_enabled'] ? 'woocommerce' : null, __( 'Shop tools', 'tools-for-woocommerce' ), __( 'Shop tools', 'tools-for-woocommerce' ), current_user_can( 'manage_options' ) ? 'manage_options' : 'manage_woocommerce', self::PAGE, array( self::class, 'page' ) );
+        $hook = add_submenu_page( $o['buyers_enabled'] || $o['exports_enabled'] || $o['summary_enabled'] || $o['attention_enabled'] ? 'woocommerce' : null, __( 'Shop tools', 'tools-for-woocommerce' ), __( 'Shop tools', 'tools-for-woocommerce' ), current_user_can( 'manage_options' ) ? 'manage_options' : 'manage_woocommerce', self::PAGE, array( self::class, 'page' ) );
         add_action( 'load-' . $hook, static function (): void { add_action( 'admin_enqueue_scripts', static function (): void { DDW_TWC_Settings::chrome_assets(); wp_enqueue_style( 'tfwc-shop-tools', plugins_url( 'assets/shop-tools.css', DDW_TWC_FILE ), array(), DDW_TWC_VERSION . '.' . filemtime( dirname( DDW_TWC_FILE ) . '/assets/shop-tools.css' ) ); } ); } );
     }
     /** @return void */
@@ -69,7 +69,7 @@ final class DDW_TWC_Shop_Tools {
         $view = isset( $_GET['view'] ) && is_string( $_GET['view'] ) ? sanitize_key( wp_unslash( $_GET['view'] ) ) : 'options';
         $o = DDW_TWC_Settings::options();
         echo '<div class="wrap ddw-twc-root tfwc-tools-root">'; DDW_TWC_Settings::header( __( 'Shop tools', 'tools-for-woocommerce' ) );
-        $labels = array( 'options' => __( 'Shop tools', 'tools-for-woocommerce' ), 'buyers' => __( 'Product buyers', 'tools-for-woocommerce' ), 'export' => __( 'Exports', 'tools-for-woocommerce' ), 'summary' => __( 'Shop summary', 'tools-for-woocommerce' ) );
+        $labels = array( 'options' => __( 'Shop tools', 'tools-for-woocommerce' ), 'buyers' => __( 'Product buyers', 'tools-for-woocommerce' ), 'export' => __( 'Exports', 'tools-for-woocommerce' ), 'summary' => __( 'Shop summary', 'tools-for-woocommerce' ), 'attention' => __( 'Orders to review', 'tools-for-woocommerce' ) );
         $back = $view === 'options' ? __( 'Back to modules', 'tools-for-woocommerce' ) : __( 'Back to shop tools', 'tools-for-woocommerce' );
         $back_url = $view === 'options' ? add_query_arg( 'tab', 'modules', DDW_TWC_Settings::url() ) : self::url();
         echo '<div class="ddw-twc-admin-panel"><nav class="ddw-twc-tabs" aria-label="' . esc_attr__( 'Settings sections', 'tools-for-woocommerce' ) . '">';
@@ -82,6 +82,7 @@ final class DDW_TWC_Shop_Tools {
         if ( $view === 'options' ) { self::options_form( $o ); }
         elseif ( $view === 'buyers' && self::enabled( 'buyers_enabled' ) ) { self::buyers_page(); }
         elseif ( $view === 'export' && self::enabled( 'exports_enabled' ) ) { self::export_form(); }
+        elseif ( $view === 'attention' && self::enabled( 'attention_enabled' ) ) { DDW_TWC_Order_Attention::page(); }
         elseif ( $view === 'summary' && self::enabled( 'summary_enabled' ) ) { $period = isset( $_GET['digest_preview'] ) ? self::digest_period( $o['summary_digest']['frequency'] ) : array( current_datetime()->setTime( 0, 0 ), current_datetime() ); echo wp_kses_post( self::summary_html( $period[0], $period[1] ) ); }
         else { echo '<p>' . esc_html__( 'Enable this tool in the setup first.', 'tools-for-woocommerce' ) . '</p><a class="button" href="' . esc_url( self::url() ) . '">' . esc_html__( 'Set up shop tools', 'tools-for-woocommerce' ) . '</a>'; }
         echo '</div></div>'; DDW_TWC_Settings::footer(); echo '</div>';
@@ -89,9 +90,10 @@ final class DDW_TWC_Shop_Tools {
     /** @param array $o Current complete settings. @return void */
     private static function options_form( array $o ): void {
         echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="tfwc-tools-card"><input type="hidden" name="action" value="ddw_twc_tools_save">'; wp_nonce_field( 'ddw_twc_tools_save' );
-        echo '<input type="hidden" name="revision" value="' . esc_attr( hash( 'sha256', serialize( array_intersect_key( $o, array_flip( array( 'buyers_enabled', 'exports_enabled', 'summary_enabled', 'summary_digest' ) ) ) ) ) ) . '">';
+        echo '<input type="hidden" name="revision" value="' . esc_attr( hash( 'sha256', serialize( array_intersect_key( $o, array_flip( array( 'buyers_enabled', 'exports_enabled', 'summary_enabled', 'summary_digest', 'attention_enabled', 'attention_payment_hours', 'attention_hold_hours', 'attention_processing_hours' ) ) ) ) ) ) . '">';
         echo '<h3>' . esc_html__( 'Set up shop tools', 'tools-for-woocommerce' ) . '</h3><p>' . esc_html__( 'Enable the tools you need, save the setup, then open a tool to use it.', 'tools-for-woocommerce' ) . '</p><div class="tfwc-tool-setup">';
         $tools = array(
+            'attention_enabled' => array( 'attention', __( 'Orders to review', 'tools-for-woocommerce' ), __( 'Spot older workflow states before starting the working day. Review each order before deciding what to do; no status, payment or stock is changed here.', 'tools-for-woocommerce' ) ),
             'buyers_enabled' => array( 'buyers', __( 'Product buyers', 'tools-for-woocommerce' ), __( 'Find who bought a book or another product. Compare units and orders, or open a customer to see their purchased products.', 'tools-for-woocommerce' ) ),
             'exports_enabled' => array( 'export', __( 'Exports', 'tools-for-woocommerce' ), __( 'Take selected order or customer data into a spreadsheet. Use the print view to save a readable report as PDF.', 'tools-for-woocommerce' ) ),
             'summary_enabled' => array( 'summary', __( 'Shop summary', 'tools-for-woocommerce' ), __( 'Review orders, order totals and low stock at a glance, for example when starting the working day.', 'tools-for-woocommerce' ) ),
@@ -102,6 +104,8 @@ final class DDW_TWC_Shop_Tools {
             else { echo '<span class="description">' . esc_html__( 'Enable and save to open this tool.', 'tools-for-woocommerce' ) . '</span>'; }
             echo '</div></section>';
         }
+        echo '</div><h3>' . esc_html__( 'Review thresholds in hours', 'tools-for-woocommerce' ) . '</h3><div class="tfwc-tools-grid">';
+        foreach ( array( 'attention_payment_hours' => __( 'Pending payment', 'tools-for-woocommerce' ), 'attention_hold_hours' => __( 'On hold', 'tools-for-woocommerce' ), 'attention_processing_hours' => __( 'Processing', 'tools-for-woocommerce' ) ) as $key => $label ) { echo '<label>' . esc_html( $label ) . '<input type="number" min="1" max="8760" name="' . esc_attr( $key ) . '" value="' . esc_attr( $o[$key] ) . '"></label>'; }
         echo '</div>';
         echo '<h2>' . esc_html__( 'Optional summary email', 'tools-for-woocommerce' ) . '</h2><p>' . esc_html__( 'Off by default. Sends the previous complete day or week around 08:00 shop time. No customer addresses are included. Delivery depends on WP-Cron.', 'tools-for-woocommerce' ) . '</p><p><label><input type="checkbox" name="digest_enabled" value="1" ' . checked( $o['summary_digest']['enabled'], true, false ) . '> ' . esc_html__( 'Enable scheduled summary email', 'tools-for-woocommerce' ) . '</label></p><div class="tfwc-tools-grid"><label>' . esc_html__( 'Recipient', 'tools-for-woocommerce' ) . ' <input type="email" name="recipient" value="' . esc_attr( $o['summary_digest']['recipient'] ) . '"></label><label>' . esc_html__( 'Frequency', 'tools-for-woocommerce' ) . ' <select name="frequency"><option value="daily" ' . selected( $o['summary_digest']['frequency'], 'daily', false ) . '>' . esc_html__( 'Daily', 'tools-for-woocommerce' ) . '</option><option value="weekly" ' . selected( $o['summary_digest']['frequency'], 'weekly', false ) . '>' . esc_html__( 'Weekly (Monday)', 'tools-for-woocommerce' ) . '</option></select></label></div><p><a href="' . esc_url( self::url( array( 'view' => 'summary', 'digest_preview' => '1' ) ) ) . '">' . esc_html__( 'Preview summary without sending', 'tools-for-woocommerce' ) . '</a></p><button class="button button-primary">' . esc_html__( 'Save changes', 'tools-for-woocommerce' ) . '</button></form>';
     }
@@ -110,10 +114,11 @@ final class DDW_TWC_Shop_Tools {
         if ( ! self::allowed() ) { wp_die( esc_html__( 'Access denied.', 'tools-for-woocommerce' ), '', array( 'response' => 403 ) ); } check_admin_referer( 'ddw_twc_tools_save' );
         $result = DDW_TWC_Write_Lock::run( static function () {
             check_admin_referer( 'ddw_twc_tools_save' );
-            $o = DDW_TWC_Settings::options(); $owned = array_intersect_key( $o, array_flip( array( 'buyers_enabled', 'exports_enabled', 'summary_enabled', 'summary_digest' ) ) );
+            $o = DDW_TWC_Settings::options(); $owned = array_intersect_key( $o, array_flip( array( 'buyers_enabled', 'exports_enabled', 'summary_enabled', 'summary_digest', 'attention_enabled', 'attention_payment_hours', 'attention_hold_hours', 'attention_processing_hours' ) ) );
             $revision = isset( $_POST['revision'] ) && is_string( $_POST['revision'] ) ? sanitize_text_field( wp_unslash( $_POST['revision'] ) ) : '';
             if ( ! hash_equals( hash( 'sha256', serialize( $owned ) ), $revision ) ) { return new WP_Error( 'tfwc_stale', __( 'Settings changed elsewhere. Reload before saving.', 'tools-for-woocommerce' ) ); }
-            foreach ( array( 'buyers_enabled', 'exports_enabled', 'summary_enabled' ) as $key ) { $o[$key] = isset( $_POST[$key] ) && $_POST[$key] === '1'; }
+            foreach ( array( 'buyers_enabled', 'exports_enabled', 'summary_enabled', 'attention_enabled' ) as $key ) { $o[$key] = isset( $_POST[$key] ) && $_POST[$key] === '1'; }
+            foreach ( array( 'attention_payment_hours', 'attention_hold_hours', 'attention_processing_hours' ) as $key ) { $o[$key] = isset( $_POST[$key] ) && is_scalar( $_POST[$key] ) ? min( 8760, max( 1, (int) $_POST[$key] ) ) : $o[$key]; }
             $recipient = isset( $_POST['recipient'] ) && is_string( $_POST['recipient'] ) ? sanitize_email( wp_unslash( $_POST['recipient'] ) ) : '';
             $o['summary_digest'] = self::clean_digest( array( 'enabled' => isset( $_POST['digest_enabled'] ), 'recipient' => $recipient, 'frequency' => isset( $_POST['frequency'] ) && $_POST['frequency'] === 'weekly' ? 'weekly' : 'daily' ) );
             if ( $o['summary_digest']['enabled'] && ( ! $o['summary_enabled'] || ! is_email( $recipient ) ) ) { return new WP_Error( 'tfwc_recipient', __( 'Enable the summary and enter a valid recipient first.', 'tools-for-woocommerce' ) ); }
@@ -282,7 +287,7 @@ final class DDW_TWC_Shop_Tools {
         return $html . '</ul></section>';
     }
     /** @return void */
-    public static function dashboard(): void { if ( self::enabled( 'summary_enabled' ) ) { wp_add_dashboard_widget( 'ddw_twc_summary', __( 'Shop summary', 'tools-for-woocommerce' ), static function (): void { echo wp_kses_post( self::summary_html( current_datetime()->setTime( 0, 0 ), current_datetime() ) ); } ); } }
+    public static function dashboard(): void { if ( self::enabled( 'attention_enabled' ) ) { wp_add_dashboard_widget( 'ddw_twc_attention', __( 'Orders to review', 'tools-for-woocommerce' ), array( DDW_TWC_Order_Attention::class, 'widget' ) ); } if ( self::enabled( 'summary_enabled' ) ) { wp_add_dashboard_widget( 'ddw_twc_summary', __( 'Shop summary', 'tools-for-woocommerce' ), static function (): void { echo wp_kses_post( self::summary_html( current_datetime()->setTime( 0, 0 ), current_datetime() ) ); } ); } }
     /** Schedule one shop-local event; never send on save or activate by import. @return void */
     public static function schedule(): void {
         $o = DDW_TWC_Settings::options(); $d = $o['summary_digest'];

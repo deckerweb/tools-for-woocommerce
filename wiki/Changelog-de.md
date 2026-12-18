@@ -4,6 +4,8 @@
 
 ### 1.1.0
 
+* Neu: Optionale Prüfliste für ältere ausstehende, zurückgestellte und laufende Bestellungen mit einstellbaren Schwellen und sicheren Prüfschritten.
+* Neu: Google-Produkt-XML mit Kennungsprüfung, Produkt-/Kategoriefiltern, Vorschau, geplanter Erstellung und bewusster Freigabe.
 * Neu: Produkt-Käuferansicht mit REST-gestützten Bestell- und Kundenlinks.
 * Neu: Gefilterte Bestell- und Kunden-CSV-Exporte mit Spaltenauswahl und geschützten Textzellen.
 * Neu: Optionale Dashboard-Zusammenfassung und ausdrücklich aktivierte Tages-/Wochenmails.
@@ -16,6 +18,8 @@
 - **Neu:** Optionale Kundenübersicht für Kundenkonten und Gäste mit wählbaren Spalten, Adressdetails, Bearbeitung von Kontoadressen und direkten Bestellverknüpfungen.
 
 - **Neu:** Optionale Germanized-PDF-Gestaltung mit gemeinsamem E-Mail-Erscheinungsbild, nativen Entwurfskopien, PDF-Vorschau und bewusster Übernahme für Rechnungen, Stornierungen und Lieferscheine.
+* Verbessert: Geführte Beispielvorschauen und verständliche Bedingungserklärungen ohne Speichern oder Aktivieren von Einstellungen.
+* Verbessert: Optionale Texte für Nullpreis-Produkte und klassische Kasse sowie Ersatztext für Katalogpreise.
 * Verbessert: Einheitliche Einrichtung der Shop-Werkzeuge, Rückkehrnavigation, Abstände und kompakte Footerlinks.
 * Verbessert: Produktsuche nach Name oder Artikelnummer und Kaufauswertungen in beide Richtungen mit getrennten Stück- und Bestellzahlen.
 * Verbessert: Kunden- und Kaufexporte mit passenden Spalten und Browser-Druckansicht zum Speichern von PDF-Berichten.

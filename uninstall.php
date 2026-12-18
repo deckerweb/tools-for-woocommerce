@@ -8,6 +8,8 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  */
 function ddw_twc_uninstall_site(): void {
     wp_clear_scheduled_hook( 'ddw_twc_summary_digest' );
+    wp_clear_scheduled_hook( 'ddw_twc_google_feed_refresh' );
+    foreach ( array( 'ddw_twc_google_feed_cache', 'ddw_twc_google_feed_state', 'ddw_twc_google_feed_revision' ) as $key ) { delete_option( $key ); }
     $settings = get_option( 'ddw_twc_settings', array() );
     if ( ! is_array( $settings ) || empty( $settings['delete_data'] ) ) { return; }
     delete_option( 'ddw_twc_email_design' );

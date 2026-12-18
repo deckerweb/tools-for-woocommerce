@@ -23,6 +23,9 @@ if ( defined( 'DDW_TWC_FILE' ) ) { return; }
 define( 'DDW_TWC_FILE', __FILE__ );
 define( 'DDW_TWC_VERSION', '1.1.0' );
 require_once __DIR__ . '/includes/write-lock.php';
+require_once __DIR__ . '/includes/google-feed.php';
+require_once __DIR__ . '/includes/guided-tools.php';
+require_once __DIR__ . '/includes/order-attention.php';
 require_once __DIR__ . '/includes/settings.php';
 require_once __DIR__ . '/includes/germanized-pdf.php';
 DDW_TWC_Germanized_PDF::register();
@@ -39,6 +42,8 @@ DDW_TWC_Purchase_Reports::register();
 DDW_TWC_Shop_Tools::register();
 DDW_TWC_Cart_Notices::register();
 DDW_TWC_Settings::register();
+DDW_TWC_Google_Feed::register();
+DDW_TWC_Guided_Tools::register();
 if ( is_admin() ) {
     require_once __DIR__ . '/includes/admin-diagnostics.php';
     add_filter( 'debug_information', array( DDW_TWC_Admin_Diagnostics::class, 'information' ) );

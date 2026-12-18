@@ -140,3 +140,27 @@ Use **Export customers** in Customer overview to carry the current filters into 
 Product/customer purchase reports offer CSV for all filtered result groups, independently of the visible page. **Print / save as PDF** opens a private print view; use the browser print dialog to save a PDF. This is a report, not an invoice, and requires no invoice extension. No files containing customer data are stored on the server.
 
 Shop tools separates setup from daily use: enable the desired tools, save, then use **Open tool**. Each tool explains its use case and has a return arrow to setup.
+
+
+## Order review and guided setup
+
+Open **Shop tools** and enable **Orders to review** to find older pending-payment, on-hold and processing orders. Set separate hour thresholds, save, then open the queue. It reads the 200 oldest candidates and shows up to 20 matches; the dashboard widget links to the full view. Age starts at order creation, or payment time for processing orders. Reasons and suggested review steps are advisory: the tool does not cancel orders, refund money, change stock or send messages. Processing alone does not establish whether an order has shipped.
+
+**Cart Rules**, **Free offers** and **Catalog** use a shared setup pattern: configure, preview current form values, deliberately enable and save. Sample previews never save or activate settings. Cart-rule samples use the same checker as checkout; quantities are grouped by product or variant and amounts are after discounts, excluding tax/shipping/fees. The exactly-one option overrides the other limits. Native stock, payment, shipping and third-party restrictions can still apply. Cart notice previews explain the evaluated gates; a simulated notice is treated as enabled and never confirms actual free shipping.
+
+Free modes support optional captions for zero-price products, product buttons and the classic checkout button. Blank fields retain existing captions; the checkout caption requires matching checkout texts. Catalog mode can replace hidden prices with a short text. Captions change presentation only. Blocks/builders may use their own labels; check actual storefront output.
+
+## Google product feed
+
+Open **Google product feed** in the module overview. The source supports physical simple products and individual variations in the native shop currency and one existing product language. It does not translate products, connect a Google account, manage ads or add tracking.
+
+1. Choose the Books or general profile, condition, description source and category/product filters. Category filters include children; excluding a parent excludes its variations. The selected condition applies to every included item.
+2. Map existing identifiers: native WooCommerce GTIN/EAN/ISBN, an explicit product meta field or a product attribute. Books require their own valid ISBN-13, including variations; an ISBN is never invented or inherited from a parent edition. ISBN-10 is not silently converted. Optional brand/publisher and MPN mappings and a real brand fallback are available. Choose a default Google category and optional named shop-category overrides; the most specific override wins.
+3. Save, then **Check and build saved configuration**. Review counts, issue links and sample rows. Invalid products are excluded with reasons; the first 100 issue rows and three valid products are shown. Checks cover identifier format/checksum, duplicate GTIN/condition, required public fields, price, image format/dimensions and supported availability. They do not prove identifier ownership or guarantee Google approval.
+4. Deliberately enable public access and save. Add the displayed URL in Merchant Center as a file source with scheduled fetch. Configure shipping, returns and matching target-country/currency settings there. The feed does not submit products by itself.
+
+Publication is off by default and after a settings import. Disabling it closes the endpoint immediately. The XML cache contains public product data only and is stored per website with autoload disabled. WP-Cron rebuilds hourly and schedules refresh after product/stock/tax/store changes; Google fetches separately. Anonymous requests never generate a feed. Changed, missing or more than two-hour-old snapshots return HTTP503 until refreshed; disabled or paused dependencies return404. No incomplete XML replaces a successful snapshot after a failed build.
+
+This feed stage checks at most 5,000 published source product/variation records across the catalog, with 20 seconds and 8 MiB XML limits; filters do not remove this source-scan ceiling. Hidden, private, password-protected, virtual and downloadable products are excluded, as are backorders without a supported availability date. General products require an existing valid GTIN; products genuinely without a GTIN are outside this first scope. Base-store taxes are included except for US/CA. Active native sale prices are used as the current price. Dynamic regional/role pricing, multilingual/currency extensions, custom visibility and landing-page structured data need storefront checks. Catalog and free-offer modes pause the source.
+
+[Google product data specification](https://support.google.com/merchants/answer/7052112?hl=en) · [GTIN and ISBN](https://support.google.com/merchants/answer/6324461?hl=en) · [Scheduled fetch](https://support.google.com/merchants/answer/14991445?hl=en)

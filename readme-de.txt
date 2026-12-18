@@ -66,6 +66,8 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 
 = 1.1.0 — 2026-11-16 =
 
+* Neu: Optionale Prüfliste für ältere ausstehende, zurückgestellte und laufende Bestellungen mit einstellbaren Schwellen und sicheren Prüfschritten.
+* Neu: Google-Produkt-XML mit Kennungsprüfung, Produkt-/Kategoriefiltern, Vorschau, geplanter Erstellung und bewusster Freigabe.
 * Neu: Produkt-Käuferansicht mit REST-gestützten Bestell- und Kundenlinks.
 * Neu: Gefilterte Bestell- und Kunden-CSV-Exporte mit Spaltenauswahl und geschützten Textzellen.
 * Neu: Optionale Dashboard-Zusammenfassung und ausdrücklich aktivierte Tages-/Wochenmails.
@@ -91,6 +93,8 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 * Neu: Vorschau nach Zahlungsstatus, Anzeigeoptionen für Bestellpositionen und Bestellnummernsuche.
 * Neu: Decorator-Übernahmehilfe für veröffentlichte Mail-Einstellungen und Import in einen Entwurf.
 
+* Verbessert: Geführte Beispielvorschauen und verständliche Bedingungserklärungen ohne Speichern oder Aktivieren von Einstellungen.
+* Verbessert: Optionale Texte für Nullpreis-Produkte und klassische Kasse sowie Ersatztext für Katalogpreise.
 * Verbessert: Einheitliche Einrichtung der Shop-Werkzeuge, Rückkehrnavigation, Abstände und kompakte Footerlinks.
 * Verbessert: Produktsuche nach Name oder Artikelnummer und Kaufauswertungen in beide Richtungen mit getrennten Stück- und Bestellzahlen.
 * Verbessert: Kunden- und Kaufexporte mit passenden Spalten und Browser-Druckansicht zum Speichern von PDF-Berichten.

@@ -256,3 +256,5 @@ This feed stage checks at most 5,000 published source product/variation records 
 [Google product data specification](https://support.google.com/merchants/answer/7052112?hl=en) · [GTIN and ISBN](https://support.google.com/merchants/answer/6324461?hl=en) · [Scheduled fetch](https://support.google.com/merchants/answer/14991445?hl=en)
 
 The **Open complete XML preview** action opens the entire current snapshot as XML text in a new tab, even before public activation. Only authorized administrators can open it. Unsaved form values are not included; save and rebuild after product or configuration changes. Hyphens and whitespace in identifiers are removed before check-digit validation without modifying saved product data.
+
+Menu and toolbar symbols use a visual selector with text labels, preserving existing values. The toolbar also offers book symbols. Hidden-menu explanations link directly to the responsible TfWC options. The settings overview adds selected contextual TfWC links with activation status. Native general product settings and email settings provide compact cross-references; each setting remains editable in its own module only.

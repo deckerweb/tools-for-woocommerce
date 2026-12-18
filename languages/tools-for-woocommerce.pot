@@ -3377,3 +3377,47 @@ msgstr ""
 #: includes/google-feed.php
 msgid "Build a current feed before opening the complete XML preview."
 msgstr ""
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Archive"
+msgstr ""
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Audio"
+msgstr ""
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Book"
+msgstr ""
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Books"
+msgstr ""
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Open book"
+msgstr ""
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Cart and checkout"
+msgstr ""
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Extensions with TfWC"
+msgstr ""
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Not activated"
+msgstr ""
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "These TfWC options hide menu entries:"
+msgstr ""
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Change these options under Tidy shop → Navigation. Other plugins can change menus separately."
+msgstr ""
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "The email design changed in another session. Reload the editor before saving."
+msgstr ""

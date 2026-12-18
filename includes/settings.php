@@ -116,7 +116,12 @@ final class DDW_TWC_Settings {
      * List allowed native menu icons.
      * @return array
      */
-    public static function icons() { return array( '', 'dashicons-cart', 'dashicons-album', 'dashicons-download', 'dashicons-store' ); }
+    public static function icons() { return array( '', 'dashicons-cart', 'dashicons-album', 'dashicons-download', 'dashicons-store', 'dashicons-book', 'dashicons-book-alt', 'dashicons-archive', 'dashicons-tag', 'dashicons-clipboard', 'dashicons-chart-bar', 'dashicons-groups', 'dashicons-format-audio', 'dashicons-email', 'dashicons-admin-generic' ); }
+
+    /** Curated native symbols; legacy stored values remain valid. @return array */
+    private static function menu_icons(): array {
+        return array( '' => __( 'Keep original', 'tools-for-woocommerce' ), 'dashicons-cart' => __( 'Cart', 'tools-for-woocommerce' ), 'dashicons-album' => __( 'Disc', 'tools-for-woocommerce' ), 'dashicons-download' => __( 'Download', 'tools-for-woocommerce' ), 'dashicons-store' => __( 'Store', 'tools-for-woocommerce' ), 'dashicons-book' => __( 'Book', 'tools-for-woocommerce' ), 'dashicons-book-alt' => __( 'Open book', 'tools-for-woocommerce' ), 'dashicons-archive' => __( 'Archive', 'tools-for-woocommerce' ), 'dashicons-tag' => __( 'Tag', 'tools-for-woocommerce' ), 'dashicons-clipboard' => __( 'Checklist', 'tools-for-woocommerce' ), 'dashicons-chart-bar' => __( 'Chart', 'tools-for-woocommerce' ), 'dashicons-groups' => __( 'Customers', 'tools-for-woocommerce' ), 'dashicons-format-audio' => __( 'Audio', 'tools-for-woocommerce' ), 'dashicons-email' => __( 'Envelope', 'tools-for-woocommerce' ), 'dashicons-admin-generic' => __( 'Gear', 'tools-for-woocommerce' ) );
+    }
     /**
      * Normalize known settings and preserve the settings schema.
      * @param array|mixed $input Submitted settings candidate.
@@ -346,7 +351,7 @@ final class DDW_TWC_Settings {
      * @return void
      */
     public static function checkbox( $key, $label, $options ) {
-        echo '<p><input type="hidden" name="' . esc_attr( self::OPTION . '[' . $key . ']' ) . '" value="0"><label><input type="checkbox" name="' . esc_attr( self::OPTION . '[' . $key . ']' ) . '" value="1" ' . checked( $options[$key], true, false ) . '> ' . esc_html( $label ) . '</label></p>';
+        echo '<p><input type="hidden" name="' . esc_attr( self::OPTION . '[' . $key . ']' ) . '" value="0"><label><input id="' . esc_attr( 'ddw-twc-' . $key ) . '" type="checkbox" name="' . esc_attr( self::OPTION . '[' . $key . ']' ) . '" value="1" ' . checked( $options[$key], true, false ) . '> ' . esc_html( $label ) . '</label></p>';
     }
     /**
      * Render the configuration forms, explanations and shared footer.
@@ -554,7 +559,7 @@ final class DDW_TWC_Settings {
             ),
         );
         foreach ( $groups as $heading => $labels ) {
-            echo '<fieldset><legend><h2>' . esc_html( $heading ) . '</h2></legend>';
+            echo '<fieldset' . ( isset( $labels['hide_marketplace_menu'] ) ? ' id="tfwc-navigation"' : '' ) . '><legend><h2>' . esc_html( $heading ) . '</h2></legend>';
             if ( isset( $labels['rename_menu'] ) ) {
                 echo '<p><label for="ddw-twc-label">' . esc_html__( 'Admin name', 'tools-for-woocommerce' ) . '</label> <input type="text" id="ddw-twc-label" name="' . esc_attr( self::OPTION ) . '[admin_label]" value="' . esc_attr( $options['admin_label'] ) . '" maxlength="60" class="regular-text"></p>';
                 echo '<p class="description">' . esc_html__( 'The menu, dashboard widgets and admin text use this name when their respective options are enabled.', 'tools-for-woocommerce' ) . '</p>';
@@ -591,10 +596,11 @@ final class DDW_TWC_Settings {
 
     /** Render the menu icon control. */
     private static function menu_icon_field( array $options ): void {
-        echo '<p><label for="ddw-twc-icon">' . esc_html__( 'Menu icon', 'tools-for-woocommerce' ) . '</label> <select id="ddw-twc-icon" name="' . esc_attr( self::OPTION ) . '[admin_icon]">';
-        $icons = array( '' => __( 'Keep original', 'tools-for-woocommerce' ), 'dashicons-cart' => __( 'Cart', 'tools-for-woocommerce' ), 'dashicons-album' => __( 'Disc', 'tools-for-woocommerce' ), 'dashicons-download' => __( 'Download', 'tools-for-woocommerce' ), 'dashicons-store' => __( 'Store', 'tools-for-woocommerce' ) );
-        foreach ( $icons as $value => $label ) { echo '<option value="' . esc_attr( $value ) . '" ' . selected( $options['admin_icon'], $value, false ) . '>' . esc_html( $label ) . '</option>'; }
-        echo '</select></p>';
+        echo '<fieldset class="ddw-twc-menu-icons"><legend>' . esc_html__( 'Menu icon', 'tools-for-woocommerce' ) . '</legend><div class="ddw-twc-icon-options">';
+        foreach ( self::menu_icons() as $value => $label ) {
+            echo '<label><input type="radio" name="' . esc_attr( self::OPTION . '[admin_icon]' ) . '" value="' . esc_attr( $value ) . '" ' . checked( $options['admin_icon'], $value, false ) . '><span class="dashicons ' . esc_attr( $value ?: 'dashicons-admin-appearance' ) . '" aria-hidden="true"></span> ' . esc_html( $label ) . '</label>';
+        }
+        echo '</div></fieldset>';
     }
 
     /** Render free order and voluntary support settings. */
@@ -671,6 +677,8 @@ final class DDW_TWC_Settings {
         echo '<fieldset><legend>' . esc_html__( 'Toolbar icon', 'tools-for-woocommerce' ) . '</legend><div class="ddw-twc-icon-options">';
         $icons = array(
             'barcode' => __( 'Barcode', 'tools-for-woocommerce' ),
+            'book' => __( 'Book', 'tools-for-woocommerce' ),
+            'book-copy' => __( 'Books', 'tools-for-woocommerce' ),
             'boxes' => __( 'Boxes', 'tools-for-woocommerce' ),
             'chart-no-axes-combined' => __( 'Chart', 'tools-for-woocommerce' ),
             'clipboard-list' => __( 'Checklist', 'tools-for-woocommerce' ),

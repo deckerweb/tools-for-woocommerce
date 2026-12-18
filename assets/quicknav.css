@@ -96,3 +96,6 @@
 #wpadminbar .tfwc-icon-workflow { --tfwc-icon: url("quicknav/workflow.svg"); }
 
 #wpadminbar .tfwc-current-order-view > .ab-item { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+#wpadminbar .tfwc-icon-book { --tfwc-icon:url("quicknav/book.svg"); }
+#wpadminbar .tfwc-icon-book-copy { --tfwc-icon:url("quicknav/book-copy.svg"); }

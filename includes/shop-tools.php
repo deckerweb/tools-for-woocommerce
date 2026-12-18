@@ -89,7 +89,7 @@ final class DDW_TWC_Shop_Tools {
     }
     /** @param array $o Current complete settings. @return void */
     private static function options_form( array $o ): void {
-        echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="tfwc-tools-card"><input type="hidden" name="action" value="ddw_twc_tools_save">'; wp_nonce_field( 'ddw_twc_tools_save' );
+        echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="tfwc-tools-card tfwc-tools-setup-form"><input type="hidden" name="action" value="ddw_twc_tools_save">'; wp_nonce_field( 'ddw_twc_tools_save' );
         echo '<input type="hidden" name="revision" value="' . esc_attr( hash( 'sha256', serialize( array_intersect_key( $o, array_flip( array( 'buyers_enabled', 'exports_enabled', 'summary_enabled', 'summary_digest', 'attention_enabled', 'attention_payment_hours', 'attention_hold_hours', 'attention_processing_hours' ) ) ) ) ) ) . '">';
         echo '<h3>' . esc_html__( 'Set up shop tools', 'tools-for-woocommerce' ) . '</h3><p>' . esc_html__( 'Enable the tools you need, save the setup, then open a tool to use it.', 'tools-for-woocommerce' ) . '</p><div class="tfwc-tool-setup">';
         $tools = array(

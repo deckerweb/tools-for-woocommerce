@@ -3375,3 +3375,47 @@ msgstr "Öffnet den vollständigen aktuellen Feed als XML-Text in einem neuen Ta
 #: includes/google-feed.php
 msgid "Build a current feed before opening the complete XML preview."
 msgstr "Vor dem Öffnen der vollständigen XML-Vorschau einen aktuellen Feed erstellen."
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Archive"
+msgstr "Archiv"
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Audio"
+msgstr "Audio"
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Book"
+msgstr "Buch"
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Books"
+msgstr "Bücher"
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Open book"
+msgstr "Offenes Buch"
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Cart and checkout"
+msgstr "Warenkorb und Kasse"
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Extensions with TfWC"
+msgstr "Ergänzungen mit TfWC"
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Not activated"
+msgstr "Nicht aktiviert"
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "These TfWC options hide menu entries:"
+msgstr "Diese TfWC-Optionen blenden Menüeinträge aus:"
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "Change these options under Tidy shop → Navigation. Other plugins can change menus separately."
+msgstr "Diese Optionen unter Aufgeräumter Shop → Navigation ändern. Andere Plugins können Menüs unabhängig davon verändern."
+
+#: includes/settings.php includes/settings-map.php includes/admin-menu.php
+msgid "The email design changed in another session. Reload the editor before saving."
+msgstr "Die E-Mail-Gestaltung wurde in einer anderen Sitzung geändert. Den Editor vor dem Speichern neu laden."

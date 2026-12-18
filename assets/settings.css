@@ -323,3 +323,19 @@
 .tfwc-guided-preview{border:1px solid #dcdcde;border-radius:6px;padding:18px;margin-block:0 24px;background:#f6f7f7}.tfwc-guided-preview ol{margin-left:20px;line-height:1.8}.tfwc-guided-preview .tfwc-sample-item{min-width:0;padding:12px;border:1px solid #dcdcde}.tfwc-sample-item legend{font-weight:600}.tfwc-sample-item label{display:grid;gap:6px;margin-block:8px}.tfwc-guided-result li{margin-block:8px}.tfwc-guided-result:empty{display:none}.tfwc-feed-url{overflow-wrap:anywhere;white-space:normal}.tfwc-feed-stats{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px}.tfwc-feed-stats dt{font-weight:600}.tfwc-feed-stats dd{margin:0}.tfwc-feed-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:400px;overflow:auto;background:#f6f7f7;padding:16px}.tfwc-tools-card h3:not(:first-child){margin-top:24px}
 
 .tfwc-feed-category-map{grid-column:1/-1}.tfwc-feed-category-map input{width:100%}.tfwc-feed-category-map .tfwc-tools-table{max-height:420px;overflow:auto}.tfwc-guided-preview input{width:100%}
+
+/* Keep setup disclosures separate from the following settings card. */
+.ddw-twc-admin-content > .ddw-twc-preset { margin:18px 0 24px; padding:0; }
+.ddw-twc-preset[open] { padding-bottom:8px; }
+.ddw-twc-preset > p { margin:14px 0; max-width:85ch; }
+.ddw-twc-preset form { margin:14px 0 0; }
+.ddw-twc-settings-form :target { scroll-margin-top:55px; outline:2px solid var(--wp-admin-theme-color,#2271b1); outline-offset:4px; }
+.ddw-twc-menu-icons { margin-block:18px; }
+.ddw-twc-icon-options label:has(input:checked) { border-color:var(--wp-admin-theme-color,#2271b1); box-shadow:inset 0 0 0 1px var(--wp-admin-theme-color,#2271b1); background:#f0f6fc; }
+.ddw-twc-icon-options label:focus-within { outline:2px solid var(--wp-admin-theme-color,#2271b1); outline-offset:2px; }
+.ddw-twc-icon-options .dashicons { width:22px; height:22px; font-size:22px; }
+.tfwc-menu-suppressed ul { margin:8px 0 10px 20px; list-style:disc; }
+.tfwc-menu-suppressed li { margin-block:6px; }
+.tfwc-menu-suppressed li a { margin-left:0; }
+.tfwc-map-extras { border-top:1px solid var(--ddw-twc-border); padding-top:14px; margin-top:18px; }
+.tfwc-map-extras h3 { margin:0 0 8px; font-size:13px; }

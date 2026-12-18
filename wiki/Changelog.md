@@ -19,6 +19,8 @@
 - **New:** Optional customer overview for accounts and guests, with configurable columns, address details, account address editing and direct order links.
 
 - **New:** Optional Germanized PDF design with shared email branding, native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
+* Improved: Clearer tool setup and disclosure spacing, visual menu icon selection and book symbols for the toolbar.
+* Improved: Direct links to menu hiding options and restrained, clearly identified TfWC cross-references in the settings overview and WooCommerce settings.
 * Improved: Guided sample previews and understandable condition explanations without saving or activating settings.
 * Improved: Optional zero-price product and classic checkout captions and catalog price replacement text.
 * Improved: Consistent shop tool setup, return navigation, spacing and compact footer links.

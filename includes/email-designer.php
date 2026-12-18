@@ -15,7 +15,7 @@ final class DDW_TWC_Email_Designer {
     public static function register(): void {
         add_action( 'admin_menu', array( self::class, 'menu' ), 99 );
         add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
-        add_action( 'admin_notices', array( self::class, 'woocommerce_notice' ) );
+        add_action( 'woocommerce_settings_start', array( self::class, 'woocommerce_notice' ) );
         add_filter( 'woocommerce_email_setting_columns', array( self::class, 'woocommerce_columns' ) );
         add_action( 'woocommerce_email_setting_column_tfwc_design', array( self::class, 'woocommerce_cell' ) );
         add_action( 'rest_api_init', array( self::class, 'routes' ) );
@@ -91,33 +91,15 @@ final class DDW_TWC_Email_Designer {
         $section = isset( $_GET['section'] ) && is_string( $_GET['section'] ) ? sanitize_key( wp_unslash( $_GET['section'] ) ) : '';
         $state = self::state();
         $emails = self::emails();
-        $count = 0;
         $selected = null;
         foreach ( $emails as $email ) {
-            if ( 'html' === $email->get_email_type() && ! empty( $state['live']['templates'][ self::template_id( $email ) ]['enabled'] ) ) { ++$count; }
             if ( strtolower( self::template_id( $email ) ) === $section || $email->id === $section ) { $selected = $email; }
         }
         if ( '' !== $section && ! $selected ) { return; }
         $url = $selected ? self::template_link( $selected ) : self::url();
-        echo '<div class="notice notice-info"><p><strong>Tools for WooCommerce · ' . esc_html__( 'Email Designer', 'tools-for-woocommerce' ) . '</strong> — ';
-        if ( $selected ) { echo esc_html( self::status_label( $selected, $state ) ); }
-        elseif ( $count ) {
-            /* translators: %s: Number of published HTML email designs. */
-            echo esc_html( sprintf( __( 'Standard HTML templates using the published design: %s.', 'tools-for-woocommerce' ), number_format_i18n( $count ) ) );
-        } else { echo esc_html__( 'WooCommerce defaults are in use. Publish a design to take over selected standard HTML templates.', 'tools-for-woocommerce' ); }
-        echo '</p><p>' . esc_html__( 'Manage sending, recipients and format here. WooCommerce design and text settings are kept for emails that use the native layout and are restored to use when Tools for WooCommerce is disabled.', 'tools-for-woocommerce' ) . '</p>';
-        echo '<p><a class="button button-primary" href="' . esc_url( $url ) . '">' . esc_html__( 'Open Email Designer', 'tools-for-woocommerce' ) . '</a></p>';
-        if ( ! $selected ) {
-            echo '<details><summary>' . esc_html__( 'Standard templates and design status', 'tools-for-woocommerce' ) . '</summary><ul>';
-            foreach ( $emails as $email ) {
-                echo '<li>';
-                if ( 'html' === $email->get_email_type() ) { echo '<a href="' . esc_url( self::template_link( $email ) ) . '">' . esc_html( $email->get_title() ) . '</a>'; }
-                else { echo esc_html( $email->get_title() ); }
-                echo ' — ' . esc_html( self::status_label( $email, $state ) ) . '</li>';
-            }
-            echo '</ul></details>';
-        }
-        echo '</div>';
+        echo '<p class="description tfwc-native-reference"><strong>TfWC · ' . esc_html__( 'Email Designer', 'tools-for-woocommerce' ) . '</strong> — <a href="' . esc_url( $url ) . '">' . esc_html__( 'Open Email Designer', 'tools-for-woocommerce' ) . '</a>';
+        if ( $selected ) { echo ' · ' . esc_html( self::status_label( $selected, $state ) ); }
+        echo '</p>';
     }
 
     public static function page(): void {
@@ -881,7 +863,6 @@ final class DDW_TWC_Email_Designer {
             return new WP_Error( 'ddw_twc_email', __( 'Invalid email preview request.', 'tools-for-woocommerce' ), array( 'status' => 400 ) );
         }
         $position = min( 99, max( 0, (int) $request->get_param( 'position' ) ) );
-        $count = 0;
         $order = null;
         if ( ! $demo && true === $request->get_param( 'realOrder' ) && DDW_TWC_Commerce::enabled( 'preview_real_orders' ) && self::uses_order( $id ) && current_user_can( 'edit_shop_orders' ) ) {
             $number = $request->get_param( 'orderNumber' );

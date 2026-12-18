@@ -333,9 +333,15 @@ final class DDW_TWC_Admin_Menu {
         $back = __( 'Back to modules', 'tools-for-woocommerce' );
         echo '<section class="ddw-twc-admin-panel tfwc-menu-workspace"><header class="ddw-twc-module-heading tfwc-menu-heading"><a class="ddw-twc-module-back" href="' . esc_url( add_query_arg( 'tab', 'modules', DDW_TWC_Settings::url() ) ) . '" aria-label="' . esc_attr( $back ) . '" title="' . esc_attr( $back ) . '"><span aria-hidden="true">←</span></a><h2>' . esc_html__( 'Shop menus', 'tools-for-woocommerce' ) . '</h2></header><div class="ddw-twc-admin-content">';
         $suppressed = array();
-        foreach ( array( 'hide_marketplace_menu' => __( 'Marketplace', 'tools-for-woocommerce' ), 'hide_marketing_menu' => __( 'Marketing', 'tools-for-woocommerce' ), 'hide_payments_menu' => __( 'Payments', 'tools-for-woocommerce' ) ) as $key => $label ) { if ( $options[$key] ) { $suppressed[] = $label; } }
+        $labels = array( 'hide_marketplace_menu' => __( 'Hide the marketplace entry points', 'tools-for-woocommerce' ), 'hide_marketing_menu' => __( 'Hide the core marketing entry points', 'tools-for-woocommerce' ), 'hide_payments_menu' => __( 'Hide payment menus and the payment settings tab', 'tools-for-woocommerce' ) );
+        foreach ( $labels as $key => $label ) { if ( $options[$key] ) { $suppressed[$key] = $label; } }
         if ( $suppressed ) {
-            echo '<aside class="tfwc-menu-suppressed" role="note"><p><strong>' . esc_html__( 'Suppressed by Tidy shop options:', 'tools-for-woocommerce' ) . '</strong> ' . esc_html( implode( ', ', $suppressed ) ) . '. <a href="' . esc_url( add_query_arg( 'tab', 'tidy', DDW_TWC_Settings::url() ) ) . '">' . esc_html__( 'Open Tidy shop options', 'tools-for-woocommerce' ) . '</a></p></aside>';
+            echo '<aside class="tfwc-menu-suppressed" role="note"><p><strong>' . esc_html__( 'These TfWC options hide menu entries:', 'tools-for-woocommerce' ) . '</strong></p><ul>';
+            foreach ( $suppressed as $key => $label ) {
+                $url = add_query_arg( 'tab', 'tidy', DDW_TWC_Settings::url() ) . '#ddw-twc-' . $key;
+                echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
+            }
+            echo '</ul><p>' . esc_html__( 'Change these options under Tidy shop → Navigation. Other plugins can change menus separately.', 'tools-for-woocommerce' ) . '</p></aside>';
         }
         echo '<form method="post" id="tfwc-shop-menus-form">';
         wp_nonce_field( 'tfwc_shop_menus' );

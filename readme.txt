@@ -94,6 +94,8 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 * New: Payment-state previews, order item display options and order number lookup.
 * New: Decorator migration report for published mail settings and draft import.
 
+* Improved: Clearer tool setup and disclosure spacing, visual menu icon selection and book symbols for the toolbar.
+* Improved: Direct links to menu hiding options and restrained, clearly identified TfWC cross-references in the settings overview and WooCommerce settings.
 * Improved: Guided sample previews and understandable condition explanations without saving or activating settings.
 * Improved: Optional zero-price product and classic checkout captions and catalog price replacement text.
 * Improved: Consistent shop tool setup, return navigation, spacing and compact footer links.

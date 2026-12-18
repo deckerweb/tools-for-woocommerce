@@ -6,6 +6,7 @@ final class DDW_TWC_Settings_Map {
     private const PAGE = 'tfwc-settings-map';
 
     public static function register(): void {
+        add_action( 'woocommerce_settings_start', array( self::class, 'native_links' ) );
         add_action( 'admin_menu', static function (): void {
             $label = __( 'Shop settings overview', 'tools-for-woocommerce' );
             $parent = DDW_TWC_Commerce::enabled( 'settings_map_menu' ) ? 'woocommerce' : null;
@@ -129,6 +130,65 @@ final class DDW_TWC_Settings_Map {
         echo '</ul>';
     }
 
+    /** Curated setup links with explicit TfWC origin and saved activation state.
+     * @param string $context products, email or cart.
+     * @return array
+     */
+    public static function tfwc_links( string $context ): array {
+        if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'manage_woocommerce' ) ) { return array(); }
+        $s = DDW_TWC_Settings::options();
+        if ( $context === 'products' ) {
+            return array(
+                array( __( 'Catalog', 'tools-for-woocommerce' ), add_query_arg( 'tab', 'catalog', DDW_TWC_Settings::url() ), $s['catalog_enabled'] ),
+                array( __( 'Google product feed', 'tools-for-woocommerce' ), admin_url( 'admin.php?page=tfwc-google-feed' ), $s['google_feed']['enabled'] ),
+            );
+        }
+        if ( $context === 'email' ) {
+            $state = DDW_TWC_Email_Designer::export_state(); $active = false;
+            foreach ( $state['live']['templates'] ?? array() as $template ) { if ( ! empty( $template['enabled'] ) ) { $active = true; break; } }
+            return array( array( __( 'Email Designer', 'tools-for-woocommerce' ), DDW_TWC_Email_Designer::url(), $active ) );
+        }
+        if ( $context === 'cart' ) {
+            return array(
+                array( __( 'Cart Rules', 'tools-for-woocommerce' ), add_query_arg( 'tab', 'rules', DDW_TWC_Settings::url() ), $s['rules_enabled'] ),
+                array( __( 'Cart notices', 'tools-for-woocommerce' ), admin_url( 'admin.php?page=tfwc-cart-notices' ), $s['cart_notices_enabled'] ),
+            );
+        }
+        return array();
+    }
+
+    /** Display a short secondary setup group inside a thematic overview card.
+     * @param string $context Link group.
+     * @return void
+     */
+    private static function extras( string $context ): void {
+        $links = self::tfwc_links( $context ); if ( ! $links ) { return; }
+        echo '<div class="tfwc-map-extras"><h3>' . esc_html__( 'Extensions with TfWC', 'tools-for-woocommerce' ) . '</h3><ul>';
+        foreach ( $links as [ $label, $url, $active ] ) {
+            echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a> <small>· ' . esc_html( $active ? __( 'Active', 'tools-for-woocommerce' ) : __( 'Not activated', 'tools-for-woocommerce' ) ) . '</small></li>';
+        }
+        echo '</ul></div>';
+    }
+
+    /** Add two product setup links only to the native general product settings.
+     * @return void
+     */
+    public static function native_links(): void {
+        $screen = get_current_screen();
+        if ( ! $screen || ! str_ends_with( $screen->id, '_page_wc-settings' ) ) { return; }
+        $tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+        $section = isset( $_GET['section'] ) && is_string( $_GET['section'] ) ? sanitize_key( wp_unslash( $_GET['section'] ) ) : '';
+        if ( $tab !== 'products' || $section !== '' ) { return; }
+        $links = self::tfwc_links( 'products' ); if ( ! $links ) { return; }
+        echo '<p class="description tfwc-native-reference"><strong>TfWC</strong> · ';
+        foreach ( $links as $i => [ $label, $url, $active ] ) {
+            if ( $i ) { echo ' · '; }
+            echo '<a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
+            if ( ! $active ) { echo ' (' . esc_html__( 'Not activated', 'tools-for-woocommerce' ) . ')'; }
+        }
+        echo '</p>';
+    }
+
     private static function product_links(): void {
         $entries = array();
         foreach ( get_object_taxonomies( 'product', 'objects' ) as $taxonomy ) {
@@ -196,11 +256,13 @@ final class DDW_TWC_Settings_Map {
         if ( 'email' === $tab && class_exists( 'Cartflows_Ca_Email_Templates', false ) ) {
             echo '<p><a href="' . esc_url( admin_url( 'admin.php?page=woo-cart-abandonment-recovery&path=follow-up' ) ) . '">' . esc_html__( 'Manage recovery email templates', 'tools-for-woocommerce' ) . '</a></p>';
         }
-            if ( 'products' === $tab ) { self::product_links(); }
+            if ( 'products' === $tab ) { self::product_links(); self::extras( 'products' ); }
+            if ( 'email' === $tab ) { self::extras( 'email' ); }
             if ( 'advanced' === $tab && class_exists( 'DDW_TWC_Shop_Checks', false ) ) { DDW_TWC_Shop_Checks::pages(); }
             if ( 'shipping' === $tab && class_exists( 'DDW_TWC_Shop_Checks', false ) ) { DDW_TWC_Shop_Checks::shipping(); }
             echo '</section>';
         }
+        if ( self::tfwc_links( 'cart' ) ) { echo '<section>'; self::origin_badge( 'extension' ); echo '<h2>' . esc_html__( 'Cart and checkout', 'tools-for-woocommerce' ) . '</h2>'; self::extras( 'cart' ); echo '</section>'; }
         $pdf_url = DDW_TWC_PDF_Integration::settings_url();
         if ( $pdf_url ) {
             echo '<section>'; self::origin_badge( 'extension' ); echo '<h2>' . esc_html__( 'PDF Invoices & Packing Slips', 'tools-for-woocommerce' ) . '</h2><p><a href="' . esc_url( $pdf_url ) . '">' . esc_html__( 'Open PDF document settings', 'tools-for-woocommerce' ) . '</a></p></section>';

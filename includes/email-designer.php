@@ -440,6 +440,7 @@ final class DDW_TWC_Email_Designer {
         }
         if ( ! is_string( $body ) || '' === trim( $body ) ) { throw new RuntimeException( 'Empty email body.' ); }
         $body = self::deduplicate_heading( $body, $heading, $native_heading );
+        if ( defined( 'WC_GERMANIZED_ABSPATH' ) ) { $body = self::normalize_germanized_intro( $body ); }
         $warnings = array( 'missing' => array(), 'resolved' => array() );
         $extra = self::rich( $fields['extra'] ?? '', $values, $warnings );
         $html = self::layout( $body . $extra, $heading, $design, $values, $warnings );
@@ -454,6 +455,37 @@ final class DDW_TWC_Email_Designer {
      */
     public static function salutation_spacing( string $title ): string {
         return preg_replace( '/[\\p{Z}\\t ]+,/u', ',', $title ) ?? $title;
+    }
+
+    /** Remove a native Germanized introduction offset that assumes the WooCommerce frame.
+     * Only the first direct div sibling following email-introduction is eligible.
+     * @param string $body Native email body after removing repeated/empty headings.
+     * @return string Body retaining text, nested styles and unrelated layout offsets.
+     */
+    private static function normalize_germanized_intro( string $body ): string {
+        $html = new WP_HTML_Tag_Processor( $body ); $depth = 0; $intro = null; $after = false;
+        while ( $html->next_tag( array( 'tag_closers' => 'visit' ) ) ) {
+            if ( 'DIV' !== $html->get_tag() ) {
+                if ( $after && ! $html->is_tag_closer() ) { break; }
+                continue;
+            }
+            if ( $html->is_tag_closer() ) {
+                if ( $intro !== null && $depth === $intro ) { $after = true; }
+                $depth = max( 0, $depth - 1 ); continue;
+            }
+            ++$depth;
+            if ( $after ) {
+                if ( $depth !== $intro ) { break; }
+                $style = $html->get_attribute( 'style' );
+                if ( is_string( $style ) ) {
+                    $normalized = preg_replace( '/(^|;)\s*margin-top\s*:\s*-\d+(?:\.\d+)?(?:px|em|rem|pt)\s*(?:!important)?\s*(?=;|$)/i', '$1margin-top:0', $style );
+                    if ( $normalized !== $style ) { $html->set_attribute( 'style', $normalized ); }
+                }
+                break;
+            }
+            if ( $html->has_class( 'email-introduction' ) ) { $intro = $depth; }
+        }
+        return $html->get_updated_html();
     }
 
     /** Remove a repeated title from an embedded template, preserving unrelated section headings. */

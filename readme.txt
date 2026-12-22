@@ -1,171 +1,100 @@
 === Tools for WooCommerce ===
 Contributors: deckerweb
-Tags: woocommerce, catalog, cart, checkout, cleanup
+Tags: woocommerce, email, customers, cart, product-feed
 Requires at least: 7.0
-Tested up to: 7.1.4
+Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.1.0-rc.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-WooCommerce tools for a calmer store, free offers, catalog mode and cart rules.
+More clarity in your shop: emails, customers and purchases, notices, reports and focused WooCommerce tools.
 
 == Description ==
 
-Plugin website
+Practical tools for store owners, shop managers and site builders who want clearer WooCommerce administration and fewer detours. Enable the modules that fit the store: emails, customer and purchase views, notices, reports, catalog/free offers and a Google product source.
+
+* Tidy shop: Reduce recommendations and promotional clutter individually. Keep security notices, sales and payment gateways working.
+* Menus and QuickNav: Arrange or hide shop menu items, separate shop work from management, and keep useful products, settings and favorites close.
+* Email Designer: Choose a base style, edit branding and text, insert dynamic tags, preview desktop/mobile output and publish deliberately. WooCommerce still controls notification delivery.
+* Cart notices: Create useful notices with conditions, dates and priorities. Preview a sample cart and show target progress without changing prices or shipping.
+* Customers and purchased products: Find accounts or guests, open addresses and orders, and search directly for buyers of a product or category. Compare purchased units and matching orders.
+* Shop tools and reports: Review older orders, inspect low stock, export filtered CSVs and save purchase reports as PDF through the browser print dialog.
+* Free offers: Guard zero-price physical orders or virtual downloads. Optional support information can link to an external page; it collects no payment.
+* Catalog and cart rules: Present a catalog with a contact link, or set quantity/value limits for sales, including exactly one unit per order.
+* Google product feed: Build a Google XML source for physical products, including Books identifiers. Check issues and the complete private XML before enabling public access.
+* Germanized PDF design: Share branding with native template copies and inspect PDF previews. Requires the supported Germanized Pro/StoreaBill integration.
+* Settings transfer: Export all TfWC settings or only the Email Designer. Imports require review; products, orders and WooCommerce setup are not included.
+
+All modules apply per website. Cart notices do not change prices, discounts or shipping methods. Free-offer and catalog modes need suitable products and WooCommerce configuration. Classic checkout fields and captions can differ in Blocks or builders.
+
+Customer/purchase reports use native WooCommerce indexes and bound large queries; narrower filters may be needed. The Google source covers physical simple products and variations, manages no ads and does not guarantee Merchant approval. Germanized PDF actions require Germanized Pro 4.3.10+ with StoreaBill 3.7.3+ and the relevant native document feature.
+
+Without compatible dependencies, dependent effects pause and saved values remain available.
+
+Guide and screenshots: https://github.com/deckerweb/tools-for-woocommerce/wiki/User-guide
 https://deckerwebplugins.com/en/plugins/tools-for-woocommerce/
-
-Tools for WooCommerce adds a calmer workspace and clearly configurable store features to WooCommerce. Regular sales, free offers, a presentation catalog and order limits can be configured for each store.
-
-* Reduce advertising and recommendations while retaining important notices.
-* Guard free physical orders or virtual downloads.
-* Optional voluntary donation/tip information with an external link.
-* Present products as a catalog with a contact link.
-* Enforce exactly one item or flexible minimum/maximum rules.
-* Website-local settings, previous configuration support and JSON transfer.
-
-Optional Germanized PDF design: share branding with email drafts and apply it to native invoice, cancellation and packing-slip template copies. Requires Germanized Pro 4.3.10+ / StoreaBill 3.7.3+; actions pause without them. Original templates and archived PDFs are preserved.
 
 == Installation ==
 
-1. Use PHP 8.3+, WordPress 7.0+ and WooCommerce 11.1.2+.
-2. Deactivate a previous cleanup snippet or the earlier Purify WooCommerce test build.
-3. Upload the ZIP through Plugins → Add New → Upload Plugin and activate it.
-4. Open WooCommerce → Tools for WooCommerce. Without active WooCommerce, find it under Settings; store features pause while configuration remains available.
-5. Apply a suitable starting point, then save individual adjustments.
-
-When manually switching to the new plugin folder, previous website settings are read until a new configuration is saved. Products and orders are not migrated. Do not run the old and new implementations together.
+1. Download the installable tools-for-woocommerce.zip from Releases.
+2. Upload it under Plugins → Add New → Upload Plugin and activate it.
+3. Open WooCommerce → Tools for WooCommerce. Without WooCommerce, use Settings → Tools for WooCommerce.
+4. Configure the required modules, preview where available, then enable and save deliberately.
+5. Check a staging order, mail delivery and any builder-specific checkout before using new shop behavior.
 
 == Frequently Asked Questions ==
 
-= Can the store still sell normally? =
-Yes. Tidy shop retains regular sales and gateways.
+= What does the plugin require? =
+WordPress 7.0+, PHP 8.3+ and WooCommerce 11.1.2+ for shop features. Without compatible WooCommerce, those features pause and safe TfWC configuration remains available.
 
-= How do I allow exactly one book or item? =
-Enable Cart Rules and select Exactly one item. One unit in total is allowed.
+= Can the store keep selling normally? =
+Yes. Modules are optional. Hiding an admin payment menu does not disable a payment gateway. Catalog mode and free-offer modes change purchasing deliberately and must be configured separately.
 
-= Are donations charged at checkout? =
-No. The notice is voluntary information; an optional link leads to an external support service.
+= Do cart notices grant a discount or free shipping? =
+No. They communicate existing conditions. Native free-shipping eligibility is shown only when supported conditions are unambiguous; unknown addresses or extension rules can prevent confirmation.
 
-= Can free downloads and shipped products be mixed? =
-Free variants are separate. Regular order mode retains WooCommerce functionality.
+= Can I find buyers and export their purchases? =
+Yes. Customer overview has inline product/category filters. Separate purchase reports offer filtered CSV and a private print view for saving as PDF. Reports do not create invoices or contact customers.
 
-= Does the catalog provide an inquiry form? =
-It provides a configurable link to an existing contact page or form.
+= Why can a test email work while customer emails do not arrive? =
+The designer controls presentation, not WooCommerce notification switches. Check that the native email is enabled, uses HTML, is selected in the published design and has working WordPress mail delivery.
 
-= What happens on uninstall? =
-The new build reads the old configuration until new settings are saved. Deactivate the previous plugin and snippet first.
-Settings remain by default. Only the opt-in deletion setting removes this plugin’s website configuration; products and orders remain.
+= Where do ISBN/EAN values come from? =
+Map the native product identifier or an explicit meta field/attribute. Hyphens and whitespace are removed for feed validation without changing saved products. Books need a valid edition-specific ISBN-13. Google approval is separate.
 
+= What happens to addresses and data? =
+Single-site account address edits never rewrite past orders. Multisite displays this shop’s order addresses and blocks editing shared account addresses here. Deactivation retains data; settings remain on uninstall unless explicit deletion is selected. Products and orders remain untouched.
 
-= Can I disable WordPress.com and Jetpack integration? =
-Tidy shop provides three separate, off-by-default controls: hide the WordPress.com user column, suppress supported Jetpack promotions and connection invitations, and prevent new site registrations, account links and reconnections. The promotions option also removes the Jetpack promotional tooltip from the user list. Security and connection errors and connection management remain visible.
-Existing tokens and connections are neither deleted nor disconnected. Blocking new connections does not shut down all existing connected services. WooPayments, Shipping, Tax, Google for WooCommerce and the app may need connection access for setup or reconnection. The separate WooCommerce.com connection for extension updates is unaffected. Settings apply to the current site; turning the switch off or deactivating TfWC restores access.
+More questions: https://github.com/deckerweb/tools-for-woocommerce/wiki/FAQ
 
 == Changelog ==
 
-= 1.1.0-rc.1 — 2026-12-22 =
+= 1.1.0 — 2026-12-22 =
 
-* Fixed: Multisite customer details use shop order addresses and prevent editing shared account addresses.
+* New: Cart notices with conditions, scheduling, progress, sample previews and dynamic classic/block Cart and Checkout output.
+* New: Customer overview with contact/address details and inline product/category purchase filters, unit counts and matching orders.
+* New: Shop tools for product buyers, filtered CSV exports, printable purchase reports, order review and a shop summary with optional scheduled email.
+* New: Google product XML feed with Books/general profiles, identifier checks, private complete XML preview and deliberate public activation.
+* New: Germanized PDF design with shared branding, protected draft copies and separate native/design previews.
+* New: Shop menu editor, QuickNav shortcuts and favorites, visual icon selectors and contextual settings links.
+* New: Separate WordPress.com/Jetpack user-column, promotion and new-connection controls.
+* Improved: Email design, sample/order previews, dynamic tags, delivery checks and supported PDF settings links.
+* Improved: Consistent module layouts, compact customer filters, guided setup and clearer free-offer/catalog captions.
+* Fixed: Prevented overlapping introduction text in supported Germanized emails using TfWC design.
+* Fixed: Guest orders are included reliably in customer-list order metrics.
+* Fixed: Changing the sample cart preview no longer marks unchanged notice settings as unsaved.
+* Fixed: Abandoned writers no longer leave a permanent settings lock.
+* Fixed: Feed generation reports success only after the complete snapshot has been stored and checked.
+* Fixed: Email draft and publish actions require a current revision to prevent stale overwrites.
+* Fixed: Multisite customer details use this shop’s order addresses and prevent editing shared account addresses.
 * Fixed: Customer lists batch order metrics and report database limits instead of incomplete results.
 * Fixed: PDF design saves verify all template parts together and protect interrupted drafts.
 
-* New: Complete private XML preview of the current Google feed before public activation.
-* New: Optional review queue for older pending, held and processing orders, with configurable thresholds and safe review steps.
-* New: Google product XML source with identifier checks, product/category filters, preview, scheduled generation and explicit publication.
-* New: Product buyer view with REST-powered order and customer links.
-* New: Filtered order and customer CSV exports with selectable columns and protected text cells.
-* New: Optional dashboard summary and explicitly activated daily/weekly summary emails.
-* New: Optional cart notices with six templates, cart conditions, scheduling, sample previews and dynamic classic/block Cart and Checkout output.
-
-* New: Site-wide shop menu editor with Shop/Management assignment, hiding, ordering, source explanations and preview; also works without split menus.
-
-* New: Administrator-only System & Diagnostics links, including native subpages and scheduled-action filters, with a separate toolbar toggle.
-
-* New: Optional customer overview for accounts and guests, with configurable columns, address details, account address editing and direct order links.
-
-* New: Optional Germanized PDF design with shared email branding, protected native draft copies, PDF preview and deliberate application for invoices, cancellations and packing slips.
-* New: Separate controls for the WordPress.com user column, Jetpack connection promotions and preventing new connections, while preserving WooCommerce.com updates.
-
-* New: See configured WP Overnight PDF attachments in the Email Designer and open PDF document settings from the shop overview.
-
-* New: QuickNav provides order status filters and shortcuts for viewing and editing shop pages.
-
-* New: QuickNav with Lucide icons, a customizable toolbar entry, important products, and grouped shop and extension links.
-* New: WooCommerce QuickNav and per-site favorites.
-* New: Recovery email branding and sample preview.
-
-* New: Payment-state previews, order item display options and order number lookup.
-* New: Decorator migration report for published mail settings and draft import.
-
-* Improved: Slimmer, always-visible product buyer filters with shorter labels, compact actions and accessible help.
-* Improved: Inline product and category filtering in the customer overview, with purchased units, matching orders, quantity ranking and date/status filters without leaving the page.
-* Improved: Clearer tool setup and disclosure spacing, visual menu icon selection and book symbols for the toolbar.
-* Improved: Direct links to menu hiding options and restrained, clearly identified TfWC cross-references in the settings overview and WooCommerce settings.
-* Improved: Guided sample previews and understandable condition explanations without saving or activating settings.
-* Improved: Optional zero-price product and classic checkout captions and catalog price replacement text.
-* Improved: Consistent shop tool setup, return navigation, spacing and compact footer links.
-* Improved: Product search by name or SKU and purchase reports with separate units and order counts in both directions.
-* Improved: Customer and purchase exports with contextual columns and a browser print view for saving PDF reports.
-* Improved: Cart notices support progress bars, target messages and conservative native free-shipping eligibility.
-* Improved: Menu editor with a consistent return arrow to the module overview, compact setup area and collapsible explanations.
-
-* Improved: Email previews show complete fictional sample data or explicitly authorised order data; missing required address fields are identified only in the editor.
-* Improved: Menu editor with separate drop areas, visible drag handles and insertion markers, clearer row backgrounds and custom labels for the left admin menu only.
-
-* Improved: Stronger alternating and hover backgrounds in customer and order lists.
-
-* Improved: Customer overview with sortable column headers, distinct account badges, phone links, copy confirmation and accessible sticky address save actions.
-
-* Improved: Shiptastic subpages in QuickNav and source icons distinguishing standard and extension cards in the shop overview.
-
-* Improved: QuickNav shows only populated order statuses with native counts and a shorter Shop settings label.
-
-* Improved: Clear PDF preview and editing areas, explicit confirmations for design replacement, native Germanized settings links and PDF module placement below the Email Designer.
-
-* Improved: QuickNav has a dedicated page for personal menu favorites and can open product pages and previews in a new tab.
-* Improved: Compact, searchable QuickNav favorites and nested settings links for WooCommerce, Germanized, and PDF invoices.
-* Improved: Modules and Management separate configuration from settings transfer.
-* Fixed: Save locks are released when the owning connection or process ends, preventing permanently blocked saves.
-* Fixed: Feed XML and successful build status are saved together and verified before reporting success.
-* Fixed: Saving and publishing email designs require a valid current revision.
-* Fixed: Directly accessible admin workspaces show the correct page title without PHP warnings.
-* Fixed: Empty native menu entries are skipped without PHP warnings.
-* Fixed: Germanized salutations no longer contain a dangling space before the comma.
-* Fixed: Grouped Analytics reports retain the chosen menu area and correctly highlight Analytics when placed under Management.
-* Fixed: Changelog entries consistently follow New, Improved, Fixed, Misc order.
-* Fixed: Preserve packing-slip email designs across Germanized Pro 4.x/5.x and resolve relocated shipment settings through the native API.
-* Fixed: QuickNav and the shop overview preserve the active settings section when reading navigation links, keeping WooCommerce settings pages visible.
-* Fixed: WordPress.com connection restrictions also cover REST routes with different letter casing.
-* Fixed: QuickNav uses native toolbar colors for the main icon and muted, consistently aligned submenu icons.
-
 = 1.0.0 — 2026-11-13 =
 
-* New: Shop settings overview with direct links and checks for shop pages and shipping zones.
-* New: Email Designer with nine base styles, dynamic tags and support for Germanized templates.
-* Improved: Purchase, coupon and order status checks, plus split admin navigation.
-* Improved: Import WooCommerce branding into a draft and save preview preferences persistently.
-* Fixed: Handle failed and overlapping writes when saving or importing settings.
-* Fixed: Add missing German labels to the settings overview.
-
-= 0.3.0 — 2026-11-10 =
-* New: Download diagnostics on orders, a free-offer check and delivery status in the Email Designer.
-* New: Optional support messages in free completion emails, product details in catalog inquiries, and printable packing lists.
-* New: Transfer all settings, general settings or the Email Designer separately. Review imports before applying them.
-* New: Bring supported cxThemes texts and branding into a draft and review individual email previews before publishing.
-* New: Catalog mode with optional hidden prices, an explanatory message and a contact link.
-* New: Cart Rules for exactly one item, minimum/maximum quantities, product values and quantity increments.
-* New: Optional voluntary support messages for free physical products and downloads.
-* New: Settings export/import and opt-in deletion of website settings.
-* Improved: Renamed to Tools for WooCommerce with a new plugin folder, textdomain and code prefixes; earlier settings remain readable.
-* Improved: Updated shared update and plugin-library components; requires PHP 8.3.
-* Fixed: Preserved regular sales by default and displayed one settings-save confirmation.
-
-= 0.2.0 — 2026-10-06 =
-* New: Tidy shop, Free offers and Individual presets, with separate physical-shipping and download variants.
-* Improved: Separate advertising, admin screens, names, icons and order boxes; preserve earlier configuration.
-* Improved: Validate free-product types, configured downloads, shipping and nonzero fees.
-
-= 0.1.0 — 2026-10-06 =
-* New: Reversible WooCommerce cleanup and guarded free physical orders.
-* New: Site settings, optional classic checkout text and shared deckerweb integrations.
+* New: Email Designer with base styles, dynamic tags, branding, live previews and separate draft/publication controls.
+* New: Tidy shop controls, free physical/download offers, catalog mode and cart/order rules.
+* New: Shop settings overview with direct links and practical shop checks.
+* New: Settings and email-design JSON transfer, optional support information and guarded uninstall cleanup.
+* Improved: Website-local configuration and compatibility with supported WooCommerce workflows.

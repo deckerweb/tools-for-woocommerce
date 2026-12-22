@@ -1,0 +1,14 @@
+/.github export-ignore
+/tests export-ignore
+/wiki export-ignore
+/docs/screenshots export-ignore
+/docs/artwork export-ignore
+/docs/assets export-ignore
+/docs/index.md export-ignore
+/docs/_config.yml export-ignore
+/README.md export-ignore
+/README-de.md export-ignore
+/SECURITY.md export-ignore
+/SECURITY-de.md export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore

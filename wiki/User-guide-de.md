@@ -2,19 +2,21 @@
 
 [English](User-guide)
 
-![E-Mail-Designer](../blob/main/docs/screenshots/designer.png?raw=true)
-
-![Neun Grundstile](../blob/main/docs/screenshots/styles.png?raw=true)
-
-![Shop-Einstellungen im Überblick](../blob/main/docs/screenshots/matrix.png?raw=true)
-
 ### Aufgeräumter Shop
+
+
+![Aufgeräumter Shop](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/de/tidy-shop.png)
+
 
 Werbeempfehlungen, Marketing-/Umfragenotizen, Einrichtungsaufgaben und Bewertungsaufforderungen einzeln reduzieren. Die Standardkonfiguration erhält reguläre Käufe, Zahlungsarten und alle Admin-Einstiege. Menüausblendung ist separat: ein ausgeblendetes Zahlungsmenü schaltet keine Zahlungsart ab. Kundenverwaltung und gemeinsame WooCommerce-App bleiben verfügbar.
 
 Optional teilt **Aufgeräumter Shop → Navigation** das WooCommerce-Menü. Bestellungen, Kunden, verfügbare Zahlungen und Abonnements, Analysen und Produkte liegen im Kernmenü. Shop-Einstellungen, klassische Berichte und weitere Werkzeuge stehen unter Verwaltung.
 
 ### E-Mail-Designer
+
+
+![E-Mail-Designer](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/de/email-designer.png)
+
 
 Den Designer über die Karte oberhalb der TfWC-Einstellungen öffnen. E-Mail-Vorlage und Grundstil auswählen, Texte mit Dynamic Tags anpassen und unter **Branding** Kopf- und Fußbereich gestalten. Die Vorschau zeigt je nach Vorlage Beispieldaten oder Bestelldaten. Den Entwurf speichern, am Desktop und in der Smartphone-Vorschau prüfen und bei Bedarf eine Testmail senden. **Design veröffentlichen** aktiviert die Gestaltung für die im Designer ausgewählten Vorlagen. WooCommerce steuert weiterhin, welche Benachrichtigungen aktiviert sind und wann sie verschickt werden.
 
@@ -26,9 +28,17 @@ Die WordPress-Befehlspalette findet die TfWC-Einstellungen und den E-Mail-Design
 
 ### Einstellungen übertragen
 
+
+![Einstellungen übertragen](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/de/transfer.png)
+
+
 Unter **Verwaltung → Einstellungen übertragen** wählen, ob alle TfWC-Einstellungen, nur die allgemeinen Einstellungen oder nur der E-Mail-Designer übertragen werden. Die JSON-Datei in der Zielinstallation einfügen und die Importvorschau prüfen. Übertragene E-Mail-Designs im Designer prüfen und bei Bedarf bewusst veröffentlichen. Logos und feste Links auf der Zielwebsite kontrollieren. Die Übernahmehilfe für cxThemes steht im Designer zur Verfügung, wenn eine passende Quelle erkannt wird.
 
 ### Kostenlose Angebote
+
+
+![Kostenlose Angebote](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/de/free-offers.png)
+
 
 Die Voreinstellung „Kostenlose Angebote“ hat die Varianten physischer Versand und Downloads. Sie setzt alle Plugin-Schalter bewusst neu; „Individuell“ erhält gespeicherte Werte. Der Admin-Name lässt sich beispielsweise an einen Materialversand anpassen.
 
@@ -42,9 +52,17 @@ Optional einen Spenden-/Trinkgeldhinweis und einen externen Link eintragen. Klas
 
 ### Katalog
 
+
+![Katalog](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/de/catalog.png)
+
+
 Katalogbetrieb zeigt Produkte und sperrt neue Käufe im Shop, auch über die Store API und für Administratoren. Preise können sichtbar bleiben oder ausgeblendet werden. Eigener Erklärungstext und Kontaktlink können auf eine vorhandene Kontaktseite oder ein Anfrageformular verweisen. `[twc_catalog_notice]` ist für eigene Layouts verfügbar. Es wird kein eigenes Anfrageformular oder Anfragearchiv angelegt. Bestehende Bestellungen und Kundenkonten bleiben erhalten. Nach einem Wechsel Seiten-Caches leeren.
 
 ### Warenkorb-Regeln
+
+
+![Warenkorb-Regeln](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/de/cart-rules.png)
+
 
 „Grenzen für Warenkorb und Bestellung aktivieren“ einschalten. Für genau ein Exemplar zusätzlich „Genau ein Artikel“ wählen. Dann ist insgesamt ein Stück zulässig; alle anderen Mengen-/Wertregeln sind nachrangig.
 
@@ -58,7 +76,7 @@ Die neuen Bestellregeln greifen im klassischen WooCommerce-Checkout und in der S
 
 Firmenfeld und angepasste Checkout-Überschriften betreffen den klassischen Checkout. Block-Felder/-Beschriftungen und besondere Builder-Layouts können eigene Einstellungen benötigen. Drittanbieter-Werbung und sämtliche Remote-Anfragen werden nicht pauschal blockiert. Ein später durch ein Fremdplugin ausgelöster Bestellfehler kann bereits eine offene Bestellung oder Reservierung hinterlassen.
 
-Das Add-on bleibt ohne WooCommerce aktivierbar: abhängige Shop-Funktionen pausieren, die sichere Einstellungsseite bleibt erreichbar. Getestete Umgebungen und Grenzen stehen im lokalen Prüfbericht; keine ungeprüfte Multisite- oder Hosting-Garantie.
+Das Add-on bleibt ohne WooCommerce aktivierbar: abhängige Shop-Funktionen pausieren, die sichere Einstellungsseite bleibt erreichbar. Die Voraussetzungen und modulspezifischen Grenzen vor dem Einsatz prüfen.
 
 ### Germanized-PDF-Gestaltung
 
@@ -79,6 +97,10 @@ Das Erscheinungsbild lässt sich aus der wirksamen E-Mail-Gestaltung übernehmen
 Angewendete PDF-Gestaltungen verwenden einen gespeicherten Stand: Spätere Profiländerungen müssen erneut gezielt auf einen Entwurf angewendet werden. Archivierte PDFs werden nicht neu erzeugt. Rechnungsnummern, Berechnung, Festschreibung, Bestellablauf und Versandzeitpunkte bleiben unverändert. Vorlagen und Dokumentdaten einschließlich der erstellten Kopien bleiben bei Deinstallation erhalten. Der Einstellungstransfer enthält weder Dokumentvorlagen noch Medien: Das Logo auf der Zielwebsite nach einem Import erneut auswählen.
 
 ## Kundenübersicht
+
+
+![Kundenübersicht](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/de/customers.png)
+
 
 Unter Tools for WooCommerce → Module → Kundenübersicht aktivieren. Anschließend ist die Seite im WooCommerce-Untermenü und über QuickNav → Kunden erreichbar, auch für Shopmanager mit den passenden Bestellberechtigungen.
 
@@ -152,6 +174,10 @@ Kostenlose Betriebsarten unterstützen optionale Texte für Produkte zum Nullpre
 
 ## Google-Produktfeed
 
+
+![Google-Produktfeed](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/de/google-feed.png)
+
+
 **Google-Produktfeed** in der Modulübersicht öffnen. Die Quelle unterstützt physische einfache Produkte und einzelne Varianten in der nativen Shop-Währung und einer vorhandenen Produktsprache. Sie übersetzt keine Produkte, verbindet kein Google-Konto, verwaltet keine Anzeigen und ergänzt kein Tracking.
 
 1. Buch- oder allgemeines Profil, Zustand, Beschreibungsquelle und Kategorie-/Produktfilter wählen. Kategoriefilter berücksichtigen Unterkategorien; ein ausgeschlossener Hauptartikel schließt seine Varianten aus. Der gewählte Zustand gilt für alle enthaltenen Artikel.
@@ -172,3 +198,12 @@ Die Menü- und Toolbar-Symbole lassen sich mit sichtbaren Symbolen und Beschrift
 In der **Kundenübersicht** lässt sich bei aktivierter Produkt-Käuferansicht direkt nach Produkten/Varianten suchen oder eine Produktkategorie einschließlich Unterkategorien wählen. Die Käufer bleiben auf derselben Seite: Stückzahl nach Mengenerstattungen, passende Bestellungen und letzter passender Kauf sind getrennt sichtbar. Zeitraum und Bestellstatus sowie eine Mindeststückzahl und die normale Kunden-/Typfilterung grenzen die Auswertung ein. Standardmäßig zählen in Bearbeitung befindliche und abgeschlossene Bestellungen; die Sortierung beginnt mit der höchsten Stückzahl. Die Kundendetails zeigen weiterhin die gesamte Bestellhistorie. **Produktfilter zurücksetzen** entfernt die Kaufselektion. Die normale Kundenliste und bloße Produktsuchvorschläge führen keine Kaufaggregation aus. Es werden höchstens5.000 indexierte Quellbestellungen vor Datumsfilterung beziehungsweise1.000 Produkte je Kategorie verarbeitet, mit20Sekunden Laufzeitgrenze und20 Kunden pro Ergebnisseite. Bei fehlendem Kundenindexeintrag bleiben passende Bestellungen als Einstieg verfügbar. Die allgemeine Kundenexport-Aktion wird während der Kaufselektion ausgeblendet, damit kein Export eines anderen Filterumfangs suggeriert wird. Die bisherigen getrennten Käufer-/Kaufberichtsexporte bleiben unter Shop-Werkzeuge verfügbar. Kein Kontakt, Gutscheinversand oder sonstiger Schreibvorgang wird durch die Suche ausgelöst.
 
 Die Kaufselektion bleibt als kompakte Filterleiste sichtbar: Produkt/Kategorie oben, Zeitraum, Status, Mindeststückzahl und Aktionen darunter. **Hilfe** blendet die ausführlichen Erläuterungen per Tastatur oder Klick ein und wieder aus; die Filter selbst werden nicht eingeklappt. Feldhöhen und Schriftgrößen bleiben unverändert.
+
+
+## Adressen, große Kundenlisten und sichere PDF-Entwürfe
+
+In Multisite stammen Adressen und Telefonnummern aus autorisierten Bestellungen dieses Shops. Gemeinsame Kontoadressen können hier auch von Superadministratoren nicht bearbeitet werden. In Einzelinstallationen bleibt die berechtigte Kontoadressbearbeitung möglich; historische Bestellungen bleiben unverändert.
+
+Normale Kundenlisten laden Bestellkennzahlen für die angezeigte Seite gebündelt. Bei Datenbanklimits erscheint ein Fehler statt einer unvollständigen Liste. Große Bestände bei Bedarf durch Suche oder Kaufkriterien eingrenzen. Globale Sortierung nach Bestellzahl oder Datum bleibt vom Datenbestand abhängig.
+
+PDF-Designs prüfen Hauptvorlage, erste Seite und Profil gemeinsam. Fehlgeschlagene Speicherungen werden nach Möglichkeit zurückgerollt. Ein unterbrochener, nicht bestätigter Entwurf wird gegen Verwendung und Veröffentlichung gesperrt: eine neue Kopie der Originalvorlage erstellen. Transaktionaler Vorlagenspeicher ist erforderlich.

@@ -278,7 +278,7 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
         if ( $rows !== null ) {
             $clauses = array();
             foreach ( $rows as $row ) {
-                $clauses[] = $row->user_id ? $wpdb->prepare( "$user=%d", $row->user_id ) : $wpdb->prepare( "COALESCE($user,0)=0 AND LOWER($email)=%s", strtolower( $row->email ) );
+                $clauses[] = $row->user_id ? $wpdb->prepare( "$user=%d", $row->user_id ) : $wpdb->prepare( "COALESCE(CAST($user AS UNSIGNED),0)=0 AND LOWER($email)=%s", strtolower( $row->email ) );
             }
             $scope = ' AND (' . ( $clauses ? implode( ' OR ', array_map( static fn( $v ) => '(' . $v . ')', $clauses ) ) : '1=0' ) . ')';
         }

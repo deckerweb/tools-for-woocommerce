@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Tools for WooCommerce 0.3.0\nLanguage: de_DE_formal\nPO-Revision-Date: 2026-11-10 23:00+0100\nLast-Translator: David Decker – DECKERWEB\nLanguage-Team: German\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: Tools for WooCommerce 1.1.0\nLanguage: de_DE_formal\nPO-Revision-Date: 2026-12-22 15:30+0100\nLast-Translator: David Decker – DECKERWEB\nLanguage-Team: German\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "A calmer WooCommerce workspace, with optional free physical orders, downloads and granular settings."
 msgstr "Eine ruhigere WooCommerce-Oberfläche mit optionalen kostenlosen physischen Bestellungen, Downloads und einzelnen Einstellungen."

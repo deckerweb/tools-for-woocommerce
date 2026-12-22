@@ -21,6 +21,7 @@ try{
  $guest=(int)$wpdb->get_var($wpdb->prepare("SELECT customer_id FROM {$wpdb->prefix}wc_customer_lookup WHERE email=%s AND (user_id=0 OR user_id IS NULL)",'tfwc-guest@example.test'));
  $account=(int)$wpdb->get_var($wpdb->prepare("SELECT customer_id FROM {$wpdb->prefix}wc_customer_lookup WHERE user_id=%d",$u));
  ck($guest&&$account,'Native guest/account lookup IDs');
+ $listRequest=new WP_REST_Request('GET','/tools-for-woocommerce/v1/customers');$listRequest->set_query_params(['search'=>'Guest City']);$guestResult=rest_do_request($listRequest)->get_data();$guestRows=array_values(array_filter($guestResult['items'],static fn($item)=>$item['id']===$guest));ck(count($guestRows)===1&&$guestRows[0]['count']===1,'Guest list has native order count');ck($guestRows[0]['last']['id']===$orders[1]->get_id(),'Guest list has native latest order');
  $r=request_customer('/'.$guest);ck($r->get_status()===200,'Guest detail accessible to admin');$d=$r->get_data();ck(count($d['orders'])===1,'Guest email does not include account orders');ck($d['addresses']['billing']['city']==='Guest City','Guest address comes from order');ck(!$d['editable'],'Guest cannot be edited');
  $admin_order=wc_create_order(['customer_id'=>1,'status'=>'processing']);$admin_order->set_billing_email('tfwc-admin@example.test');$admin_order->save();$orders[]=$admin_order;Automattic\WooCommerce\Admin\API\Reports\Customers\DataStore::get_or_create_customer_from_order($admin_order);
  $admin_lookup=(int)$wpdb->get_var("SELECT customer_id FROM {$wpdb->prefix}wc_customer_lookup WHERE user_id=1");

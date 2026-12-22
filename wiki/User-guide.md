@@ -1,20 +1,22 @@
-# User-guide
+# User guide
 
 [Deutsch](User-guide-de)
 
-![Email Designer](../blob/main/docs/screenshots/designer.png?raw=true)
-
-![Nine base styles](../blob/main/docs/screenshots/styles.png?raw=true)
-
-![Shop settings overview](../blob/main/docs/screenshots/matrix.png?raw=true)
-
 ### Tidy shop
+
+
+![Tidy shop](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/en/tidy-shop.png)
+
 
 Reduce advertising recommendations, marketing/survey notes, onboarding tasks and review prompts individually. Defaults preserve regular purchases, gateways and admin entry points. Menu visibility is separate: hiding payment menus does not disable gateways. Customers and the shared WooCommerce app remain accessible.
 
 Under **Tidy shop → Navigation**, you can split the WooCommerce menu. Orders, customers, available payments and subscriptions, analytics and products appear in the main menu. Shop settings, classic reports and other tools appear under Management.
 
 ### Email Designer
+
+
+![Email Designer](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/en/email-designer.png)
+
 
 Open the designer from the card above the TfWC settings tabs. Select an email template and a base style, insert dynamic tags in text fields and customize the header and footer under **Branding**. The preview uses sample data or order data depending on the template. Save the draft, check the desktop and smartphone previews and send a test email if needed. **Publish design** activates the design for the selected templates. WooCommerce still controls which notifications are enabled and when they are sent.
 
@@ -26,9 +28,17 @@ The WordPress command palette finds TfWC settings and the Email Designer when th
 
 ### Transfer settings
 
+
+![Transfer settings](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/en/transfer.png)
+
+
 Under **Management → Transfer settings**, choose all TfWC settings, general settings only or Email Designer only. Paste the JSON in the destination installation and review the import. Check imported email designs in the designer before publishing them. Review logos and fixed links on the destination site. The designer offers cxThemes migration assistance when it detects a suitable source.
 
 ### Free offers
+
+
+![Free offers](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/en/free-offers.png)
+
 
 The Free offers preset has physical-shipping and download variants. Applying it deliberately replaces all plugin switches; Individual retains saved values. The admin name is editable for a material-distribution service, for example.
 
@@ -42,9 +52,17 @@ Optionally enter donation/tip information and an external link. Classic shop, pr
 
 ### Catalog
 
+
+![Catalog](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/en/catalog.png)
+
+
 Catalog mode shows products but blocks new storefront purchases, including Store API purchases and administrators. Prices can remain visible or be hidden. An optional explanation and contact link can point to an existing contact page or inquiry form. Use `[twc_catalog_notice]` for custom layouts. No new inquiry form or archive is created. Existing orders and customer accounts remain. Clear page caches after switching modes.
 
 ### Cart Rules
+
+
+![Cart Rules](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/en/cart-rules.png)
+
 
 Enable cart and order limits. For exactly one copy, also select Exactly one item. This allows one unit in total and overrides the other quantity/value rules.
 
@@ -58,9 +76,13 @@ Order rules apply to classic WooCommerce checkout and Store API. Admin imports, 
 
 Company-field removal and modified checkout captions target classic checkout. Block fields/captions and custom builder layouts can require their own configuration. Third-party advertising and all remote requests are not globally blocked. Late failures introduced by other plugins can leave pending orders or reservations.
 
-The add-on remains activatable without WooCommerce: dependent store features pause and the safe settings screen remains accessible. Tested environments and limits are in the local validation report; no untested multisite or hosting guarantee.
+The add-on remains activatable without WooCommerce: dependent store features pause and the safe settings screen remains accessible. Check the requirements and module-specific limits before use.
 
 ### Germanized PDF design
+
+
+![Germanized PDF design](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/en/pdf-design.png)
+
 
 Open Modules → Germanized PDF design. The optional integration requires Germanized Pro 4.3.10+ with StoreaBill 3.7.3+. Invoice previews require active native invoicing. Packing slips also depend on invoicing in Pro 4.x; Pro 5.x provides a separate shipment-document package. Packing-slip previews require the native Shiptastic integration. Without these dependencies, PDF actions pause while the saved profile remains editable.
 
@@ -80,11 +102,15 @@ Applied PDF designs use a saved snapshot: later profile changes need another del
 
 ## Customer overview
 
+
+![Customer overview](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/en/customers.png)
+
+
 Enable Tools for WooCommerce → Modules → Customer overview. The workspace then appears in the WooCommerce submenu and QuickNav → Customers, including for shop managers with the required order permissions.
 
 Search by name, email or city and filter accounts/guests. Choose visible columns; preferences stay in this browser for the current user. Click a name to open directly linkable details.
 
-For accounts, choose Edit addresses and explicitly save. This changes saved account addresses only, never past orders. Reload if another edit has occurred. Guest orders are grouped by billing email; this does not prove a shared identity. Guest addresses come from the latest accessible order, linked as their source. Correct an individual order using its order link.
+On single sites, choose Edit addresses for an account and explicitly save. This changes saved account addresses only, never past orders. Reload if another edit has occurred. Guest orders are grouped by billing email; this does not prove a shared identity. Guest addresses come from the latest accessible order, linked as their source. Correct an individual order using its order link.
 
 The list uses WooCommerce’s native customer index, not a separate customer database. Missing entries may require updating native Analytics customer data. Disabling the module preserves customers, orders and addresses.
 
@@ -152,6 +178,10 @@ Free modes support optional captions for zero-price products, product buttons an
 
 ## Google product feed
 
+
+![Google product feed](https://raw.githubusercontent.com/deckerweb/tools-for-woocommerce/main/docs/screenshots/en/google-feed.png)
+
+
 Open **Google product feed** in the module overview. The source supports physical simple products and individual variations in the native shop currency and one existing product language. It does not translate products, connect a Google account, manage ads or add tracking.
 
 1. Choose the Books or general profile, condition, description source and category/product filters. Category filters include children; excluding a parent excludes its variations. The selected condition applies to every included item.
@@ -172,3 +202,12 @@ Menu and toolbar symbols use a visual selector with text labels, preserving exis
 With Product buyers enabled, the **Customer overview** supports inline product/variant search and a category filter including child categories. Results stay on the page and show units after quantity refunds, matching order counts and the last matching purchase separately. Date range, order status, minimum units and the usual customer/type filters refine the report. Processing and completed orders are included by default, ranked by highest unit count. Customer details continue to show the full order history. **Reset product filter** removes the purchase selection. Normal customer listing and product suggestions do not aggregate purchases. Limits are5,000 indexed source orders before date filtering,1,000 products per category,20seconds and20 customer groups per page. Matching orders remain accessible when no customer index entry exists. The general customer export action is hidden while purchase filtering is active to avoid suggesting an export with matching scope; existing separate purchase report exports remain available under Shop tools. Searching never contacts customers, sends coupons or changes orders.
 
 The purchase selection remains visible as a compact filter bar: product/category above, followed by dates, status, minimum units and actions. **Help** shows or hides the full explanations by keyboard or click without collapsing the filters. Control heights and font sizes remain unchanged.
+
+
+## Addresses, large lists and safe PDF drafts
+
+In Multisite, addresses and phone numbers come from authorized orders in this shop. Shared account addresses cannot be edited here, including by super administrators. Authorized account address editing remains available on single sites; historical orders are unchanged.
+
+Normal customer lists load order metrics in batches for the displayed page. Database limits produce an error instead of an incomplete list. Narrow large selections using search or purchase criteria where needed. Global order-count/date sorting still depends on the store data size.
+
+PDF design saves verify the root template, first page and profile together. Failed saves are rolled back where possible. An interrupted, unverified draft is blocked from use and publication: create a fresh copy from the original template. Transactional template storage is required.

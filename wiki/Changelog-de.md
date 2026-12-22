@@ -19,6 +19,7 @@
 - **Neu:** Optionale Kundenübersicht für Kundenkonten und Gäste mit wählbaren Spalten, Adressdetails, Bearbeitung von Kontoadressen und direkten Bestellverknüpfungen.
 
 - **Neu:** Optionale Germanized-PDF-Gestaltung mit gemeinsamem E-Mail-Erscheinungsbild, nativen Entwurfskopien, PDF-Vorschau und bewusster Übernahme für Rechnungen, Stornierungen und Lieferscheine.
+* Verbessert: Produkt- und Kategorienfilter direkt in der Kundenübersicht mit gekauften Stückzahlen, passenden Bestellungen, Mengenrangfolge und Zeitraum-/Statusfiltern ohne Seitenwechsel.
 * Verbessert: Übersichtliche Werkzeug-Einrichtung und Aufklapper-Abstände, visuelle Menü-Iconauswahl und Buchsymbole für die Toolbar.
 * Verbessert: Direkte Verweise zu Menü-Ausblendoptionen und sparsame, als TfWC gekennzeichnete Querverweise in der Einstellungsübersicht und den WooCommerce-Einstellungen.
 * Verbessert: Geführte Beispielvorschauen und verständliche Bedingungserklärungen ohne Speichern oder Aktivieren von Einstellungen.

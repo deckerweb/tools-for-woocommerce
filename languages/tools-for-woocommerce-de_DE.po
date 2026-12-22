@@ -3419,3 +3419,79 @@ msgstr "Diese Optionen unter Aufgeräumter Shop → Navigation ändern. Andere P
 #: includes/settings.php includes/settings-map.php includes/admin-menu.php
 msgid "The email design changed in another session. Reload the editor before saving."
 msgstr "Die E-Mail-Gestaltung wurde in einer anderen Sitzung geändert. Den Editor vor dem Speichern neu laden."
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Product category not found."
+msgstr "Produktkategorie nicht gefunden."
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "This category contains more than 1,000 products. Choose a smaller category or a product."
+msgstr "Diese Kategorie enthält mehr als 1.000 Produkte. Eine kleinere Kategorie oder ein Produkt wählen."
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Too many indexed orders for this category. Choose a smaller category or a product."
+msgstr "Für diese Kategorie sind zu viele Bestellungen indexiert. Eine kleinere Kategorie oder ein Produkt wählen."
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Or choose a product category"
+msgstr "Oder eine Produktkategorie wählen"
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "No category filter"
+msgstr "Kein Kategorienfilter"
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Minimum purchased units"
+msgstr "Mindestens gekaufte Stückzahl"
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Product choices"
+msgstr "Produktauswahl"
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Show matching customers"
+msgstr "Passende Kunden anzeigen"
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Show all customers"
+msgstr "Alle Kunden anzeigen"
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Select a product, variant or category to calculate purchases here. Categories include child categories. Units exclude quantity refunds; order counts and dates refer only to matching purchases. Customer details show the full order history."
+msgstr "Ein Produkt, eine Variante oder eine Kategorie wählen, um die Käufe hier auszuwerten. Kategorien schließen Unterkategorien ein. Mengenerstattungen werden abgezogen; Bestellzahlen und Daten beziehen sich nur auf passende Käufe. Die Kundendetails zeigen die vollständige Bestellhistorie."
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Purchased units"
+msgstr "Gekaufte Stückzahl"
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Matching orders"
+msgstr "Passende Bestellungen"
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Last matching order"
+msgstr "Letzter passender Kauf"
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Select a product or category first."
+msgstr "Zuerst ein Produkt oder eine Kategorie wählen."
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "No products found."
+msgstr "Keine Produkte gefunden."
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Selected product"
+msgstr "Gewähltes Produkt"
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Matching purchases"
+msgstr "Passende Käufe"
+
+#: includes/customers.php
+msgid "To (inclusive)"
+msgstr "Bis (einschließlich)"
+
+#: includes/customers.php
+msgid "No customer index entry. Open a matching order for details."
+msgstr "Kein Eintrag im Kundenindex. Für Details eine passende Bestellung öffnen."

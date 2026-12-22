@@ -28,8 +28,9 @@
         if (!response.ok) { const error = new Error(result.message || t('The request failed. Please try again.')); error.field = result.data?.field; throw error; }
         return result;
     };
-    if(cfg.export_url){const exportButton=button('Export customers',()=>{const url=new URL(cfg.export_url);new URLSearchParams(new FormData(search)).forEach((value,key)=>url.searchParams.set(key==='kind'?'customer_kind':key,value));location.href=url.href;});search.append(exportButton);}
-    if(cfg.buyers_url){const a=link(t('Find product buyers'),cfg.buyers_url);a.className='button';search.append(a);}
+    let exportButton;
+    if(cfg.export_url){exportButton=button('Export customers',()=>{const url=new URL(cfg.export_url);new URLSearchParams(new FormData(search)).forEach((value,key)=>url.searchParams.set(key==='kind'?'customer_kind':key,value));location.href=url.href;});search.append(exportButton);}
+
     const fail = error => { message.textContent = error.message || t('The request failed. Please try again.'); };
     const detailLink = id => { const url = new URL(location.href); url.searchParams.set('customer', id); return url.href; };
     const close = () => { if (!discardEdits()) return; detailSequence++; panel.hidden = true; panel.replaceChildren(); selected = null; const url = new URL(location.href); url.searchParams.delete('customer'); history.replaceState(null, '', url); if (opener?.isConnected) opener.focus(); };
@@ -56,16 +57,59 @@
         });
         list.append(table);
     };
+    const buyerForm = document.getElementById('tfwc-customer-product-filter');
+    const productQuery = document.getElementById('tfwc-inline-product-query');
+    const choices = document.getElementById('tfwc-inline-product-results');
+    const selection = document.getElementById('tfwc-inline-product-selection');
+    let productId = 0, productLabel = '', buyerMode = false, lookupSequence = 0, lookupTimer;
+    const quantityOption = node('option', t('Purchased units')); quantityOption.value = 'quantity'; quantityOption.disabled = true; quantityOption.hidden = true; search.elements.sort.append(quantityOption);
+    const switchMode = active => {
+        if (active && !buyerMode) { search.elements.sort.value = 'quantity'; search.elements.direction.value = 'desc'; }
+        if (!active && buyerMode) { search.elements.sort.value = 'name'; search.elements.direction.value = 'asc'; }
+        buyerMode = active; quantityOption.disabled = !active; quantityOption.hidden = !active;
+        columnSettings.hidden = active; if (exportButton) exportButton.hidden = active;
+    };
+    const startBuyers = () => {
+        if (!discardEdits()) return;
+        if (!productId && !Number(buyerForm.elements.category.value)) { message.textContent = t('Select a product or category first.'); return; }
+        detailSequence++; panel.hidden = true; panel.replaceChildren(); selected = null;
+        const url = new URL(location.href); url.searchParams.delete('customer'); history.replaceState(null, '', url);
+        switchMode(true); page = 1; load();
+    };
+    const renderBuyers = items => {
+        list.replaceChildren(); if (!items.length) { list.append(node('p', t('No customers found.'))); return; }
+        const table = node('table', undefined, 'widefat striped'), head = node('thead'), header = node('tr'), body = node('tbody');
+        const labels = [['Name','name'],['Type','kind'],['Email','email'],['City','city'],['Purchased units','quantity'],['Matching orders','orders'],['Last matching order','last_order']];
+        labels.forEach(([label,key]) => { const th=node('th');th.scope='col';const active=search.elements.sort.value===key;const control=button(label,()=>{search.elements.direction.value=active&&search.elements.direction.value==='desc'?'asc':'desc';search.elements.sort.value=key;page=1;load();});control.className='tfwc-customer-sort';const arrow=node('span',active?(search.elements.direction.value==='desc'?' ↓':' ↑'):' ↕');arrow.setAttribute('aria-hidden','true');control.append(arrow);th.append(control);if(active)th.setAttribute('aria-sort',search.elements.direction.value==='desc'?'descending':'ascending');header.append(th);});head.append(header);table.append(head,body);
+        const numbers=new Intl.NumberFormat(document.documentElement.lang||undefined);
+        items.forEach(item=>{const row=node('tr');row.dataset.customerId=item.customer_id;
+            let name=node('span',item.name||item.email||'—');name.title=t('No customer index entry. Open a matching order for details.');
+            if(item.customer_id){name=link(item.name||item.email||'—',detailLink(item.customer_id));name.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();opener=name;detailPage=1;show(item.customer_id);});}
+            const orderDetails=node('details');orderDetails.append(node('summary',String(item.count)));Object.values(item.links||{}).forEach(order=>{const p=node('p');p.append(link(order.label,order.url));orderDetails.append(p);});
+            const last=item.last_link?link(new Intl.DateTimeFormat(document.documentElement.lang||undefined).format(new Date(item.last_link.date)),item.last_link.url):node('span','—');
+            const values=[name,node('span',t(item.kind_key==='account'?'Customer account':'Guest'),'tfwc-customer-badge is-'+item.kind_key),item.email?link(item.email,'mailto:'+item.email):node('span','—'),node('span',item.city||'—'),node('strong',numbers.format(item.quantity)),orderDetails,last];
+            values.forEach(value=>{const td=node('td');td.append(value);row.append(td);});body.append(row);
+        });list.append(table);
+    };
+    if(buyerForm){
+        buyerForm.addEventListener('submit',event=>{event.preventDefault();startBuyers();});
+        buyerForm.elements.category.addEventListener('change',()=>{if(Number(buyerForm.elements.category.value)){lookupSequence++;productId=0;productLabel='';productQuery.value='';choices.replaceChildren();selection.textContent='';startBuyers();}else if(!productId&&buyerMode){document.getElementById('tfwc-clear-buyer-filter').click();}});
+        document.getElementById('tfwc-clear-buyer-filter').addEventListener('click',()=>{if(!discardEdits())return;lookupSequence++;clearTimeout(lookupTimer);detailSequence++;panel.hidden=true;panel.replaceChildren();selected=null;const url=new URL(location.href);url.searchParams.delete('customer');history.replaceState(null,'',url);buyerForm.reset();productId=0;productLabel='';choices.replaceChildren();selection.textContent='';switchMode(false);page=1;load();});
+        productQuery.addEventListener('input',()=>{clearTimeout(lookupTimer);const term=productQuery.value.trim(),sequence=++lookupSequence;choices.replaceChildren();if(term.length<2)return;
+            lookupTimer=setTimeout(async()=>{choices.setAttribute('aria-busy','true');try{const url=new URL(cfg.product_search_url);url.searchParams.set('search',term);const response=await fetch(url,{credentials:'same-origin',cache:'no-store',headers:{'X-WP-Nonce':cfg.nonce}});const data=await response.json();if(sequence!==lookupSequence)return;if(!response.ok)throw new Error(data.message||t('The request failed. Please try again.'));if(!data.items.length)choices.append(node('p',t('No products found.')));data.items.forEach(item=>{const choice=button(item.label,()=>{productId=item.id;productLabel=item.label;buyerForm.elements.category.value='0';selection.textContent=t('Selected product')+': '+productLabel;choices.replaceChildren();startBuyers();});choices.append(choice);});}catch(error){if(sequence===lookupSequence)fail(error);}finally{if(sequence===lookupSequence)choices.removeAttribute('aria-busy');}},300);
+        });
+    }
     const load = async () => {
         const sequence = ++listSequence; message.textContent = t('Loading…'); list.setAttribute('aria-busy', 'true');
         const params = new URLSearchParams(new FormData(search)); params.set('page', page);
+        if(buyerMode){new FormData(buyerForm).forEach((value,key)=>params.set(key,value));params.set('product',productId);}
         try {
-            const result = await api('?' + params); if (sequence !== listSequence) return;
-            renderList(result.items); pager.replaceChildren();
+            const result = await api((buyerMode?'/buyers':'')+'?' + params); if (sequence !== listSequence) return;
+            if(buyerMode){renderBuyers(result.items);selection.textContent=t('Matching purchases')+': '+result.title;}else renderList(result.items); pager.replaceChildren();
             const prev = button('Previous', () => { page--; load(); }), next = button('Next', () => { page++; load(); });
             prev.disabled = page <= 1; next.disabled = page >= result.pages;
             pager.append(prev, node('span', `${t('Page')} ${page} / ${Math.max(1, result.pages)} · ${result.total}`), next); message.textContent = '';
-        } catch (error) { if (sequence === listSequence) fail(error); } finally { if (sequence === listSequence) list.removeAttribute('aria-busy'); }
+        } catch (error) { if (sequence === listSequence) { list.replaceChildren();pager.replaceChildren();fail(error); } } finally { if (sequence === listSequence) list.removeAttribute('aria-busy'); }
     };
     const address = (kind, data) => {
         const section = node('section'); section.append(node('h3', t(kind === 'billing' ? 'Billing address' : 'Shipping address')));

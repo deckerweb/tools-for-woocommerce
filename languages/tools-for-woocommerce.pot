@@ -3421,3 +3421,79 @@ msgstr ""
 #: includes/settings.php includes/settings-map.php includes/admin-menu.php
 msgid "The email design changed in another session. Reload the editor before saving."
 msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Product category not found."
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "This category contains more than 1,000 products. Choose a smaller category or a product."
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Too many indexed orders for this category. Choose a smaller category or a product."
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Or choose a product category"
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "No category filter"
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Minimum purchased units"
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Product choices"
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Show matching customers"
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Show all customers"
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Select a product, variant or category to calculate purchases here. Categories include child categories. Units exclude quantity refunds; order counts and dates refer only to matching purchases. Customer details show the full order history."
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Purchased units"
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Matching orders"
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Last matching order"
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Select a product or category first."
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "No products found."
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Selected product"
+msgstr ""
+
+#: includes/customers.php includes/purchase-reports.php
+msgid "Matching purchases"
+msgstr ""
+
+#: includes/customers.php
+msgid "To (inclusive)"
+msgstr ""
+
+#: includes/customers.php
+msgid "No customer index entry. Open a matching order for details."
+msgstr ""

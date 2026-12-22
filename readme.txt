@@ -94,6 +94,7 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 * New: Payment-state previews, order item display options and order number lookup.
 * New: Decorator migration report for published mail settings and draft import.
 
+* Improved: Inline product and category filtering in the customer overview, with purchased units, matching orders, quantity ranking and date/status filters without leaving the page.
 * Improved: Clearer tool setup and disclosure spacing, visual menu icon selection and book symbols for the toolbar.
 * Improved: Direct links to menu hiding options and restrained, clearly identified TfWC cross-references in the settings overview and WooCommerce settings.
 * Improved: Guided sample previews and understandable condition explanations without saving or activating settings.

@@ -649,6 +649,7 @@ final class DDW_TWC_Email_Designer {
         foreach ( array( '' => array( 'GET', 'get' ), '/draft' => array( 'POST', 'save' ), '/publish' => array( 'POST', 'publish' ), '/preview' => array( 'POST', 'preview' ), '/preview-option' => array( 'POST', 'enable_preview_option' ), '/style-preview' => array( 'POST', 'style_preview' ), '/test' => array( 'POST', 'test' ), '/pages' => array( 'GET', 'search_pages' ), '/migration' => array( 'GET', 'migration' ) ) as $route => $handler ) {
             register_rest_route( self::API, '/email' . $route, array(
                 'methods' => $handler[0],
+                'args' => in_array( $route, array( '/draft', '/publish' ), true ) ? array( 'revision' => array( 'type' => 'string', 'required' => true, 'pattern' => '^[a-f0-9]{64}$' ) ) : array(),
                 'callback' => array( self::class, $handler[1] ),
                 'permission_callback' => static fn() => current_user_can( 'manage_options' ) && current_user_can( 'manage_woocommerce' ),
             ) );
@@ -769,7 +770,10 @@ final class DDW_TWC_Email_Designer {
         return DDW_TWC_Write_Lock::run( static function () use ( $design, $request, $publish ) {
             $state = self::state();
             $revision = $request->get_param( 'revision' );
-            if ( null !== $revision && self::revision( $state ) !== $revision ) {
+            if ( ! is_string( $revision ) || ! preg_match( '/^[a-f0-9]{64}$/D', $revision ) ) {
+                return new WP_Error( 'ddw_twc_revision', __( 'Reload the editor before saving. A valid design revision is required.', 'tools-for-woocommerce' ), array( 'status' => 400 ) );
+            }
+            if ( ! hash_equals( self::revision( $state ), $revision ) ) {
                 return new WP_Error( 'ddw_twc_stale', __( 'The email design changed in another session. Reload the editor before saving.', 'tools-for-woocommerce' ), array( 'status' => 409 ) );
             }
             $previous = $state['draft']['library'] ?? $state['live']['library'] ?? array();

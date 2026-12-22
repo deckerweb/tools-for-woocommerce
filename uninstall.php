@@ -7,6 +7,8 @@ defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
  * @return void Does not delete old plugin settings, orders or products.
  */
 function ddw_twc_uninstall_site(): void {
+    // Legacy option mutex is no longer used; connection/OS mutexes have no persistent ownership.
+    delete_option( 'ddw_twc_write_lock' );
     wp_clear_scheduled_hook( 'ddw_twc_summary_digest' );
     wp_clear_scheduled_hook( 'ddw_twc_google_feed_refresh' );
     foreach ( array( 'ddw_twc_google_feed_cache', 'ddw_twc_google_feed_state', 'ddw_twc_google_feed_revision' ) as $key ) { delete_option( $key ); }

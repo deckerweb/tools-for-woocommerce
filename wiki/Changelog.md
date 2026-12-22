@@ -42,6 +42,9 @@
 - **Improved:** QuickNav shows only populated order statuses with native counts and a shorter Shop settings label.
 
 - **Improved:** Clear PDF preview and editing areas, explicit confirmations, native settings links and module placement below the Email Designer.
+* Fixed: Save locks are released when the owning connection or process ends, preventing permanently blocked saves.
+* Fixed: Feed XML and successful build status are saved together and verified before reporting success.
+* Fixed: Saving and publishing email designs require a valid current revision.
 * Fixed: Directly accessible admin workspaces show the correct page title without PHP warnings.
 - **Fixed:** Empty native menu entries are skipped without PHP warnings.
 

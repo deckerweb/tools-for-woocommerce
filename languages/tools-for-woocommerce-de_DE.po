@@ -3531,3 +3531,23 @@ msgstr "Hilfe"
 #: includes/customers.php
 msgid "From and To include the selected days."
 msgstr "Von und Bis schließen die gewählten Tage ein."
+
+#: includes/write-lock.php includes/google-feed.php includes/email-designer.php
+msgid "The save may have completed, but its lock could not be released. Reload before trying again."
+msgstr "Das Speichern wurde möglicherweise abgeschlossen, aber die Sperre konnte nicht freigegeben werden. Lade die Seite vor einem erneuten Versuch neu."
+
+#: includes/write-lock.php includes/google-feed.php includes/email-designer.php
+msgid "A safe save lock is unavailable. No changes were started."
+msgstr "Eine sichere Schreibsperre ist nicht verfügbar. Es wurden keine Änderungen begonnen."
+
+#: includes/write-lock.php includes/google-feed.php includes/email-designer.php
+msgid "The complete feed could not be saved. No successful build was recorded."
+msgstr "Der vollständige Feed konnte nicht gespeichert werden. Es wurde kein erfolgreicher Aufbau vermerkt."
+
+#: includes/write-lock.php includes/google-feed.php includes/email-designer.php
+msgid "Products changed while saving the feed. Build it again."
+msgstr "Produkte wurden während des Speicherns geändert. Erstelle den Feed erneut."
+
+#: includes/write-lock.php includes/google-feed.php includes/email-designer.php
+msgid "Reload the editor before saving. A valid design revision is required."
+msgstr "Lade den Editor vor dem Speichern neu. Eine gültige Designrevision ist erforderlich."

@@ -122,6 +122,9 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 * Verbessert: QuickNav bietet eine eigene Seite für persönliche Menüfavoriten und kann Produktansicht und Vorschau in einem neuen Tab öffnen.
 * Verbessert: Kompakte, durchsuchbare QuickNav-Favoriten und verschachtelte Einstellungslinks für WooCommerce, Germanized und PDF-Rechnungen.
 * Verbessert: Module und Verwaltung trennen Konfiguration und Einstellungsübertragung.
+* Behoben: Schreibsperren werden bei Verbindungs- oder Prozessabbruch freigegeben und blockieren spätere Speicheraktionen nicht dauerhaft.
+* Behoben: Feed-XML und Erfolgsstatus werden gemeinsam gespeichert und vor der Erfolgsmeldung geprüft.
+* Behoben: Speichern und Veröffentlichen von Maildesigns erfordern eine gültige aktuelle Revision.
 * Behoben: Direkt erreichbare Verwaltungsseiten zeigen einen korrekten Seitentitel ohne PHP-Warnung.
 * Behoben: Leere native Menüeinträge werden ohne PHP-Warnungen übersprungen.
 * Behoben: Germanized-Anreden ohne überflüssiges Leerzeichen vor dem Komma.

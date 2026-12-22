@@ -95,7 +95,7 @@ final class DDW_TWC_Google_Feed {
      * @return void
      */
     public static function invalidate(): void {
-        if ( ! self::config()['enabled'] && ! get_option( self::STATE, false ) ) { return; }
+        if ( ! self::config()['enabled'] && ! get_option( self::STATE, false ) && ! get_option( self::CACHE, false ) ) { return; }
         update_option( self::REVISION, wp_generate_uuid4(), false );
         if ( self::config()['enabled'] ) { $next = wp_next_scheduled( self::CRON ); if ( ! $next || $next > time() + 60 ) { wp_clear_scheduled_hook( self::CRON ); wp_schedule_single_event( time() + 30, self::CRON ); } }
     }
@@ -257,7 +257,14 @@ final class DDW_TWC_Google_Feed {
             $xml = self::xml( $rows, $config );
             if ( strlen( $xml ) > 8 * MB_IN_BYTES || self::fingerprint( self::config() ) !== $fingerprint ) { return self::failure( __( 'Feed is too large or products changed while building. No partial XML was published.', 'tools-for-woocommerce' ) ); }
             $state = array( 'time' => time(), 'ok' => true, 'count' => count( $rows ), 'excluded' => $excluded, 'skipped' => $skipped, 'warnings' => $warnings, 'issues' => $issues, 'sample' => array_slice( $rows, 0, 3 ), 'fingerprint' => $fingerprint, 'seconds' => round( microtime( true ) - $start, 3 ) );
-            update_option( self::CACHE, array( 'xml' => $xml, 'time' => time(), 'fingerprint' => $fingerprint ), false ); update_option( self::STATE, $state, false ); return $state;
+            $state['finished'] = microtime( true );
+            $snapshot = array( 'xml' => $xml, 'time' => $state['time'], 'fingerprint' => $fingerprint, 'state' => $state );
+            // One option is the publication unit: XML and its successful status cannot diverge.
+            update_option( self::CACHE, $snapshot, false );
+            wp_cache_delete( self::CACHE, 'options' ); wp_cache_delete( 'notoptions', 'options' ); wp_cache_delete( 'alloptions', 'options' );
+            if ( get_option( self::CACHE, null ) !== $snapshot ) { return self::failure( __( 'The complete feed could not be saved. No successful build was recorded.', 'tools-for-woocommerce' ) ); }
+            if ( self::fingerprint( self::config() ) !== $fingerprint ) { return self::failure( __( 'Products changed while saving the feed. Build it again.', 'tools-for-woocommerce' ) ); }
+            return $state;
         } );
     }
 
@@ -265,7 +272,18 @@ final class DDW_TWC_Google_Feed {
      * @param string $message Localized failure.
      * @return WP_Error
      */
-    private static function failure( string $message ): WP_Error { $state = get_option( self::STATE, array() ); $state['ok'] = false; $state['error'] = $message; $state['attempt'] = time(); update_option( self::STATE, $state, false ); return new WP_Error( 'tfwc_feed_build', $message ); }
+    private static function failure( string $message ): WP_Error { $state = self::build_state(); $state['ok'] = false; $state['error'] = $message; $state['attempt'] = microtime( true ); update_option( self::STATE, $state, false ); return new WP_Error( 'tfwc_feed_build', $message ); }
+
+    /** Select the atomic successful snapshot or a later failed attempt; read legacy snapshots safely.
+     * @return array Bounded admin diagnostics, never public product output.
+     */
+    private static function build_state(): array {
+        $cache = get_option( self::CACHE, array() ); $attempt = get_option( self::STATE, array() );
+        $attempt = is_array( $attempt ) ? $attempt : array();
+        $success = is_array( $cache ) && is_array( $cache['state'] ?? null ) ? $cache['state'] : array();
+        if ( $success && (float) ( $attempt['attempt'] ?? 0 ) <= (float) ( $success['finished'] ?? 0 ) ) { return $success; }
+        return $attempt;
+    }
 
     /** Return only a current complete snapshot; public callers cannot trigger generation.
      * @return string|WP_Error
@@ -422,7 +440,7 @@ final class DDW_TWC_Google_Feed {
      * @return void
      */
     private static function status(): void {
-        $state = get_option( self::STATE, array() );
+        $state = self::build_state();
         echo '<section class="tfwc-tools-card"><h3>' . esc_html__( 'Feed status and preview', 'tools-for-woocommerce' ) . '</h3><p><code class="tfwc-feed-url">' . esc_html( self::feed_url() ) . '</code></p><p>' . esc_html__( 'Add this URL in Merchant Center under Data sources → Add products from a file → Scheduled fetch. This does not submit products automatically or guarantee Google approval.', 'tools-for-woocommerce' ) . '</p><form id="tfwc-feed-build" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="ddw_twc_google_feed"><input type="hidden" name="intent" value="build">'; wp_nonce_field( 'ddw_twc_google_feed' ); echo '<button class="button">' . esc_html__( 'Check and build saved configuration', 'tools-for-woocommerce' ) . '</button></form>';
         echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" target="_blank" rel="noopener"><input type="hidden" name="action" value="ddw_twc_google_feed_preview">';
         wp_nonce_field( 'ddw_twc_google_feed_preview' );

@@ -42,6 +42,9 @@
 - **Verbessert:** QuickNav zeigt nur belegte Bestellstatus mit nativen Anzahlen und der kürzeren Beschriftung Shop-Einstellungen.
 
 - **Verbessert:** Klare PDF-Vorschau- und Bearbeitungsbereiche, ausdrückliche Bestätigungen, native Einstellungslinks und Modul direkt unter dem E-Mail-Designer.
+* Behoben: Schreibsperren werden bei Verbindungs- oder Prozessabbruch freigegeben und blockieren spätere Speicheraktionen nicht dauerhaft.
+* Behoben: Feed-XML und Erfolgsstatus werden gemeinsam gespeichert und vor der Erfolgsmeldung geprüft.
+* Behoben: Speichern und Veröffentlichen von Maildesigns erfordern eine gültige aktuelle Revision.
 * Behoben: Direkt erreichbare Verwaltungsseiten zeigen einen korrekten Seitentitel ohne PHP-Warnung.
 - **Behoben:** Leere native Menüeinträge werden ohne PHP-Warnungen übersprungen.
 

@@ -6,7 +6,7 @@
 
 Tools for WooCommerce ergänzt WooCommerce um eine ruhigere Arbeitsoberfläche und klar einstellbare Shop-Funktionen. Regulärer Verkauf, kostenlose Angebote, Präsentationskatalog und Bestellgrenzen lassen sich passend zum jeweiligen Shop konfigurieren.
 
-Version 1.1.0 · WordPress ab 7.0 · PHP ab 8.3 · WooCommerce ab 11.1.2
+Version 1.1.0-rc.1 · WordPress ab 7.0 · PHP ab 8.3 · WooCommerce ab 11.1.2
 
 - E-Mail-Erscheinungsbild mit nativen Germanized-PDF-Vorlagenkopien teilen, vorschauen und bewusst übernehmen.
 - WooCommerce-Menüs aufräumen und auf Wunsch Shop-Alltag und Verwaltung trennen.

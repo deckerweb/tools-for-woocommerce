@@ -238,7 +238,7 @@ final class DDW_TWC_Admin_Menu {
     /** Register a private editor screen reached from TfWC, not from user profiles. @return void */
     public static function editor_menu(): void {
         $hook = add_submenu_page( null, __( 'Shop menus', 'tools-for-woocommerce' ), __( 'Shop menus', 'tools-for-woocommerce' ), 'manage_options', 'tfwc-shop-menus', array( self::class, 'editor_page' ) );
-        add_action( 'load-' . $hook, static function (): void {
+        add_action( 'load-' . $hook, static function (): void { $GLOBALS['title'] = __( 'Shop menus', 'tools-for-woocommerce' );
             if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'manage_woocommerce' ) ) { wp_die( esc_html__( 'You cannot configure shop menus.', 'tools-for-woocommerce' ), '', array( 'response' => 403 ) ); }
             global $menu, $submenu;
             self::$catalog = self::catalog( (array) $menu, (array) $submenu );

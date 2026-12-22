@@ -2,7 +2,7 @@
 
 [Deutsch](Changelog-de)
 
-### 1.1.0
+### 1.1.0-rc.1 — 2026-12-22
 
 * New: Complete private XML preview of the current Google feed before public activation.
 * New: Optional review queue for older pending, held and processing orders, with configurable thresholds and safe review steps.
@@ -42,6 +42,7 @@
 - **Improved:** QuickNav shows only populated order statuses with native counts and a shorter Shop settings label.
 
 - **Improved:** Clear PDF preview and editing areas, explicit confirmations, native settings links and module placement below the Email Designer.
+* Fixed: Directly accessible admin workspaces show the correct page title without PHP warnings.
 - **Fixed:** Empty native menu entries are skipped without PHP warnings.
 
 - **Fixed:** Germanized salutations no longer contain a dangling space before the comma.

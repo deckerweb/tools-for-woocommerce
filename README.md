@@ -4,7 +4,7 @@
 
 Tools for WooCommerce adds a calmer workspace and clearly configurable store features to WooCommerce. Regular sales, free offers, a presentation catalog and order limits can be configured for each store.
 
-Version 1.1.0 · WordPress 7.0+ · PHP 8.3+ · WooCommerce 11.1.2+
+Version 1.1.0-rc.1 · WordPress 7.0+ · PHP 8.3+ · WooCommerce 11.1.2+
 
 ![Email Designer](docs/screenshots/designer.png)
 

@@ -4,7 +4,7 @@ Tags: woocommerce, catalog, cart, checkout, cleanup
 Requires at least: 7.0
 Tested up to: 7.1.4
 Requires PHP: 8.3
-Stable tag: 1.1.0
+Stable tag: 1.1.0-rc.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,7 +64,7 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 
 == Changelog ==
 
-= 1.1.0 — 2026-11-16 =
+= 1.1.0-rc.1 — 2026-12-22 =
 
 * New: Complete private XML preview of the current Google feed before public activation.
 * New: Optional review queue for older pending, held and processing orders, with configurable thresholds and safe review steps.
@@ -122,6 +122,7 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 * Improved: QuickNav has a dedicated page for personal menu favorites and can open product pages and previews in a new tab.
 * Improved: Compact, searchable QuickNav favorites and nested settings links for WooCommerce, Germanized, and PDF invoices.
 * Improved: Modules and Management separate configuration from settings transfer.
+* Fixed: Directly accessible admin workspaces show the correct page title without PHP warnings.
 * Fixed: Empty native menu entries are skipped without PHP warnings.
 * Fixed: Germanized salutations no longer contain a dangling space before the comma.
 * Fixed: Grouped Analytics reports retain the chosen menu area and correctly highlight Analytics when placed under Management.
@@ -141,8 +142,6 @@ Existing tokens and connections are neither deleted nor disconnected. Blocking n
 * Fixed: Add missing German labels to the settings overview.
 
 = 0.3.0 — 2026-11-10 =
-* New: Download diagnostics on orders, a free-offer check and delivery status in the Email Designer.
-* New: Optional support messages in free completion emails, product details in catalog inquiries, and printable packing lists.
 * New: Download diagnostics on orders, a free-offer check and delivery status in the Email Designer.
 * New: Optional support messages in free completion emails, product details in catalog inquiries, and printable packing lists.
 * New: Transfer all settings, general settings or the Email Designer separately. Review imports before applying them.

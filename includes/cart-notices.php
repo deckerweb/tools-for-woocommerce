@@ -39,7 +39,7 @@ final class DDW_TWC_Cart_Notices {
     public static function menu(): void {
         $cap = current_user_can( 'manage_options' ) ? 'manage_options' : 'manage_woocommerce';
         $hook = add_submenu_page( self::enabled() ? 'woocommerce' : null, __( 'Cart notices', 'tools-for-woocommerce' ), __( 'Cart notices', 'tools-for-woocommerce' ), $cap, self::PAGE, array( self::class, 'page' ) );
-        add_action( 'load-' . $hook, static function (): void { add_action( 'admin_enqueue_scripts', array( self::class, 'editor_assets' ) ); } );
+        add_action( 'load-' . $hook, static function (): void { $GLOBALS['title'] = __( 'Cart notices', 'tools-for-woocommerce' ); add_action( 'admin_enqueue_scripts', array( self::class, 'editor_assets' ) ); } );
     }
 
     /** List notice types with localized names. @return array<string,string> */

@@ -4,7 +4,7 @@ Tags: woocommerce, catalog, cart, checkout, cleanup
 Requires at least: 7.0
 Tested up to: 7.1.4
 Requires PHP: 8.3
-Stable tag: 1.1.0
+Stable tag: 1.1.0-rc.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,7 +64,7 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 
 == Changelog ==
 
-= 1.1.0 — 2026-11-16 =
+= 1.1.0-rc.1 — 2026-12-22 =
 
 * Neu: Vollständige private XML-Vorschau des aktuellen Google-Feeds vor der öffentlichen Freigabe.
 * Neu: Optionale Prüfliste für ältere ausstehende, zurückgestellte und laufende Bestellungen mit einstellbaren Schwellen und sicheren Prüfschritten.
@@ -122,6 +122,7 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 * Verbessert: QuickNav bietet eine eigene Seite für persönliche Menüfavoriten und kann Produktansicht und Vorschau in einem neuen Tab öffnen.
 * Verbessert: Kompakte, durchsuchbare QuickNav-Favoriten und verschachtelte Einstellungslinks für WooCommerce, Germanized und PDF-Rechnungen.
 * Verbessert: Module und Verwaltung trennen Konfiguration und Einstellungsübertragung.
+* Behoben: Direkt erreichbare Verwaltungsseiten zeigen einen korrekten Seitentitel ohne PHP-Warnung.
 * Behoben: Leere native Menüeinträge werden ohne PHP-Warnungen übersprungen.
 * Behoben: Germanized-Anreden ohne überflüssiges Leerzeichen vor dem Komma.
 * Behoben: Unter Analysen gebündelte Berichte bleiben im gewählten Menübereich und markieren den Analysen-Einstieg auch unter Verwaltung korrekt.
@@ -141,8 +142,6 @@ Vorhandene Zugangsdaten und Verbindungen werden nicht gelöscht oder getrennt. D
 * Behoben: Fehlende deutsche Beschriftungen in der Einstellungsübersicht ergänzt.
 
 = 0.3.0 — 2026-11-10 =
-* Neu: Download-Prüfung an Bestellungen, Angebotsprüfung und Versandcheck im E-Mail-Designer.
-* Neu: Optionale Unterstützungshinweise in Abschlussmails kostenloser Bestellungen, Produktdaten in Kataloganfragen und druckbare Packlisten.
 * Neu: Download-Prüfung an Bestellungen, Angebotsprüfung und Versandcheck im E-Mail-Designer.
 * Neu: Optionale Unterstützungshinweise in Abschlussmails kostenloser Bestellungen, Produktdaten in Kataloganfragen und druckbare Packlisten.
 * Neu: Alle Einstellungen, allgemeine Einstellungen oder den E-Mail-Designer separat übertragen und Importe vor dem Einspielen prüfen.

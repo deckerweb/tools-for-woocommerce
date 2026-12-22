@@ -2,7 +2,7 @@
 
 [English](Changelog)
 
-### 1.1.0
+### 1.1.0-rc.1 — 2026-12-22
 
 * Neu: Vollständige private XML-Vorschau des aktuellen Google-Feeds vor der öffentlichen Freigabe.
 * Neu: Optionale Prüfliste für ältere ausstehende, zurückgestellte und laufende Bestellungen mit einstellbaren Schwellen und sicheren Prüfschritten.
@@ -42,6 +42,7 @@
 - **Verbessert:** QuickNav zeigt nur belegte Bestellstatus mit nativen Anzahlen und der kürzeren Beschriftung Shop-Einstellungen.
 
 - **Verbessert:** Klare PDF-Vorschau- und Bearbeitungsbereiche, ausdrückliche Bestätigungen, native Einstellungslinks und Modul direkt unter dem E-Mail-Designer.
+* Behoben: Direkt erreichbare Verwaltungsseiten zeigen einen korrekten Seitentitel ohne PHP-Warnung.
 - **Behoben:** Leere native Menüeinträge werden ohne PHP-Warnungen übersprungen.
 
 - **Behoben:** Germanized-Anreden ohne überflüssiges Leerzeichen vor dem Komma.

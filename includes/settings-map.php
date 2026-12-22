@@ -13,7 +13,7 @@ final class DDW_TWC_Settings_Map {
             $menu_label = DDW_TWC_Settings::options()['settings_map_menu_label'];
             $hook = add_submenu_page( $parent, $label, $menu_label ? esc_html( $menu_label ) : $label, 'manage_woocommerce', self::PAGE, array( self::class, 'page' ) );
             if ( $hook ) {
-                add_action( 'load-' . $hook, static function (): void {
+                add_action( 'load-' . $hook, static function (): void { $GLOBALS['title'] = __( 'Shop settings overview', 'tools-for-woocommerce' );
                     add_action( 'admin_enqueue_scripts', array( DDW_TWC_Settings::class, 'chrome_assets' ) );
                 } );
             }

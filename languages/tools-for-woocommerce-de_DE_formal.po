@@ -3551,3 +3551,31 @@ msgstr "Produkte wurden während des Speicherns geändert. Erstellen Sie den Fee
 #: includes/write-lock.php includes/google-feed.php includes/email-designer.php
 msgid "Reload the editor before saving. A valid design revision is required."
 msgstr "Laden Sie den Editor vor dem Speichern neu. Eine gültige Designrevision ist erforderlich."
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "In a network, addresses are shown from this shop’s orders. Shared customer account addresses cannot be edited here."
+msgstr "In einem Netzwerk werden Adressen aus den Bestellungen dieses Shops angezeigt. Gemeinsame Kundenkontoadressen können hier nicht bearbeitet werden."
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "Shared network account addresses cannot be edited from this shop. Past order addresses remain unchanged."
+msgstr "Gemeinsame Netzwerk-Kontoadressen können in diesem Shop nicht bearbeitet werden. Frühere Bestelladressen bleiben unverändert."
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "The customer query could not finish within its database limit. Narrow the search and try again."
+msgstr "Die Kundenabfrage konnte innerhalb des Datenbanklimits nicht abgeschlossen werden. Bitte die Suche eingrenzen und erneut versuchen."
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "This PDF draft has an incomplete design operation and cannot be published or used. Create a fresh copy from the original template."
+msgstr "Die Gestaltung dieses PDF-Entwurfs wurde nicht vollständig gespeichert. Er kann nicht veröffentlicht oder verwendet werden. Bitte eine neue Kopie der Originalvorlage erstellen."
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "PDF design changes require transactional template storage. No template changes were started."
+msgstr "Änderungen am PDF-Design benötigen transaktionalen Vorlagenspeicher. Es wurden keine Vorlagenänderungen begonnen."
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "Could not prepare a safe PDF design operation. No template changes were started."
+msgstr "Die sichere Speicherung des PDF-Designs konnte nicht vorbereitet werden. Es wurden keine Vorlagenänderungen begonnen."
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "The PDF design could not be saved. All template parts were restored."
+msgstr "Das PDF-Design konnte nicht gespeichert werden. Alle Vorlagenteile wurden wiederhergestellt."

@@ -3553,3 +3553,31 @@ msgstr ""
 #: includes/write-lock.php includes/google-feed.php includes/email-designer.php
 msgid "Reload the editor before saving. A valid design revision is required."
 msgstr ""
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "In a network, addresses are shown from this shop’s orders. Shared customer account addresses cannot be edited here."
+msgstr ""
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "Shared network account addresses cannot be edited from this shop. Past order addresses remain unchanged."
+msgstr ""
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "The customer query could not finish within its database limit. Narrow the search and try again."
+msgstr ""
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "This PDF draft has an incomplete design operation and cannot be published or used. Create a fresh copy from the original template."
+msgstr ""
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "PDF design changes require transactional template storage. No template changes were started."
+msgstr ""
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "Could not prepare a safe PDF design operation. No template changes were started."
+msgstr ""
+
+#: includes/customers.php includes/germanized-pdf.php
+msgid "The PDF design could not be saved. All template parts were restored."
+msgstr ""

@@ -189,14 +189,17 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
         $table = $wpdb->prefix . 'wc_customer_lookup';
         $like = '%' . $wpdb->esc_like( $request['search'] ) . '%';
         $kind = $request['kind'];
-        $total = (int) $wpdb->get_var( $wpdb->prepare(
-            "SELECT COUNT(DISTINCT CASE WHEN user_id > 0 THEN CONCAT('u',user_id) WHEN email <> '' THEN CONCAT('g',LOWER(email)) ELSE CONCAT('i',customer_id) END) FROM %i
+        $deadline = microtime( true ) + 8;
+        $totals = self::list_query( $wpdb->prepare(
+            "SELECT COUNT(DISTINCT CASE WHEN user_id > 0 THEN CONCAT('u',user_id) WHEN email <> '' THEN CONCAT('g',LOWER(email)) ELSE CONCAT('i',customer_id) END) AS total FROM %i
             WHERE (%s='all' OR (%s='account' AND user_id > 0) OR (%s='guest' AND (user_id IS NULL OR user_id=0)))
             AND (CONCAT_WS(' ',first_name,last_name) LIKE %s OR email LIKE %s OR city LIKE %s)",
             $table, $kind, $kind, $kind, $like, $like, $like
-        ) );
+        ), $deadline );
+        if ( is_wp_error( $totals ) ) { return $totals; }
+        $total = (int) ( $totals[0]->total ?? 0 );
         $metrics = self::sort_metrics( in_array( $request['sort'], array( 'orders', 'last_order' ), true ) );
-        $rows = $wpdb->get_results( $wpdb->prepare(
+        $rows = self::list_query( $wpdb->prepare(
             "SELECT c.customer_id,c.user_id,c.first_name,c.last_name,c.email,c.city FROM %i c INNER JOIN (
             SELECT MIN(customer_id) AS id FROM %i
             WHERE (%s='all' OR (%s='account' AND user_id > 0) OR (%s='guest' AND (user_id IS NULL OR user_id=0)))
@@ -213,12 +216,18 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
             CASE WHEN %s='desc' THEN CASE %s WHEN 'email' THEN c.email WHEN 'city' THEN c.city WHEN 'kind' THEN CASE WHEN c.user_id > 0 THEN 'account' ELSE 'guest' END WHEN 'orders' THEN '' WHEN 'last_order' THEN '' ELSE CONCAT_WS(' ',c.last_name,c.first_name) END END DESC,
             c.customer_id ASC LIMIT 20 OFFSET %d",
             $table, $table, $kind, $kind, $kind, $like, $like, $like, $request['direction'], $request['sort'], $request['direction'], $request['sort'], $request['direction'], $request['sort'], $request['direction'], $request['sort'], $request['direction'], $request['sort'], $request['direction'], $request['sort'], ( $request['page'] - 1 ) * 20
-        ) );
+        ), $deadline );
+        if ( is_wp_error( $rows ) ) { return $rows; }
+        $metrics = self::page_metrics( $rows, $deadline );
+        if ( is_wp_error( $metrics ) ) { return $metrics; }
+        $ids = array_values( array_unique( array_filter( array_column( $metrics, 'last_id' ) ) ) ); $latest = array();
+        foreach ( $ids ? wc_get_orders( array( 'include' => $ids, 'limit' => 20, 'paginate' => false, 'type' => 'shop_order', 'status' => array_keys( wc_get_order_statuses() ) ) ) : array() as $order ) { $latest[$order->get_id()] = $order; }
+        if ( microtime( true ) >= $deadline ) { return self::list_error(); }
         $items = array();
         foreach ( $rows as $row ) {
-            $orders = self::orders( $row, 1, 1 );
-            $last = $orders->orders[0] ?? null;
-            $items[] = array( 'id' => (int) $row->customer_id, 'name' => trim( $row->first_name . ' ' . $row->last_name ) ?: $row->email, 'kind' => $row->user_id ? 'account' : 'guest', 'email' => $row->email, 'city' => $row->city, 'count' => (int) $orders->total, 'last' => $last && current_user_can( 'edit_shop_order', $last->get_id() ) ? self::order_data( $last ) : null );
+            $metric = $metrics[$row->user_id ? 'u' . $row->user_id : 'g' . strtolower( $row->email )] ?? array( 'count' => 0, 'last_id' => 0 );
+            $last = $latest[$metric['last_id']] ?? null;
+            $items[] = array( 'id' => (int) $row->customer_id, 'name' => trim( $row->first_name . ' ' . $row->last_name ) ?: $row->email, 'kind' => $row->user_id ? 'account' : 'guest', 'email' => $row->email, 'city' => $row->city, 'count' => $metric['count'], 'last' => $last && current_user_can( 'edit_shop_order', $last->get_id() ) ? self::order_data( $last ) : null );
         }
         return self::response( array( 'items' => $items, 'total' => $total, 'pages' => (int) ceil( $total / 20 ) ) );
     }
@@ -229,22 +238,79 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
      */
     private static function sort_metrics( bool $needed ): string {
         if ( ! $needed ) { return "SELECT '' AS customer_key, 0 AS order_count, NULL AS last_order"; }
+        $orders = self::order_projection();
+        return "SELECT customer_key,COUNT(DISTINCT id) AS order_count,MAX(created) AS last_order FROM ($orders) native_orders GROUP BY customer_key";
+    }
+
+    /** Execute a live list query with a per-statement server budget and a shared request deadline.
+     * @param string $sql Prepared SELECT, never raw request input.
+     * @param float $deadline Absolute request deadline.
+     * @return array|WP_Error Rows or an honest timeout/database error, never a partial list.
+     */
+    private static function list_query( string $sql, float $deadline ) {
         global $wpdb;
-        $statuses = array_keys( wc_get_order_statuses() );
-        if ( ! $statuses ) { return "SELECT '' AS customer_key, 0 AS order_count, NULL AS last_order"; }
-        $placeholders = implode( ',', array_fill( 0, count( $statuses ), '%s' ) );
-        if ( \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled() ) {
-            return $wpdb->prepare(
-                "SELECT CASE WHEN customer_id > 0 THEN CONCAT('u',customer_id) ELSE CONCAT('g',LOWER(billing_email)) END AS customer_key, COUNT(id) AS order_count, MAX(date_created_gmt) AS last_order FROM %i WHERE type='shop_order' AND status IN ($placeholders) GROUP BY customer_key",
-                array_merge( array( $wpdb->prefix . 'wc_orders' ), $statuses )
-            );
+        if ( microtime( true ) >= $deadline ) { return self::list_error(); }
+        if ( ! ( defined( 'DB_ENGINE' ) && DB_ENGINE === 'sqlite' ) ) {
+            $ms = max( 1, min( 2000, (int) ( ( $deadline - microtime( true ) ) * 1000 ) ) );
+            $server = $wpdb->db_server_info();
+            $sql = stripos( $server, 'mariadb' ) !== false ? 'SET STATEMENT max_statement_time=' . ( $ms / 1000 ) . ' FOR ' . $sql : preg_replace( '/^SELECT\s/i', 'SELECT /*+ MAX_EXECUTION_TIME(' . $ms . ') */ ', $sql, 1 );
         }
-        return $wpdb->prepare(
-            "SELECT CASE WHEN u.meta_value > 0 THEN CONCAT('u',u.meta_value) ELSE CONCAT('g',LOWER(e.meta_value)) END AS customer_key, COUNT(DISTINCT p.ID) AS order_count, MAX(p.post_date_gmt) AS last_order
-            FROM %i p LEFT JOIN %i u ON u.post_id=p.ID AND u.meta_key='_customer_user' LEFT JOIN %i e ON e.post_id=p.ID AND e.meta_key='_billing_email'
-            WHERE p.post_type='shop_order' AND p.post_status IN ($placeholders) GROUP BY customer_key",
-            array_merge( array( $wpdb->posts, $wpdb->postmeta, $wpdb->postmeta ), $statuses )
-        );
+        $previous = $wpdb->suppress_errors( true );
+        try { $rows = $wpdb->get_results( $sql ); $failed = $wpdb->last_error !== ''; }
+        finally { $wpdb->suppress_errors( $previous ); }
+        return $failed || microtime( true ) >= $deadline || ! is_array( $rows ) ? self::list_error() : $rows;
+    }
+
+    /** @return WP_Error No fabricated empty/partial result on a database limit. */
+    private static function list_error(): WP_Error {
+        return new WP_Error( 'tfwc_customer_query', __( 'The customer query could not finish within its database limit. Narrow the search and try again.', 'tools-for-woocommerce' ), array( 'status' => 503 ) );
+    }
+
+    /** Prepare the native order projection; WooCommerce CRUD still supplies the displayed objects.
+     * @param array|null $rows Limit metrics to the selected customer page, or null for global sorting.
+     * @return string Prepared native HPOS/legacy projection; identifiers and values are bound.
+     */
+    private static function order_projection( ?array $rows = null ): string {
+        global $wpdb;
+        $hpos = \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
+        $user = $hpos ? 'customer_id' : 'u.meta_value'; $email = $hpos ? 'billing_email' : 'e.meta_value';
+        $scope = '';
+        if ( $rows !== null ) {
+            $clauses = array();
+            foreach ( $rows as $row ) {
+                $clauses[] = $row->user_id ? $wpdb->prepare( "$user=%d", $row->user_id ) : $wpdb->prepare( "COALESCE($user,0)=0 AND LOWER($email)=%s", strtolower( $row->email ) );
+            }
+            $scope = ' AND (' . ( $clauses ? implode( ' OR ', array_map( static fn( $v ) => '(' . $v . ')', $clauses ) ) : '1=0' ) . ')';
+        }
+        $statuses = array_keys( wc_get_order_statuses() );
+        $status = implode( ',', array_fill( 0, count( $statuses ), '%s' ) );
+        if ( ! $statuses ) { return "SELECT 0 AS id,'' AS customer_key,NULL AS created WHERE 1=0"; }
+        if ( $hpos ) {
+            return $wpdb->prepare( "SELECT id,CASE WHEN customer_id>0 THEN CONCAT('u',customer_id) ELSE CONCAT('g',LOWER(billing_email)) END AS customer_key,date_created_gmt AS created FROM %i WHERE type='shop_order' AND status IN ($status) $scope", array_merge( array( $wpdb->prefix . 'wc_orders' ), $statuses ) );
+        }
+        return $wpdb->prepare( "SELECT p.ID AS id,CASE WHEN u.meta_value>0 THEN CONCAT('u',u.meta_value) ELSE CONCAT('g',LOWER(e.meta_value)) END AS customer_key,p.post_date_gmt AS created FROM %i p LEFT JOIN %i u ON u.post_id=p.ID AND u.meta_key='_customer_user' LEFT JOIN %i e ON e.post_id=p.ID AND e.meta_key='_billing_email' WHERE p.post_type='shop_order' AND p.post_status IN ($status) $scope", array_merge( array( $wpdb->posts, $wpdb->postmeta, $wpdb->postmeta ), $statuses ) );
+    }
+
+    /** Batch metrics and latest IDs for at most twenty displayed customers, avoiding per-row counts.
+     * @param array $rows Indexed selected customer page.
+     * @param float $deadline Shared request budget.
+     * @return array|WP_Error Metrics indexed by account/guest key.
+     */
+    private static function page_metrics( array $rows, float $deadline ) {
+        global $wpdb;
+        if ( ! $rows ) { return array(); }
+        $projection = self::order_projection( $rows );
+        $metrics = self::list_query( "SELECT customer_key,COUNT(DISTINCT id) AS count,MAX(created) AS last_date FROM ($projection) selected_orders GROUP BY customer_key", $deadline );
+        if ( is_wp_error( $metrics ) ) { return $metrics; }
+        $out = array(); $dates = array();
+        foreach ( $metrics as $metric ) { $out[$metric->customer_key] = array( 'count' => (int) $metric->count, 'last_id' => 0 ); if ( $metric->last_date ) { $dates[] = $wpdb->prepare( '(customer_key=%s AND created=%s)', $metric->customer_key, $metric->last_date ); } }
+        if ( $dates ) {
+            $where = implode( ' OR ', $dates );
+            $last = self::list_query( "SELECT customer_key,MAX(id) AS last_id FROM ($projection) selected_orders WHERE $where GROUP BY customer_key", $deadline );
+            if ( is_wp_error( $last ) ) { return $last; }
+            foreach ( $last as $row ) { $out[$row->customer_key]['last_id'] = (int) $row->last_id; }
+        }
+        return $out;
     }
 
     /** Normalize an unambiguous phone URI while keeping display text unchanged.
@@ -306,11 +372,11 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
         $query = self::orders( $row, max( 1, (int) $request['page'] ), 10 );
         $orders = array();
         foreach ( $query->orders as $order ) { if ( current_user_can( 'edit_shop_order', $order->get_id() ) ) { $orders[] = self::order_data( $order ); } }
-        $customer = $row->user_id && get_userdata( (int) $row->user_id ) ? new WC_Customer( (int) $row->user_id ) : null;
+        $customer = ! is_multisite() && $row->user_id && get_userdata( (int) $row->user_id ) ? new WC_Customer( (int) $row->user_id ) : null;
         $latest = self::orders( $row, 1, 1 )->orders[0] ?? null;
         $owner = $customer ?: ( $latest && current_user_can( 'edit_shop_order', $latest->get_id() ) ? $latest : null );
         $addresses = $owner ? self::addresses( $owner ) : array( 'billing' => array(), 'shipping' => array() );
-        return self::response( array( 'id' => (int) $row->customer_id, 'name' => trim( $row->first_name . ' ' . $row->last_name ) ?: $row->email, 'email' => $row->email, 'phone' => $owner ? $owner->get_billing_phone() : '', 'phone_uri' => $owner ? self::phone_uri( $owner->get_billing_phone(), $owner->get_billing_country() ) : '', 'kind' => $row->user_id ? 'account' : 'guest', 'addresses' => $addresses, 'revision' => hash( 'sha256', serialize( $addresses ) ), 'editable' => $customer && current_user_can( 'edit_user', $customer->get_id() ), 'source' => ! $customer && $latest && current_user_can( 'edit_shop_order', $latest->get_id() ) ? self::order_data( $latest ) : null, 'orders' => $orders, 'pages' => (int) $query->max_num_pages ) );
+        return self::response( array( 'id' => (int) $row->customer_id, 'name' => trim( $row->first_name . ' ' . $row->last_name ) ?: $row->email, 'email' => $row->email, 'phone' => $owner ? $owner->get_billing_phone() : '', 'phone_uri' => $owner ? self::phone_uri( $owner->get_billing_phone(), $owner->get_billing_country() ) : '', 'kind' => $row->user_id ? 'account' : 'guest', 'addresses' => $addresses, 'revision' => hash( 'sha256', serialize( $addresses ) ), 'editable' => $customer && current_user_can( 'edit_user', $customer->get_id() ), 'address_notice' => is_multisite() ? __( 'In a network, addresses are shown from this shop’s orders. Shared customer account addresses cannot be edited here.', 'tools-for-woocommerce' ) : '', 'source' => ! $customer && $latest && current_user_can( 'edit_shop_order', $latest->get_id() ) ? self::order_data( $latest ) : null, 'orders' => $orders, 'pages' => (int) $query->max_num_pages ) );
     }
 
     /** Update only saved account addresses, with object permission and optimistic locking.
@@ -318,6 +384,7 @@ final class DDW_TWC_Customers extends WP_REST_Controller {
      * @return WP_REST_Response|WP_Error Fresh customer detail or validation/conflict error.
      */
     public function update_addresses( $request ) {
+        if ( is_multisite() ) { return new WP_Error( 'tfwc_network_address', __( 'Shared network account addresses cannot be edited from this shop. Past order addresses remain unchanged.', 'tools-for-woocommerce' ), array( 'status' => 403 ) ); }
         $row = self::row( (int) $request['id'] );
         if ( ! $row || ! $row->user_id || ! get_userdata( (int) $row->user_id ) || ! current_user_can( 'edit_user', (int) $row->user_id ) ) {
             return new WP_Error( 'tfwc_customer_forbidden', __( 'This customer address cannot be edited.', 'tools-for-woocommerce' ), array( 'status' => 403 ) );

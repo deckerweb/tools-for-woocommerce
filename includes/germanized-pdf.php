@@ -11,6 +11,10 @@ final class DDW_TWC_Germanized_PDF {
     public static function register(): void {
         add_action( 'admin_post_ddw_twc_pdf_design', array( self::class, 'handle' ) );
         add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
+        add_filter( 'wp_insert_post_data', array( self::class, 'guard_publication' ), 10, 2 );
+        add_filter( 'storeabill_default_document_template_id', array( self::class, 'guard_default' ) );
+        foreach ( array( 'invoice', 'invoice_cancellation', 'packing_slip' ) as $type ) { add_filter( 'storeabill_' . $type . '_template', array( self::class, 'guard_document' ) ); }
+        add_action( 'admin_notices', array( self::class, 'incomplete_notice' ) );
         add_filter( 'render_block_storeabill/document-title', array( self::class, 'title' ) );
         add_filter( 'storeabill_mpdf_setup_args', array( self::class, 'pdf_args' ), 10, 3 );
         add_action( 'storeabill_document_enqueue_scripts', array( self::class, 'styles' ), 100 );
@@ -75,6 +79,7 @@ final class DDW_TWC_Germanized_PDF {
     /** Check a template's document type and per-object permission. @param int $id Template ID. @return object|WP_Error */
     public static function template( int $id ): object {
         if ( ! self::available() || 'document_template' !== get_post_type( $id ) || ! current_user_can( 'edit_post', $id ) ) { return new WP_Error( 'tfwc_pdf_permission', __( 'The PDF template is not available or cannot be edited.', 'tools-for-woocommerce' ) ); }
+        if ( self::incomplete( $id ) ) { return new WP_Error( 'tfwc_pdf_incomplete', __( 'This PDF draft has an incomplete design operation and cannot be published or used. Create a fresh copy from the original template.', 'tools-for-woocommerce' ) ); }
         $template = sab_get_document_template( $id );
         if ( ! $template || ! in_array( $template->get_document_type(), array( 'invoice', 'invoice_cancellation', 'packing_slip' ), true ) ) { return new WP_Error( 'tfwc_pdf_type', __( 'This document type is not supported.', 'tools-for-woocommerce' ) ); }
         return $template;
@@ -210,11 +215,142 @@ final class DDW_TWC_Germanized_PDF {
             foreach ( $templates as $part ) {
                 if ( ! current_user_can( 'edit_post', $part->get_id() ) || 'draft' !== $part->get_status() ) { return new WP_Error( 'tfwc_pdf_permission', __( 'Every page template must be an editable draft.', 'tools-for-woocommerce' ) ); }
             }
-            foreach ( $templates as $part ) { self::decorate( $part, $profile ); if ( ! $part->save() || get_post_field( 'post_content', $part->get_id() ) !== $part->get_content( 'edit' ) ) { return new WP_Error( 'tfwc_pdf_save', __( 'Could not save the PDF design. Review the draft before using it.', 'tools-for-woocommerce' ) ); } }
-            update_post_meta( $id, self::META, $profile );
-            if ( get_post_meta( $id, self::META, true ) !== $profile ) { return new WP_Error( 'tfwc_pdf_save', __( 'Could not save the PDF design. Review the draft before using it.', 'tools-for-woocommerce' ) ); }
-            return $id;
+            return self::save_design( $id, $templates, $profile );
         } );
+    }
+
+    /** Resolve an incomplete root, including its custom first page.
+     * @param int $id Native template ID.
+     * @return bool Whether a verified completion is missing.
+     */
+    private static function incomplete( int $id ): bool {
+        if ( $id < 1 ) { return false; }
+        return (bool) get_post_meta( $id, '_ddw_twc_pdf_pending', true ) || (bool) get_post_meta( wp_get_post_parent_id( $id ), '_ddw_twc_pdf_pending', true );
+    }
+
+    /** Keep an interrupted draft out of native publication.
+     * @param array $data Native normalized post data.
+     * @param array $postarr Submitted post fields.
+     * @return array Data retaining draft status for incomplete owned templates.
+     */
+    public static function guard_publication( array $data, array $postarr ): array {
+        if ( ( $data['post_type'] ?? '' ) === 'document_template' && self::incomplete( (int) ( $postarr['ID'] ?? 0 ) ) ) { $data['post_status'] = 'draft'; }
+        return $data;
+    }
+
+    /** Never select an incomplete draft as an outgoing default.
+     * @param mixed $id Selected native default ID.
+     * @return int Safe original source ID, or zero for the native fallback.
+     */
+    public static function guard_default( $id ): int {
+        $id = absint( $id );
+        if ( ! self::incomplete( $id ) ) { return $id; }
+        $source = (int) get_post_meta( $id, '_ddw_twc_pdf_source', true );
+        return $source && $source !== $id && ! self::incomplete( $source ) && get_post_type( $source ) === 'document_template' ? $source : 0;
+    }
+
+    /** Block an explicitly assigned incomplete document template as well as native defaults.
+     * @param mixed $template Selected native object.
+     * @return mixed Safe source template or false, preserving native error handling.
+     */
+    public static function guard_document( $template ) {
+        if ( ! is_object( $template ) || ! self::incomplete( $template->get_id() ) ) { return $template; }
+        $id = self::guard_default( $template->get_id() );
+        return $id ? sab_get_document_template( $id ) : false;
+    }
+
+    /** Describe the quarantined draft on the native edit screen.
+     * @return void
+     */
+    public static function incomplete_notice(): void {
+        $id = isset( $_GET['post'] ) && is_scalar( $_GET['post'] ) ? absint( $_GET['post'] ) : 0;
+        if ( $id && current_user_can( 'edit_post', $id ) && self::incomplete( $id ) ) {
+            echo '<div class="notice notice-error"><p>' . esc_html__( 'This PDF draft has an incomplete design operation and cannot be published or used. Create a fresh copy from the original template.', 'tools-for-woocommerce' ) . '</p></div>';
+        }
+    }
+
+    /** Snapshot actual stored rows for rollback verification, excluding the operation marker.
+     * @param array $parts Validated native editable drafts.
+     * @return array Stored posts and metadata keyed by ID.
+     */
+    private static function stored_parts( array $parts ): array {
+        $out = array();
+        foreach ( $parts as $part ) {
+            $id = $part->get_id(); clean_post_cache( $id );
+            $meta = get_post_meta( $id ); unset( $meta['_ddw_twc_pdf_pending'] ); ksort( $meta );
+            $post = get_post( $id ); $out[$id] = array( $post ? $post->to_array() : null, $meta );
+        }
+        return $out;
+    }
+
+    /** Open an isolated savepoint without committing a caller's existing transaction.
+     * @return array|WP_Error Ownership of a new transaction, or unsupported storage.
+     */
+    private static function begin_design() {
+        global $wpdb;
+        $sqlite = defined( 'DB_ENGINE' ) && DB_ENGINE === 'sqlite'; $own = false;
+        if ( ! $sqlite ) {
+            $tables = $wpdb->get_results( $wpdb->prepare( 'SHOW TABLE STATUS WHERE Name IN (%s,%s)', $wpdb->posts, $wpdb->postmeta ) );
+            if ( count( $tables ) !== 2 || array_filter( $tables, static fn( $v ) => strtolower( $v->Engine ?? '' ) !== 'innodb' ) ) { return new WP_Error( 'tfwc_pdf_transaction', __( 'PDF design changes require transactional template storage. No template changes were started.', 'tools-for-woocommerce' ) ); }
+        }
+        // MySQL (and the SQLite compatibility driver) discard standalone savepoints.
+            $wpdb->query( 'SAVEPOINT ddw_twc_pdf_probe' );
+            $active = $wpdb->query( 'RELEASE SAVEPOINT ddw_twc_pdf_probe' ) !== false;
+            if ( ! $active ) { if ( $wpdb->query( 'START TRANSACTION' ) === false ) { return new WP_Error( 'tfwc_pdf_transaction', __( 'PDF design changes require transactional template storage. No template changes were started.', 'tools-for-woocommerce' ) ); } $own = true; }
+        if ( $wpdb->query( 'SAVEPOINT ddw_twc_pdf_design' ) === false ) { if ( $own ) { $wpdb->query( 'ROLLBACK' ); } return new WP_Error( 'tfwc_pdf_transaction', __( 'PDF design changes require transactional template storage. No template changes were started.', 'tools-for-woocommerce' ) ); }
+        return array( 'own' => $own );
+    }
+
+    /** Finish only this savepoint; preserve a caller's enclosing transaction.
+     * @param array $transaction Transaction ownership.
+     * @param bool $commit Whether all verified changes should be kept.
+     * @return bool Whether the database confirmed completion.
+     */
+    private static function end_design( array $transaction, bool $commit ): bool {
+        global $wpdb;
+        $ok = $commit || $wpdb->query( 'ROLLBACK TO SAVEPOINT ddw_twc_pdf_design' ) !== false;
+        $ok = $wpdb->query( 'RELEASE SAVEPOINT ddw_twc_pdf_design' ) !== false && $ok;
+        if ( $transaction['own'] ) { $ended = $wpdb->query( $commit && $ok ? 'COMMIT' : 'ROLLBACK' ) !== false; if ( ! $ended ) { $wpdb->query( 'ROLLBACK' ); } $ok = $ended && $ok; }
+        return $ok;
+    }
+
+    /** Apply all native parts and the design profile as one verified database operation.
+     * @param int $id Owned root draft ID.
+     * @param array $parts Editable native root and optional first page.
+     * @param array $profile Validated frozen design profile.
+     * @return int|WP_Error Draft ID only after complete verified persistence.
+     */
+    private static function save_design( int $id, array $parts, array $profile ) {
+        global $wpdb;
+        $before = self::stored_parts( $parts ); $marker = wp_generate_uuid4();
+        update_post_meta( $id, '_ddw_twc_pdf_pending', $marker );
+        if ( get_post_meta( $id, '_ddw_twc_pdf_pending', true ) !== $marker ) { return new WP_Error( 'tfwc_pdf_save', __( 'Could not prepare a safe PDF design operation. No template changes were started.', 'tools-for-woocommerce' ) ); }
+        $errors = $wpdb->suppress_errors( true ); $transaction = null; $success = false; $restored = false;
+        try {
+            $transaction = self::begin_design();
+            if ( is_wp_error( $transaction ) ) { return $transaction; }
+            foreach ( $parts as $part ) {
+                self::decorate( $part, $profile );
+                $expected = array( $part->get_content( 'edit' ), $part->get_margins( 'edit' ), is_callable( array( $part, 'get_color' ) ) ? $part->get_color( 'edit' ) : null );
+                if ( ! $part->save() ) { throw new RuntimeException( 'template-save' ); }
+                clean_post_cache( $part->get_id() ); $fresh = sab_get_document_template( $part->get_id(), true );
+                $actual = $fresh ? array( $fresh->get_content( 'edit' ), $fresh->get_margins( 'edit' ), is_callable( array( $fresh, 'get_color' ) ) ? $fresh->get_color( 'edit' ) : null ) : null;
+                ksort( $expected[1] ); if ( is_array( $actual ) ) { ksort( $actual[1] ); }
+                if ( $actual !== $expected ) { throw new RuntimeException( 'template-readback' ); }
+            }
+            update_post_meta( $id, self::META, $profile ); wp_cache_delete( $id, 'post_meta' );
+            if ( get_post_meta( $id, self::META, true ) !== $profile ) { throw new RuntimeException( 'profile-readback' ); }
+            $success = self::end_design( $transaction, true ); $transaction = null;
+        } catch ( Throwable $error ) {
+            if ( is_array( $transaction ) ) { $rolled = self::end_design( $transaction, false ); $transaction = null; $restored = $rolled && self::stored_parts( $parts ) === $before; }
+        } finally {
+            if ( is_array( $transaction ) ) { self::end_design( $transaction, false ); }
+            foreach ( $parts as $part ) { clean_post_cache( $part->get_id() ); }
+            if ( $success || $restored || is_wp_error( $transaction ) ) { delete_post_meta( $id, '_ddw_twc_pdf_pending', $marker ); }
+            $wpdb->suppress_errors( $errors );
+        }
+        if ( $success && ! self::incomplete( $id ) ) { return $id; }
+        return new WP_Error( 'tfwc_pdf_save', $restored ? __( 'The PDF design could not be saved. All template parts were restored.', 'tools-for-woocommerce' ) : __( 'This PDF draft has an incomplete design operation and cannot be published or used. Create a fresh copy from the original template.', 'tools-for-woocommerce' ) );
     }
 
     /** Prevent native renderer fallback saves from modifying previewed templates. @param object $source Native template. @return object */

@@ -4,6 +4,10 @@
 
 ### 1.1.0-rc.1 — 2026-12-22
 
+* Fixed: Multisite customer details use shop order addresses and prevent editing shared account addresses.
+* Fixed: Customer lists batch order metrics and report database limits instead of incomplete results.
+* Fixed: PDF design saves verify all template parts together and protect interrupted drafts.
+
 * New: Complete private XML preview of the current Google feed before public activation.
 * New: Optional review queue for older pending, held and processing orders, with configurable thresholds and safe review steps.
 * New: Google product XML source with identifier checks, product/category filters, preview, scheduled generation and explicit publication.

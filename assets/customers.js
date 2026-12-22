@@ -149,6 +149,7 @@
         if (data.email) { const dd = node('dd'); dd.append(link(data.email, 'mailto:' + data.email)); contacts.append(node('dt', t('Email') + ':'), dd); }
         if (data.phone) { const dd = node('dd'); dd.append(data.phone_uri ? link(data.phone, data.phone_uri) : document.createTextNode(data.phone)); contacts.append(node('dt', t('Phone') + ':'), dd); }
         panel.append(contacts);
+        if (data.address_notice) panel.append(node('p', data.address_notice));
         if (data.kind === 'guest') panel.append(node('p', t('Guest orders are grouped by billing email. This does not confirm a shared identity. Addresses below come from the latest accessible order.')));
         if (data.source) panel.append(node('p', t('Address source') + ': '), link('#' + data.source.number + ' · ' + data.source.date, data.source.url));
         const addresses = node('div', undefined, 'tfwc-customer-addresses'); addresses.append(address('billing', data), address('shipping', data)); panel.append(addresses);

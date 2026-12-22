@@ -2,6 +2,10 @@
 
 = 1.1.0-rc.1 — 2026-12-22 =
 
+* Behoben: Kundenadressen in Multisite stammen aus Shop-Bestellungen; gemeinsame Kontoadressen sind hier schreibgeschützt.
+* Behoben: Kundenlisten ermitteln Bestellkennzahlen gebündelt und melden Datenbanklimits statt unvollständiger Ergebnisse.
+* Behoben: PDF-Designs prüfen alle Vorlagenteile gemeinsam und schützen unterbrochene Entwürfe.
+
 * Neu: Vollständige private XML-Vorschau des aktuellen Google-Feeds vor der öffentlichen Freigabe.
 * Neu: Optionale Prüfliste für ältere ausstehende, zurückgestellte und laufende Bestellungen mit einstellbaren Schwellen und sicheren Prüfschritten.
 * Neu: Google-Produkt-XML mit Kennungsprüfung, Produkt-/Kategoriefiltern, Vorschau, geplanter Erstellung und bewusster Freigabe.

@@ -55,6 +55,23 @@
 @media(max-width:1100px) { #tfwc-customer-detail { overflow:visible; }.tfwc-address-actions { bottom:0; } }
 @media(max-width:480px) { #tfwc-customer-detail .tfwc-address-editor fieldset { grid-template-columns:minmax(0,1fr); } }
 
-.tfwc-inline-buyers{border:1px solid #dcdcde;background:#fff;border-radius:8px;padding:20px;margin-block:20px}.tfwc-inline-buyers h3{margin-top:0}.tfwc-buyer-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px}.tfwc-buyer-fields label{display:grid;gap:6px;font-weight:600}.tfwc-buyer-fields input,.tfwc-buyer-fields select{width:100%;max-width:100%;min-width:0}.tfwc-buyer-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}#tfwc-inline-product-results{display:grid;gap:8px;margin-top:12px}#tfwc-inline-product-results .button{text-align:left;white-space:normal;height:auto}#tfwc-inline-product-selection:empty{display:none}.tfwc-inline-buyers .description{max-width:95ch;margin-bottom:0}#tfwc-customers table details p{margin-block:8px}
-
-.tfwc-inline-buyers .description{margin-top:16px}@media(max-width:1000px){.tfwc-buyer-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.tfwc-buyer-fields{grid-template-columns:1fr}}
+/* Compact purchase filter: two prominent choices, then narrow refinements. */
+.tfwc-inline-buyers{border:0;border-bottom:1px solid #dcdcde;background:transparent;padding:0 0 14px;margin:16px 0 18px;max-width:1200px}
+.tfwc-inline-buyers h3{margin:0 0 12px;font-size:14px}
+.tfwc-buyer-fields{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px 16px;max-width:1050px}
+.tfwc-buyer-fields label,.tfwc-buyer-secondary>label{display:grid;gap:4px;font-weight:600;min-width:0}
+.tfwc-inline-buyers input,.tfwc-inline-buyers select{width:100%;max-width:100%;min-width:0}
+.tfwc-buyer-secondary{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-top:12px}
+.tfwc-buyer-secondary>label{flex:0 1 155px}
+.tfwc-buyer-secondary>.tfwc-buyer-status{flex:1 1 240px;max-width:320px}
+.tfwc-buyer-secondary>.tfwc-buyer-minimum{flex:0 1 115px}
+.tfwc-buyer-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0;min-height:32px}
+.tfwc-buyer-actions .button-link{line-height:1.5;text-align:left}
+#tfwc-inline-product-results{display:grid;gap:6px;margin-top:10px}
+#tfwc-inline-product-results:empty,#tfwc-inline-product-selection:empty{display:none}
+#tfwc-inline-product-results .button{text-align:left;white-space:normal;height:auto}
+#tfwc-inline-product-selection{margin:10px 0 0}
+.tfwc-inline-buyers .description{max-width:100ch;margin:10px 0 0}
+#tfwc-buyer-help-toggle{vertical-align:baseline}
+#tfwc-customers table details p{margin-block:8px}
+@media(max-width:600px){.tfwc-buyer-fields{grid-template-columns:1fr}.tfwc-buyer-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tfwc-buyer-secondary>.tfwc-buyer-status,.tfwc-buyer-actions{grid-column:1/-1}.tfwc-buyer-secondary>.tfwc-buyer-status{max-width:none}}

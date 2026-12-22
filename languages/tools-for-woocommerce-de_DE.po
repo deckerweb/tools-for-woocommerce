@@ -3495,3 +3495,39 @@ msgstr "Bis (einschließlich)"
 #: includes/customers.php
 msgid "No customer index entry. Open a matching order for details."
 msgstr "Kein Eintrag im Kundenindex. Für Details eine passende Bestellung öffnen."
+
+#: includes/customers.php
+msgid "Name or SKU"
+msgstr "Name oder Artikelnummer"
+
+#: includes/customers.php
+msgid "Category"
+msgstr "Kategorie"
+
+#: includes/customers.php
+msgid "From"
+msgstr "Von"
+
+#: includes/customers.php
+msgid "To"
+msgstr "Bis"
+
+#: includes/customers.php
+msgid "Minimum units"
+msgstr "Mindestens Stück"
+
+#: includes/customers.php
+msgid "Reset product filter"
+msgstr "Produktfilter zurücksetzen"
+
+#: includes/customers.php
+msgid "Select a product or category to filter customers by purchases."
+msgstr "Produkt oder Kategorie wählen, um Kunden nach ihren Käufen zu filtern."
+
+#: includes/customers.php
+msgid "Help"
+msgstr "Hilfe"
+
+#: includes/customers.php
+msgid "From and To include the selected days."
+msgstr "Von und Bis schließen die gewählten Tage ein."

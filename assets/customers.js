@@ -91,6 +91,12 @@
             values.forEach(value=>{const td=node('td');td.append(value);row.append(td);});body.append(row);
         });list.append(table);
     };
+    const helpToggle = document.getElementById('tfwc-buyer-help-toggle');
+    helpToggle?.addEventListener('click', () => {
+        const details = document.getElementById('tfwc-buyer-help-details');
+        details.hidden = !details.hidden;
+        helpToggle.setAttribute('aria-expanded', String(!details.hidden));
+    });
     if(buyerForm){
         buyerForm.addEventListener('submit',event=>{event.preventDefault();startBuyers();});
         buyerForm.elements.category.addEventListener('change',()=>{if(Number(buyerForm.elements.category.value)){lookupSequence++;productId=0;productLabel='';productQuery.value='';choices.replaceChildren();selection.textContent='';startBuyers();}else if(!productId&&buyerMode){document.getElementById('tfwc-clear-buyer-filter').click();}});

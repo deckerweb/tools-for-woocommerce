@@ -3497,3 +3497,39 @@ msgstr ""
 #: includes/customers.php
 msgid "No customer index entry. Open a matching order for details."
 msgstr ""
+
+#: includes/customers.php
+msgid "Name or SKU"
+msgstr ""
+
+#: includes/customers.php
+msgid "Category"
+msgstr ""
+
+#: includes/customers.php
+msgid "From"
+msgstr ""
+
+#: includes/customers.php
+msgid "To"
+msgstr ""
+
+#: includes/customers.php
+msgid "Minimum units"
+msgstr ""
+
+#: includes/customers.php
+msgid "Reset product filter"
+msgstr ""
+
+#: includes/customers.php
+msgid "Select a product or category to filter customers by purchases."
+msgstr ""
+
+#: includes/customers.php
+msgid "Help"
+msgstr ""
+
+#: includes/customers.php
+msgid "From and To include the selected days."
+msgstr ""

@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Tools for WooCommerce
  * Plugin URI: https://deckerwebplugins.com/en/plugins/tools-for-woocommerce/
- * Description: A tidier shop admin, email designer, free offers, catalog mode and flexible cart rules for WooCommerce.
- * Version: 1.1.0
+ * Description: Modular tools for WooCommerce: store administration, email design, customers and purchases, cart notices and reports.
+ * Version: 1.1.1
  * Requires at least: 7.0
  * Requires PHP: 8.3
  * Author: David Decker – DECKERWEB
@@ -21,7 +21,7 @@
 defined( 'ABSPATH' ) || exit;
 if ( defined( 'DDW_TWC_FILE' ) ) { return; }
 define( 'DDW_TWC_FILE', __FILE__ );
-define( 'DDW_TWC_VERSION', '1.1.0' );
+define( 'DDW_TWC_VERSION', '1.1.1' );
 require_once __DIR__ . '/includes/write-lock.php';
 require_once __DIR__ . '/includes/google-feed.php';
 require_once __DIR__ . '/includes/guided-tools.php';

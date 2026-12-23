@@ -1,8 +1,9 @@
 msgid ""
-msgstr "Project-Id-Version: Tools for WooCommerce 1.1.0\nLanguage: de_DE_formal\nPO-Revision-Date: 2026-12-22 15:30+0100\nLast-Translator: David Decker – DECKERWEB\nLanguage-Team: German\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: Tools for WooCommerce 1.1.1\nLanguage: de_DE_formal\nPO-Revision-Date: 2026-12-23 13:22+0100\nLast-Translator: David Decker – DECKERWEB\nLanguage-Team: German\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "A calmer WooCommerce workspace, with optional free physical orders, downloads and granular settings."
-msgstr "Eine ruhigere WooCommerce-Oberfläche mit optionalen kostenlosen physischen Bestellungen, Downloads und einzelnen Einstellungen."
+#: tools-for-woocommerce.php includes/class-github-updates.php
+msgid "Modular tools for WooCommerce: store administration, email design, customers and purchases, cart notices and reports."
+msgstr "Modulare Werkzeuge für WooCommerce: Shop-Verwaltung, E-Mail-Design, Kunden und Käufe, Warenkorb-Hinweise und Berichte."
 
 msgid "A minimum must not exceed its maximum. Your previous settings were kept."
 msgstr "Ein Mindestwert darf seinen Höchstwert nicht überschreiten. Die bisherigen Einstellungen bleiben erhalten."
@@ -1068,10 +1069,6 @@ msgstr "Produktseite"
 
 msgid "Misc"
 msgstr "Sonstiges"
-
-#: tools-for-woocommerce.php
-msgid "A tidier shop admin, email designer, free offers, catalog mode and flexible cart rules for WooCommerce."
-msgstr "Übersichtlicher Shop-Admin, E-Mail-Designer, kostenlose Angebote, Katalogmodus und flexible Warenkorb-Regeln für WooCommerce."
 
 msgid "Show QuickNav in the WordPress toolbar"
 msgstr "QuickNav in der WordPress-Werkzeugleiste anzeigen"

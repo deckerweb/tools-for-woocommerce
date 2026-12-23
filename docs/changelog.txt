@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 1.1.1 — 2026-12-23 =
+
+* Improved: Updated English and German banners, product summaries and feature highlights to reflect the modular toolkit.
+
 = 1.1.0 — 2026-12-22 =
 
 * New: Cart notices with conditions, scheduling, progress, sample previews and dynamic classic/block Cart and Checkout output.

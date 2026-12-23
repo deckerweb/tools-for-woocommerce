@@ -100,7 +100,7 @@ final class GitHubUpdates {
 				DDW_TWC_FILE,
 				self::REPOSITORY,
 				'Tools for WooCommerce',
-				__( 'A calmer WooCommerce workspace, with optional free physical orders, downloads and granular settings.', 'tools-for-woocommerce' ),
+				__( 'Modular tools for WooCommerce: store administration, email design, customers and purchases, cart notices and reports.', 'tools-for-woocommerce' ),
 				$this->artwork(),
 				$supports_translation ? [ 'translate' => $translator ] : []
 			);

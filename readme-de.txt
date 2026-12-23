@@ -4,15 +4,30 @@ Tags: woocommerce, email, customers, cart, product-feed
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Mehr Klarheit im Shop-Alltag: E-Mails, Kunden und Käufe, Hinweise, Berichte und gezielte WooCommerce-Werkzeuge.
+Modulare WooCommerce-Werkzeuge: Shop-Verwaltung, E-Mail-Design, Kunden und Käufe, Warenkorb-Hinweise und Berichte.
 
 == Description ==
 
-Praktische Werkzeuge für Shopbetreiber, Shopmanager und Site Builder, die WooCommerce übersichtlicher bedienen und unnötige Klickwege vermeiden möchten. Passende Module gezielt aktivieren: E-Mails, Kunden und Käufe, Hinweise, Berichte, Katalog/kostenlose Angebote und eine Google-Produktquelle.
+Praktische, modulare WooCommerce-Werkzeuge für Shopbetreiber, Shopmanager und Site Builder. Die Module aktivieren, die im eigenen Shop-Alltag helfen.
+
+= Auf einen Blick =
+
+Ein modularer Werkzeugkasten für den WooCommerce-Alltag. Shop-Verwaltung vereinfachen, E-Mails gestalten, Kunden und Käufe finden sowie Hinweise, Berichte und Produktfeeds einrichten. Für Shopbetreiber, Shopmanager und Site Builder. Du aktivierst die Module, die dein Shop benötigt.
+
+= Feature Highlights =
+
+* Shop-Verwaltung vereinfachen: Menüs ordnen, Empfehlungen reduzieren und wichtige Bereiche über QuickNav erreichen.
+* E-Mails gestalten: Erscheinungsbild und Texte bearbeiten, Vorschauen prüfen und Designs gezielt veröffentlichen.
+* Kunden und Käufe verstehen: Käufer nach Produkt oder Kategorie finden und Kaufmengen sowie Bestellungen vergleichen.
+* Warenkorb-Hinweise gezielt einsetzen: Bedingungen, Zeiträume und Prioritäten festlegen und die Ausgabe vorab prüfen.
+* Shop-Daten auswerten: Bestellungen und Bestände überblicken, gefilterte CSVs exportieren und Kaufberichte drucken.
+* Produktdaten für Google bereitstellen: XML-Feed erstellen, Kennungen prüfen und die vollständige Ausgabe vor der Freigabe ansehen.
+
+= Alle Module =
 
 * Aufgeräumter Shop: Empfehlungen und Werbung einzeln reduzieren. Sicherheitshinweise, Verkauf und Zahlungsarten bleiben funktionsfähig.
 * Menüs und QuickNav: Shop-Menüpunkte anordnen oder ausblenden, Shop-Arbeit und Verwaltung trennen und Produkte, Einstellungen und Favoriten schneller erreichen.
@@ -20,8 +35,8 @@ Praktische Werkzeuge für Shopbetreiber, Shopmanager und Site Builder, die WooCo
 * Warenkorb-Hinweise: Hilfreiche Hinweise mit Bedingungen, Zeiträumen und Prioritäten erstellen. Musterwarenkorb und Zielfortschritt zeigen, ohne Preise oder Versand zu ändern.
 * Kunden und gekaufte Produkte: Konten oder Gäste finden, Adressen und Bestellungen öffnen und direkt Käufer eines Produkts oder einer Kategorie suchen. Kaufmengen und passende Bestellungen vergleichen.
 * Shop-Werkzeuge und Berichte: Ältere Bestellungen prüfen, knappe Bestände überblicken, gefilterte CSVs exportieren und Kaufberichte über den Browserdruck als PDF speichern.
-* Kostenlose Angebote: Physische Nullpreis-Bestellungen oder virtuelle Downloads absichern. Optionale Unterstützungshinweise können extern verlinken; sie ziehen keine Zahlung ein.
-* Katalog und Warenkorb-Regeln: Einen Katalog mit Kontaktlink präsentieren oder Mengen-/Wertgrenzen setzen, einschließlich genau eines Stücks pro Bestellung.
+* Kostenlose Produkte: Physische Nullpreis-Bestellungen oder virtuelle Downloads absichern. Optionale Unterstützungshinweise können extern verlinken; sie ziehen keine Zahlung ein.
+* Katalogmodus und Warenkorb-Regeln: Einen Katalog mit Kontaktlink präsentieren oder Mengen-/Wertgrenzen setzen, einschließlich genau eines Stücks pro Bestellung.
 * Google-Produktfeed: Eine Google-XML-Quelle für physische Produkte einschließlich Bücherkennungen erstellen. Probleme und vollständiges privates XML vor der öffentlichen Aktivierung prüfen.
 * Germanized-PDF-Design: Das Erscheinungsbild auf native Vorlagenkopien übertragen und PDF-Vorschauen prüfen. Benötigt die unterstützte Germanized-Pro-/StoreaBill-Anbindung.
 * Einstellungen übertragen: Alle TfWC-Einstellungen oder nur den E-Mail-Designer exportieren. Importe bewusst prüfen; Produkte, Bestellungen und WooCommerce-Einrichtung sind nicht enthalten.
@@ -37,7 +52,7 @@ https://deckerwebplugins.com/de/plugins/tools-for-woocommerce/
 
 == Installation ==
 
-1. Das installierbare tools-for-woocommerce.zip unter Releases herunterladen.
+1. Das installierbare tools-for-woocommerce-1.1.1.zip unter Releases herunterladen.
 2. Unter Plugins → Installieren → Plugin hochladen hochladen und aktivieren.
 3. WooCommerce → Tools for WooCommerce öffnen. Ohne WooCommerce: Einstellungen → Tools for WooCommerce.
 4. Benötigte Module konfigurieren, verfügbare Vorschauen prüfen und anschließend bewusst aktivieren und speichern.
@@ -69,6 +84,10 @@ Kontoadressänderungen einer Einzelinstallation schreiben frühere Bestellungen 
 Weitere Fragen: https://github.com/deckerweb/tools-for-woocommerce/wiki/FAQ-de
 
 == Changelog ==
+
+= 1.1.1 — 2026-12-23 =
+
+* Verbessert: Deutsche und englische Banner, Produktvorstellung und Feature Highlights auf den modularen Funktionsumfang abgestimmt.
 
 = 1.1.0 — 2026-12-22 =
 

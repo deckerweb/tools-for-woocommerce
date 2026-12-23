@@ -1,7 +1,8 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8\n"
 
-msgid "A calmer WooCommerce workspace, with optional free physical orders, downloads and granular settings."
+#: tools-for-woocommerce.php includes/class-github-updates.php
+msgid "Modular tools for WooCommerce: store administration, email design, customers and purchases, cart notices and reports."
 msgstr ""
 
 msgid "A minimum must not exceed its maximum. Your previous settings were kept."
@@ -1069,10 +1070,6 @@ msgid "Product Page"
 msgstr ""
 
 msgid "Misc"
-msgstr ""
-
-#: tools-for-woocommerce.php
-msgid "A tidier shop admin, email designer, free offers, catalog mode and flexible cart rules for WooCommerce."
 msgstr ""
 
 msgid "Show QuickNav in the WordPress toolbar"

@@ -2,6 +2,10 @@
 
 [English](Changelog)
 
+### 1.1.1 — 2026-12-23
+
+* **Verbessert:** Deutsche und englische Banner, Produktvorstellung und Feature Highlights auf den modularen Funktionsumfang abgestimmt.
+
 ### 1.1.0 — 2026-12-22
 
 * **Neu:** Warenkorb-Hinweise mit Bedingungen, Zeitplanung, Fortschritt, Mustervorschau und dynamischer Ausgabe in klassischem und Block-Warenkorb sowie Kasse.

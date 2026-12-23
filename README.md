@@ -4,9 +4,9 @@
 
 ![Tools for WooCommerce](docs/artwork/github-banner-en-1280x640.png)
 
-Practical tools for store owners, shop managers and site builders who want clearer WooCommerce administration and fewer detours. Enable the modules that fit the store: emails, customer and purchase views, notices, reports, catalog/free offers and a Google product source.
+Practical, modular WooCommerce tools for store owners, shop managers and site builders. Enable the modules that help with your everyday store work.
 
-**Version 1.1.0 · WordPress 7.0+ · PHP 8.3+ · WooCommerce 11.1.2+**
+**Version 1.1.1 · WordPress 7.0+ · PHP 8.3+ · WooCommerce 11.1.2+**
 
 Successfully tested with WordPress 7.2.
 
@@ -16,23 +16,13 @@ Successfully tested with WordPress 7.2.
 
 ## At a glance
 
-- **Tidy shop.** Reduce recommendations and promotional clutter individually. Keep security notices, sales and payment gateways working.
-- **Menus and QuickNav.** Arrange or hide shop menu items, separate shop work from management, and keep useful products, settings and favorites close.
-- **Email Designer.** Choose a base style, edit branding and text, insert dynamic tags, preview desktop/mobile output and publish deliberately. WooCommerce still controls notification delivery.
-- **Cart notices.** Create useful notices with conditions, dates and priorities. Preview a sample cart and show target progress without changing prices or shipping.
-- **Customers and purchased products.** Find accounts or guests, open addresses and orders, and search directly for buyers of a product or category. Compare purchased units and matching orders.
-- **Shop tools and reports.** Review older orders, inspect low stock, export filtered CSVs and save purchase reports as PDF through the browser print dialog.
-- **Free offers.** Guard zero-price physical orders or virtual downloads. Optional support information can link to an external page; it collects no payment.
-- **Catalog and cart rules.** Present a catalog with a contact link, or set quantity/value limits for sales, including exactly one unit per order.
-- **Google product feed.** Build a Google XML source for physical products, including Books identifiers. Check issues and the complete private XML before enabling public access.
-- **Germanized PDF design.** Share branding with native template copies and inspect PDF previews. Requires the supported Germanized Pro/StoreaBill integration.
-- **Settings transfer.** Export all TfWC settings or only the Email Designer. Imports require review; products, orders and WooCommerce setup are not included.
+A modular toolkit for everyday WooCommerce work. Simplify store administration, design emails, find customers and purchases, and set up notices, reports and product feeds. Built for store owners, shop managers and site builders. Enable the modules your store needs.
 
 <a id="section-0"></a>
 
 ## Installation
 
-1. Download the installable **tools-for-woocommerce-1.1.0.zip** from [Releases](https://github.com/deckerweb/tools-for-woocommerce/releases).
+1. Download the installable **tools-for-woocommerce-1.1.1.zip** from [Releases](https://github.com/deckerweb/tools-for-woocommerce/releases).
 2. Upload it under **Plugins → Add New → Upload Plugin** and activate it.
 3. Open **WooCommerce → Tools for WooCommerce**. Without WooCommerce, use **Settings → Tools for WooCommerce**.
 4. Configure the required modules, preview where available, then enable and save deliberately.
@@ -42,7 +32,14 @@ Updates retain existing settings. For older Purify installations, deactivate the
 
 <a id="section-1"></a>
 
-## Features
+## Feature highlights
+
+- **Simplify store administration:** Organize menus, reduce recommendations and reach important areas through QuickNav.
+- **Design emails:** Edit presentation and copy, check previews and publish designs deliberately.
+- **Understand customers and purchases:** Find buyers by product or category and compare purchased quantities and orders.
+- **Use cart notices purposefully:** Set conditions, schedules and priorities, then preview the output.
+- **Review store data:** Keep track of orders and stock, export filtered CSVs and print purchase reports.
+- **Provide product data for Google:** Build an XML feed, check identifiers and inspect the complete output before enabling public access.
 
 ![Choose useful modules, then configure each separately.](docs/screenshots/en/modules.png)
 
@@ -57,6 +54,20 @@ Edit an email draft beside its live preview.
 Find product buyers directly in Customer overview.
 
 The full [user guide](https://github.com/deckerweb/tools-for-woocommerce/wiki/User-guide) explains setup, daily use and limits. The [screenshot gallery](https://github.com/deckerweb/tools-for-woocommerce/wiki/Screenshots) shows the main features.
+
+### All modules
+
+- **Tidy shop.** Reduce recommendations and promotional clutter individually. Keep security notices, sales and payment gateways working.
+- **Menus and QuickNav.** Arrange or hide shop menu items, separate shop work from management, and keep useful products, settings and favorites close.
+- **Email Designer.** Choose a base style, edit branding and text, insert dynamic tags, preview desktop/mobile output and publish deliberately. WooCommerce still controls notification delivery.
+- **Cart notices.** Create useful notices with conditions, dates and priorities. Preview a sample cart and show target progress without changing prices or shipping.
+- **Customers and purchased products.** Find accounts or guests, open addresses and orders, and search directly for buyers of a product or category. Compare purchased units and matching orders.
+- **Shop tools and reports.** Review older orders, inspect low stock, export filtered CSVs and save purchase reports as PDF through the browser print dialog.
+- **Free products.** Guard zero-price physical orders or virtual downloads. Optional support information can link to an external page; it collects no payment.
+- **Catalog mode and cart rules.** Present a catalog with a contact link, or set quantity/value limits for sales, including exactly one unit per order.
+- **Google product feed.** Build a Google XML source for physical products, including Books identifiers. Check issues and the complete private XML before enabling public access.
+- **Germanized PDF design.** Share branding with native template copies and inspect PDF previews. Requires the supported Germanized Pro/StoreaBill integration.
+- **Settings transfer.** Export all TfWC settings or only the Email Designer. Imports require review; products, orders and WooCommerce setup are not included.
 
 <a id="section-2"></a>
 
@@ -111,6 +122,10 @@ Single-site account address edits never rewrite past orders. Multisite displays 
 <a id="section-5"></a>
 
 ## Changelog
+
+### 1.1.1 — 2026-12-23
+
+* **Improved:** Updated English and German banners, product summaries and feature highlights to reflect the modular toolkit.
 
 ### 1.1.0 — 2026-12-22
 
